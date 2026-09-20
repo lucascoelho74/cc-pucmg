@@ -1,129 +1,261 @@
 import java.util.Scanner;
-import java.util.Locale;
 import java.io.File;
 
-// javac Main.java
-// java Main < Q01/pub.in > meu.out
-// diff meu.out Q01/pub.out
+class Data {
 
-class Veiculo{
-	public int id;
-	public String marca;
-	public String modelo;
-	public int ano;
-	public String categoria;
-	public String[] combustivel;
-	public int cilindros;
-	public double cilindrada;
-	public String transmissao;
-	public String tracao;
-	public double consumoCidade;
-	public double consumoEstrada;
-	public double co2;
-	public boolean turbo;
-	public String dataRegistro;
+    private int ano;
+    private int mes;
+    private int dia;
 
-	public Veiculo(){
-	} // Veiculo()
+    public Data() {
+    } // end Data
 
-	public static Veiculo parseVeiculo(String linha){
-		String[] campos = linha.split(",");
-		Veiculo v = new Veiculo();
-		v.id = Integer.parseInt(campos[0]);
-		v.marca = campos[1];
-		v.modelo = campos[2];
-		v.ano = Integer.parseInt(campos[3]);
-		v.categoria = campos[4];
-		v.combustivel = campos[5].split(";");
-		v.cilindros = Integer.parseInt(campos[6]);
-		v.cilindrada = Double.parseDouble(campos[7]);
-		v.transmissao = campos[8];
-		v.tracao = campos[9];
-		v.consumoCidade = Double.parseDouble(campos[10]);
-		v.consumoEstrada = Double.parseDouble(campos[11]);
-		v.co2 = Double.parseDouble(campos[12]);
-		v.turbo = Boolean.parseBoolean(campos[13]);
-		v.dataRegistro = inverterData(campos[14]);
-		return v;
-	} // parseVeiculo()
+    public Data(int dia, int mes, int ano) {
+        this.dia = dia;
+        this.mes = mes;
+        this.ano = ano;
+    } // end Data
 
-	// converte de AAAA-MM-DD para DD/MM/AAAA
-	public static String inverterData(String data){
-		String[] partes = data.split("-");
-		return partes[2] + "/" + partes[1] + "/" + partes[0];
-	} // inverterData()
+    public int getDia() {
+        return dia;
+    } // end getDia
 
-	public String format(){
-		String saida = "[" + id;
-		saida += " ## " + marca;
-		saida += " ## " + modelo;
-		saida += " ## " + ano;
-		saida += " ## " + categoria;
-		saida += " ## [" + String.join(",", combustivel) + "]";
-		saida += " ## " + cilindros;
-		saida += " ## " + cilindrada;
-		saida += " ## " + transmissao;
-		saida += " ## " + tracao;
-		saida += " ## " + String.format(Locale.US, "%.2f", consumoCidade);
-		saida += " ## " + String.format(Locale.US, "%.2f", consumoEstrada);
-		saida += " ## " + co2;
-		saida += " ## " + turbo;
-		saida += " ## " + dataRegistro;
-		saida += "]";
-		return saida;
-	} // format()
-} // class Veiculo
+    public int getMes() {
+        return mes;
+    } // end getMes
 
-class LeitorCsv{
-	public static int quantidade; // numero de veiculos efetivamente lidos
+    public int getAno() {
+        return ano;
+    } // end getAno
 
-	public static Veiculo[] ler(String caminhoArquivo) throws Exception {
-		File arquivo = new File(caminhoArquivo);
-		Scanner sc = new Scanner(arquivo);
-		sc.nextLine(); // descarta o cabecalho
-		Veiculo[] veiculos = new Veiculo[1000];
-		int cont = 0;
-		while(sc.hasNextLine()){
-			String linha = sc.nextLine().trim();
-			if(linha.length() > 0){
-				veiculos[cont] = Veiculo.parseVeiculo(linha);
-				cont++;
-			} // if
-		} // while
-		sc.close();
-		quantidade = cont;
-		return veiculos;
-	} // ler()
-} // class LeitorCsv
+    // recebe AAAA-MM-DD
+    public static Data parseData(String s) {
+        String[] partes = s.split("-");
+        int ano = Integer.parseInt(partes[0]);
+        int mes = Integer.parseInt(partes[1]);
+        int dia = Integer.parseInt(partes[2]);
+        return new Data(dia, mes, ano);
+    } // end parseData
 
-class Main{
+    public String format() {
+        return String.format("%02d/%02d/%04d", dia, mes, ano);
+    } // end format
 
-	// busca sequencial pelo id; devolve -1 se nao achar
-	public static int pesquisar(Veiculo[] veiculos, int n, int id){
-		for(int i = 0; i < n; i++){
-			if(veiculos[i].id == id){
-				return i;
-			} // if
-		} // for
-		return -1;
-	} // pesquisar()
+} // end class Data
 
-	public static void main(String[] args) throws Exception {
-		Veiculo[] veiculos = LeitorCsv.ler("veiculos.csv");
-		int n = LeitorCsv.quantidade;
+class Veiculo {
 
-		Scanner entrada = new Scanner(System.in);
-		String linha = entrada.nextLine().trim();
-		while(!linha.equals("-1")){
-			if(linha.length() > 0){
-				int id = Integer.parseInt(linha);
-				int pos = pesquisar(veiculos, n, id);
-				if(pos != -1){
-					System.out.println(veiculos[pos].format());
-				} // if
-			} // if
-			linha = entrada.nextLine().trim();
-		} // while
-		entrada.close();
-	} // main()
-} // class Main
+    private int id;
+    private String marca;
+    private String modelo;
+    private int ano;
+    private String categoria;
+    private String[] combustivel;
+    private int cilindros;
+    private double cilindrada;
+    private String transmissao;
+    private String tracao;
+    private double consumoCidade;
+    private double consumoEstrada;
+    private double co2;
+    private boolean turbo;
+    private Data dataRegistro;
+
+    public Veiculo() {
+    } // end Veiculo
+
+    public Veiculo(int id, String marca, String modelo, int ano, String categoria,
+                   String[] combustivel, int cilindros, double cilindrada,
+                   String transmissao, String tracao, double consumoCidade,
+                   double consumoEstrada, double co2, boolean turbo, Data dataRegistro) {
+        this.id = id;
+        this.marca = marca;
+        this.modelo = modelo;
+        this.ano = ano;
+        this.categoria = categoria;
+        this.combustivel = combustivel;
+        this.cilindros = cilindros;
+        this.cilindrada = cilindrada;
+        this.transmissao = transmissao;
+        this.tracao = tracao;
+        this.consumoCidade = consumoCidade;
+        this.consumoEstrada = consumoEstrada;
+        this.co2 = co2;
+        this.turbo = turbo;
+        this.dataRegistro = dataRegistro;
+    } // end Veiculo
+
+    public int getId() {
+        return id;
+    } // end getId
+
+    public String getMarca() {
+        return marca;
+    } // end getMarca
+
+    public String getModelo() {
+        return modelo;
+    } // end getModelo
+
+    public int getAno() {
+        return ano;
+    } // end getAno
+
+    public String getCategoria() {
+        return categoria;
+    } // end getCategoria
+
+    public String[] getCombustivel() {
+        return combustivel;
+    } // end getCombustivel
+
+    public int getCilindros() {
+        return cilindros;
+    } // end getCilindros
+
+    public double getCilindrada() {
+        return cilindrada;
+    } // end getCilindrada
+
+    public String getTransmissao() {
+        return transmissao;
+    } // end getTransmissao
+
+    public String getTracao() {
+        return tracao;
+    } // end getTracao
+
+    public double getConsumoCidade() {
+        return consumoCidade;
+    } // end getConsumoCidade
+
+    public double getConsumoEstrada() {
+        return consumoEstrada;
+    } // end getConsumoEstrada
+
+    public double getCo2() {
+        return co2;
+    } // end getCo2
+
+    public boolean getTurbo() {
+        return turbo;
+    } // end getTurbo
+
+    public Data getDataRegistro() {
+        return dataRegistro;
+    } // end getDataRegistro
+
+    public static Veiculo parseVeiculo(String s) {
+        String[] campos = s.split(",");
+        return new Veiculo(
+            Integer.parseInt(campos[0]),
+            campos[1],
+            campos[2],
+            Integer.parseInt(campos[3]),
+            campos[4],
+            campos[5].split(";"),
+            Integer.parseInt(campos[6]),
+            Double.parseDouble(campos[7]),
+            campos[8],
+            campos[9],
+            Double.parseDouble(campos[10]),
+            Double.parseDouble(campos[11]),
+            Double.parseDouble(campos[12]),
+            Boolean.parseBoolean(campos[13]),
+            Data.parseData(campos[14]));
+    } // end parseVeiculo
+
+    private String formatCombustivel() {
+        String resp = "[";
+        for (int i = 0; i < combustivel.length; i++) {
+            if (i > 0) {
+                resp = resp + ",";
+            } // end if
+            resp = resp + combustivel[i];
+        } // end for
+        return resp + "]";
+    } // end formatCombustivel
+
+    public String format() {
+        String resp = "[" + id;
+        resp = resp + " ## " + marca;
+        resp = resp + " ## " + modelo;
+        resp = resp + " ## " + ano;
+        resp = resp + " ## " + categoria;
+        resp = resp + " ## " + formatCombustivel();
+        resp = resp + " ## " + cilindros;
+        resp = resp + " ## " + cilindrada;
+        resp = resp + " ## " + transmissao;
+        resp = resp + " ## " + tracao;
+        resp = resp + " ## " + String.format("%.2f", consumoCidade);
+        resp = resp + " ## " + String.format("%.2f", consumoEstrada);
+        resp = resp + " ## " + co2;
+        resp = resp + " ## " + turbo;
+        resp = resp + " ## " + dataRegistro.format();
+        resp = resp + "]";
+        return resp;
+    } // end format
+
+} // end class Veiculo
+
+class LeitorCsv {
+
+    public static Veiculo[] ler(String caminhoArquivo) throws Exception {
+        Scanner sc = new Scanner(new File(caminhoArquivo));
+        sc.nextLine();
+
+        Veiculo[] buffer = new Veiculo[1000];
+        int cont = 0;
+        while (sc.hasNextLine()) {
+            String linha = sc.nextLine();
+            if (linha.length() > 0) {
+                buffer[cont] = Veiculo.parseVeiculo(linha);
+                cont++;
+            } // end if
+        } // end while
+        sc.close();
+
+        Veiculo[] veiculos = new Veiculo[cont];
+        for (int i = 0; i < cont; i++) {
+            veiculos[i] = buffer[i];
+        } // end for
+        return veiculos;
+    } // end ler
+
+} // end class LeitorCsv
+
+public class Main {
+
+    private static boolean ehFim(String texto) {
+        return (texto.length() == 2 && texto.charAt(0) == '-' && texto.charAt(1) == '1');
+    } // end ehFim
+
+    private static int pesquisar(Veiculo[] veiculos, int id) {
+        for (int i = 0; i < veiculos.length; i++) {
+            if (veiculos[i].getId() == id) {
+                return i;
+            } // end if
+        } // end for
+        return -1;
+    } // end pesquisar
+
+    public static void main(String[] args) throws Exception {
+        Veiculo[] veiculos = LeitorCsv.ler("veiculos.csv");
+        // Veiculo[] veiculos = LeitorCsv.ler("/tmp/veiculos.csv"); // <- versao do Verde
+
+        Scanner sc = new Scanner(System.in);
+        String linha = "";
+
+        linha = sc.nextLine();
+        while (!ehFim(linha)) {
+            int pos = pesquisar(veiculos, Integer.parseInt(linha));
+            if (pos != -1) {
+                System.out.println(veiculos[pos].format());
+            } // end if
+            linha = sc.nextLine();
+        } // end while
+
+        sc.close();
+    } // end main
+
+} // end class

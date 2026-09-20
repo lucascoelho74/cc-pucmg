@@ -1,0 +1,272 @@
+/* 1. RESET E BOX MODEL */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* compensa a altura do cabecalho fixo ao pular para uma ancora */
+html { scroll-padding-top: 110px; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fbf8f4;
+  color: #2b2724;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+
+ul { padding: 0; list-style: none; }
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+
+/* 2. TIPOGRAFIA */
+.etiqueta {
+  margin-bottom: 10px;
+  color: #8d5327;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+code { padding: 1px 5px; background-color: #f2ebe1; border-radius: 4px; }
+
+
+/* 3. CABECALHO */
+.cabecalho {
+  position: sticky;              /* posicionamento 1 de 2 */
+  top: 0;
+  z-index: 10;
+  background-color: #f2ebe1;
+  border-bottom: 1px solid #e4dbcf;
+}
+
+.cabecalho-interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.marca { display: block; text-decoration: none; }
+
+.marca-nome { display: block; text-transform: uppercase; letter-spacing: 1px; }
+
+.marca-sub { display: block; color: #6d635c; font-size: 12px; }
+
+/* combinacao: menu > lista > item > link */
+.menu ul { display: flex; gap: 18px; }
+
+.menu ul li a {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.menu ul li a:hover { background-color: #e4dbcf; }
+
+.menu ul li a.menu-destaque { background-color: #8d5327; color: #fbf8f4; }
+
+.menu ul li a.menu-destaque:hover { background-color: #6f4120; }
+
+
+/* 4. FORMULARIO */
+.formulario-busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 18px 0 8px;
+  padding: 18px;
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+}
+
+.campo { display: flex; flex: 1 1 200px; flex-direction: column; }
+
+/* combinacao com hierarquia: formulario > campo > rotulo */
+.formulario-busca > .campo > label {
+  margin-bottom: 6px;
+  color: #6d635c;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.entrada {
+  padding: 9px 12px;
+  background-color: #fbf8f4;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.entrada:focus { outline: 2px solid #8d5327; outline-offset: 1px; }
+
+.botao {
+  padding: 10px 20px;
+  background-color: #8d5327;
+  color: #fbf8f4;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.botao:hover { background-color: #6f4120; }
+
+.aviso-form { color: #6d635c; font-size: 12px; }
+
+
+/* 5. SECOES */
+.conteudo { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.abertura,
+.busca,
+.temas,
+.praticas { padding: 48px 0; border-bottom: 1px solid #e4dbcf; }
+
+.abertura {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.abertura h1 { max-width: 16ch; font-size: 40px; line-height: 1.15; }
+
+.abertura h1 em { color: #8d5327; font-style: normal; }
+
+.linha-fina { max-width: 62ch; margin-top: 18px; color: #6d635c; }
+
+.abertura-figura { margin: 0; }
+
+.abertura-figura img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #e4dbcf;
+}
+
+.secao-cabecalho { margin-bottom: 26px; }
+
+.secao-cabecalho h2 { font-size: 26px; }
+
+.secao-apoio {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: #6d635c;
+  font-size: 14px;
+}
+
+
+/* 6. CARTOES DE TEMA */
+.grade-temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+.cartao-tema {
+  display: flex;
+  flex-direction: column;
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* o bloco da imagem ancora o selo que flutua sobre ela */
+.cartao-imagem { position: relative; height: 150px; }
+
+/* combinacao: bloco de imagem > imagem */
+.cartao-imagem > img { width: 100%; height: 100%; object-fit: cover; }
+
+.cartao-corpo { padding: 18px; }
+
+.cartao-unidade {
+  margin-bottom: 6px;
+  color: #6d635c;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cartao-selo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  background-color: #8d5327;
+  color: #fbf8f4;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+/* combinacao: cartao > corpo > titulo */
+.cartao-tema > .cartao-corpo h3 { margin-bottom: 8px; font-size: 17px; }
+
+.cartao-resumo { color: #6d635c; font-size: 13px; }
+
+.lista-conteudos { margin-top: 14px; font-size: 13px; }
+
+.lista-conteudos li { padding: 7px 0 7px 14px; border-left: 2px solid #8d5327; }
+
+
+
+/* irmao adjacente: separa so os itens do meio, nunca o primeiro */
+.cartao-tema .lista-conteudos li + li { border-top: 1px solid #e4dbcf; }
+
+
+/* 7. PRATICAS  */
+.grade-praticas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+.cartao-pratica {
+  padding: 18px;
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+}
+
+.pratica-nome {
+  margin-bottom: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+/* 8. RODAPE */
+.rodape { background-color: #f2ebe1; border-top: 1px solid #e4dbcf; }
+
+.rodape-interno {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+.rodape-titulo {
+  margin-bottom: 8px;
+  color: #8d5327;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rodape-texto { color: #6d635c; font-size: 13px; }
+
+/* combinacao: rodape > menu > lista > item > link */
+.rodape-menu ul li a { color: #6d635c; font-size: 13px; text-decoration: none; }
+
+.rodape-menu ul li a:hover { color: #2b2724; }
