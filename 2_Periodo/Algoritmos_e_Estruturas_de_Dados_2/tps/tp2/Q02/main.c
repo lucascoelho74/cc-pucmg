@@ -1,27 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
-// gcc main.c -o main
-// ./main < Q02/pub.in > meu.out
+#define MAX 100
+
+// gcc -o Q02/main Q02/main.c
+// ./Q02/main < Q02/pub.in > meu.out
 // diff meu.out Q02/pub.out
-
-#define MAX_VEICULOS 1000
-#define MAX_COMBUSTIVEIS 5
-#define TAM_STRING 100
-#define TAM_LINHA 500
-#define TAM_SAIDA 1000
-#define NUM_CAMPOS 17
-
-int tamanho(char vet[])
-{
-    int tam = 0;
-    while (vet[tam] != '\0')
-    {
-        tam++;
-    } // end while
-    return tam;
-} // end tamanho
 
 typedef struct
 {
@@ -30,181 +16,142 @@ typedef struct
     int dia;
 } Data;
 
-Data parseData(char s[])
+typedef struct
+{
+    int id;
+    char marca[MAX];
+    char modelo[MAX];
+    int ano;
+    char categoria[MAX];
+    char combustivel[5][MAX];
+    int nCombustivel; // quantos combustiveis o veiculo tem
+    int cilindros;
+    double cilindrada;
+    char transmissao[MAX];
+    char tracao[MAX];
+    double consumoCidade;
+    double consumoEstrada;
+    double co2;
+    bool turbo;
+    Data dataRegistro;
+} Veiculo;
+
+// recebe no formato AAAA-MM-DD
+Data parseData(char *s)
 {
     Data d;
-    d.ano = 0;
-    d.mes = 0;
-    d.dia = 0;
     sscanf(s, "%d-%d-%d", &d.ano, &d.mes, &d.dia);
-
     return d;
 } // end parseData
 
-void formatData(Data d, char buffer[])
+// escreve no buffer a data no formato DD/MM/AAAA
+void formatData(Data d, char *buffer)
 {
     sprintf(buffer, "%02d/%02d/%04d", d.dia, d.mes, d.ano);
 } // end formatData
 
-// ------------------------------------------------------------- Veiculo
-
-typedef struct
+// recebe uma linha do csv e monta o veiculo
+Veiculo *parseVeiculo(char *s)
 {
-    int id;
-    char marca[TAM_STRING];
-    char modelo[TAM_STRING];
-    int ano;
-    char categoria[TAM_STRING];
-    char combustivel[MAX_COMBUSTIVEIS][TAM_STRING];
-    int numCombustiveis; // em C o arranjo nao guarda o proprio tamanho
-    int cilindros;
-    double cilindrada;
-    char transmissao[TAM_STRING];
-    char tracao[TAM_STRING];
-    double consumoCidade;
-    double consumoEstrada;
-    double co2;
-    int turbo;
-    Data dataRegistro;
-} Veiculo;
+    Veiculo *v = (Veiculo *)malloc(sizeof(Veiculo));
+    char combustiveis[MAX], turbo[10], data[20];
 
-Veiculo *parseVeiculo(char s[])
-{
-    Veiculo *v;
-    char combustiveis[TAM_STRING];
-    char turbo[TAM_STRING];
-    char *token;
-    int lidos;
+    // %[^,] le tudo ate a proxima virgula
+    sscanf(s, "%d,%[^,],%[^,],%d,%[^,],%[^,],%d,%lf,%[^,],%[^,],%lf,%lf,%lf,%[^,],%s",
+           &v->id, v->marca, v->modelo, &v->ano, v->categoria, combustiveis, &v->cilindros,
+           &v->cilindrada, v->transmissao, v->tracao, &v->consumoCidade, &v->consumoEstrada,
+           &v->co2, turbo, data);
 
-    v = (Veiculo *)malloc(sizeof(Veiculo));
-
-    // um unico sscanf le a linha inteira: %99[^,] copia ate a proxima virgula
-    lidos = sscanf(s, "%d,%99[^,],%99[^,],%d,%99[^,],%99[^,],%d,%lf,%99[^,],%99[^,],%lf,%lf,%lf,%99[^,],%d-%d-%d",
-                   &v->id, v->marca, v->modelo, &v->ano, v->categoria, combustiveis,
-                   &v->cilindros, &v->cilindrada, v->transmissao, v->tracao,
-                   &v->consumoCidade, &v->consumoEstrada, &v->co2, turbo,
-                   &v->dataRegistro.ano, &v->dataRegistro.mes, &v->dataRegistro.dia);
-
-    if (lidos != NUM_CAMPOS)
+    // separa os combustiveis pelo ; ex: Gasoline;Electricity
+    v->nCombustivel = 0;
+    char *comb = strtok(combustiveis, ";");
+    while (comb != NULL)
     {
-        free(v);
-        return NULL;
-    } // end if
-
-    v->turbo = (strcmp(turbo, "true") == 0);
-
-    // o combustivel e o unico campo que pode ter varios valores, separados por ';'
-    v->numCombustiveis = 0;
-    token = strtok(combustiveis, ";");
-    while (token != NULL && v->numCombustiveis < MAX_COMBUSTIVEIS)
-    {
-        sprintf(v->combustivel[v->numCombustiveis], "%s", token);
-        v->numCombustiveis++;
-        token = strtok(NULL, ";");
+        sscanf(comb, "%[^;]", v->combustivel[v->nCombustivel]); // nao usa %s por causa do "Natural Gas"
+        v->nCombustivel++;
+        comb = strtok(NULL, ";");
     } // end while
 
+    v->turbo = (strcmp(turbo, "true") == 0);
+    v->dataRegistro = parseData(data);
     return v;
 } // end parseVeiculo
 
-void formatVeiculo(Veiculo v, char buffer[])
+// escreve no buffer o veiculo no formato pedido pelo enunciado
+void formatVeiculo(Veiculo v, char *buffer)
 {
-    char data[TAM_STRING];
-    int i;
-
+    char data[20];
     formatData(v.dataRegistro, data);
 
-    sprintf(buffer, "[%d ## %s ## %s ## %d ## %s ## [",
-            v.id, v.marca, v.modelo, v.ano, v.categoria);
-
-    for (i = 0; i < v.numCombustiveis; i++)
+    int tam = sprintf(buffer, "[%d ## %s ## %s ## %d ## %s ## [%s", v.id, v.marca, v.modelo, v.ano,
+                      v.categoria, v.combustivel[0]);
+    for (int i = 1; i < v.nCombustivel; i++)
     {
-        if (i > 0)
-        {
-            sprintf(buffer + tamanho(buffer), ",");
-        } // end if
-        sprintf(buffer + tamanho(buffer), "%s", v.combustivel[i]);
+        tam += sprintf(buffer + tam, ",%s", v.combustivel[i]); // demais combustiveis separados por virgula
     } // end for
-
-    sprintf(buffer + tamanho(buffer), "] ## %d ## %.1f ## %s ## %s ## %.2f ## %.2f ## %.1f ## %s ## %s]",
-            v.cilindros, v.cilindrada, v.transmissao, v.tracao, v.consumoCidade,
-            v.consumoEstrada, v.co2, v.turbo ? "true" : "false", data);
+    sprintf(buffer + tam, "] ## %d ## %.1f ## %s ## %s ## %.2f ## %.2f ## %.1f ## %s ## %s]",
+            v.cilindros, v.cilindrada, v.transmissao, v.tracao, v.consumoCidade, v.consumoEstrada,
+            v.co2, v.turbo ? "true" : "false", data);
 } // end formatVeiculo
 
-Veiculo *lerCsv(char caminhoArquivo[], int *n)
+// le o csv inteiro, guarda em n a quantidade lida e devolve o vetor de veiculos
+Veiculo *lerCsv(char *caminhoArquivo, int *n)
 {
-    FILE *arquivo;
-    Veiculo *veiculos;
-    Veiculo *v;
-    char linha[TAM_LINHA];
-    int cont;
-
+    FILE *arq = fopen(caminhoArquivo, "r");
+    Veiculo *veiculos = (Veiculo *)malloc(1000 * sizeof(Veiculo));
+    char linha[300];
     *n = 0;
-    arquivo = fopen(caminhoArquivo, "r");
-    if (arquivo == NULL)
-    {
-        return NULL;
-    } // end if
 
-    veiculos = (Veiculo *)malloc(MAX_VEICULOS * sizeof(Veiculo));
-    cont = 0;
-
-    // " %499[^\r\n]" pula a quebra de linha anterior e le ate o fim da linha
-    fscanf(arquivo, " %499[^\r\n]", linha); // descarta o cabecalho
-    while (cont < MAX_VEICULOS && fscanf(arquivo, " %499[^\r\n]", linha) == 1)
+    fgets(linha, 300, arq); // pula o cabecalho
+    while (fgets(linha, 300, arq) != NULL)
     {
-        v = parseVeiculo(linha);
-        if (v != NULL)
-        {
-            veiculos[cont] = *v;
-            free(v);
-            cont++;
-        } // end if
+        Veiculo *v = parseVeiculo(linha);
+        veiculos[*n] = *v;
+        free(v);
+        (*n)++;
     } // end while
-    fclose(arquivo);
 
-    *n = cont;
+    fclose(arq);
     return veiculos;
 } // end lerCsv
 
-int ehFim(int id)
+// indica se chegou no fim da entrada
+bool ehFim(int id)
 {
     return (id == -1);
 } // end ehFim
 
-int pesquisar(Veiculo veiculos[], int n, int id)
+// pesquisa sequencial pelo id, devolve a posicao ou -1 se nao encontrar
+int pesquisar(Veiculo *veiculos, int n, int id)
 {
-    int i;
-
-    for (i = 0; i < n; i++)
+    int resp = -1;
+    for (int i = 0; i < n && resp == -1; i++)
     {
         if (veiculos[i].id == id)
         {
-            return i;
+            resp = i;
         } // end if
     } // end for
-    return -1;
+    return resp;
 } // end pesquisar
 
 int main()
 {
-    Veiculo *veiculos;
-    char saida[TAM_SAIDA];
-    int n;
-    int id;
-    int pos;
+    int n, id;
+    char buffer[500];
+    // Veiculo* veiculos = lerCsv("/tmp/veiculos.csv", &n); -> versao do Verde
+    Veiculo *veiculos = lerCsv("veiculos.csv", &n);
 
-    n = 0;
-    veiculos = lerCsv("veiculos.csv", &n);
-    // veiculos = lerCsv("/tmp/veiculos.csv", &n); -> versao do Verde
-
-    while (scanf("%d", &id) == 1 && ehFim(id) == 0)
+    scanf("%d", &id);
+    while (!ehFim(id))
     {
-        pos = pesquisar(veiculos, n, id);
+        int pos = pesquisar(veiculos, n, id);
         if (pos != -1)
         {
-            formatVeiculo(veiculos[pos], saida);
-            printf("%s\n", saida);
+            formatVeiculo(veiculos[pos], buffer);
+            printf("%s\n", buffer);
         } // end if
+        scanf("%d", &id);
     } // end while
 
     free(veiculos);

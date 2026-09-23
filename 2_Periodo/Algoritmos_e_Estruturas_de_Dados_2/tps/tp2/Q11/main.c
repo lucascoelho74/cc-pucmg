@@ -1,0 +1,216 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
+// gcc Q11/main.c -o main
+// ./main < Q11/pub.in > meu.out
+// diff meu.out Q11 / pub.out
+
+#define MAX 100
+#define MAX_COMB 5
+#define MAX_VEIC 1000
+#define TAM_LINHA 1000
+
+typedef struct
+{
+    int ano;
+    int mes;
+    int dia;
+} Data;
+
+typedef struct
+{
+    int id;
+    char marca[MAX];
+    char modelo[MAX];
+    int ano;
+    char categoria[MAX];
+    char combustivel[MAX_COMB][MAX];
+    int nCombustivel; // quantos combustiveis o veiculo tem
+    int cilindros;
+    double cilindrada;
+    char transmissao[MAX];
+    char tracao[MAX];
+    double consumoCidade;
+    double consumoEstrada;
+    double co2;
+    bool turbo;
+    Data dataRegistro;
+} Veiculo;
+
+Data parseData(char *s)
+{
+    Data d;
+    sscanf(s, "%d-%d-%d", &d.ano, &d.mes, &d.dia);
+    return d;
+} // end parseData
+
+void formatData(Data d, char *buffer)
+{
+    sprintf(buffer, "%02d/%02d/%04d", d.dia, d.mes, d.ano);
+} // end formatData
+
+Veiculo *parseVeiculo(char *s)
+{
+    Veiculo *v = (Veiculo *)malloc(sizeof(Veiculo));
+    char combustiveis[MAX], turbo[10], data[20];
+
+    // %[^,] le tudo ate a proxima virgula (aceita espaco, ex: "Natural Gas")
+    // %99[^,] limita a 99 chars para nao estourar os vetores de tamanho MAX
+    sscanf(s, "%d,%99[^,],%99[^,],%d,%99[^,],%99[^,],%d,%lf,%99[^,],%99[^,],%lf,%lf,%lf,%9[^,],%19s",
+           &v->id, v->marca, v->modelo, &v->ano, v->categoria, combustiveis, &v->cilindros,
+           &v->cilindrada, v->transmissao, v->tracao, &v->consumoCidade, &v->consumoEstrada,
+           &v->co2, turbo, data);
+
+    // separa os combustiveis pelo ; ex: Gasoline;Electricity
+    // strtok ja devolve o pedaco sem o ';', entao basta copiar
+    // (strcpy nao e permitido; sprintf com "%s" faz a mesma copia)
+    v->nCombustivel = 0;
+    char *comb = strtok(combustiveis, ";");
+    while (comb != NULL && v->nCombustivel < MAX_COMB)
+    {
+        sprintf(v->combustivel[v->nCombustivel], "%s", comb);
+        v->nCombustivel++;
+        comb = strtok(NULL, ";");
+    } // end while
+
+    v->turbo = (strcmp(turbo, "true") == 0);
+    v->dataRegistro = parseData(data);
+    return v;
+} // end parseVeiculo
+
+void formatVeiculo(Veiculo v, char *buffer)
+{
+    char data[20];
+    formatData(v.dataRegistro, data);
+
+    // monta a lista de combustiveis separados por virgula
+    char combustiveis[MAX_COMB * MAX];
+    int tam = sprintf(combustiveis, "%s", v.combustivel[0]);
+    for (int i = 1; i < v.nCombustivel; i++)
+    {
+        tam += sprintf(combustiveis + tam, ",%s", v.combustivel[i]);
+    } // end for
+
+    // so aponta para o texto certo, sem copiar nada
+    char *turbo = "false";
+    if (v.turbo)
+    {
+        turbo = "true";
+    } // end if
+
+    sprintf(buffer, "[%d ## %s ## %s ## %d ## %s ## [%s] ## %d ## %.1f ## %s ## %s ## %.2f ## %.2f ## %.1f ## %s ## %s]",
+            v.id, v.marca, v.modelo, v.ano, v.categoria, combustiveis, v.cilindros, v.cilindrada,
+            v.transmissao, v.tracao, v.consumoCidade, v.consumoEstrada, v.co2, turbo, data);
+} // end formatVeiculo
+
+Veiculo *lerCsv(char *caminhoArquivo, int *n)
+{
+    Veiculo *veiculos = (Veiculo *)malloc(MAX_VEIC * sizeof(Veiculo));
+    char linha[TAM_LINHA];
+    *n = 0;
+
+    FILE *arq = fopen(caminhoArquivo, "r");
+    if (arq == NULL)
+    {
+        printf("Erro ao abrir %s\n", caminhoArquivo);
+        exit(1);
+    } // end if
+
+    fgets(linha, TAM_LINHA, arq); // pula o cabecalho
+    while (*n < MAX_VEIC && fgets(linha, TAM_LINHA, arq) != NULL)
+    {
+        Veiculo *v = parseVeiculo(linha);
+        veiculos[*n] = *v; // copia o conteudo para o vetor
+        free(v);           // libera o que o parseVeiculo alocou
+        (*n)++;
+    } // end while
+
+    fclose(arq);
+    return veiculos;
+} // end lerCsv
+
+// indica se chegou no fim da entrada
+bool ehFim(int id)
+{
+    return (id == -1);
+} // end ehFim
+
+// pesquisa sequencial pelo id, devolve a posicao ou -1 se nao encontrar
+int pesquisar(Veiculo *veiculos, int n, int id)
+{
+    int resp = -1;
+    for (int i = 0; i < n && resp == -1; i++)
+    {
+        if (veiculos[i].id == id)
+        {
+            resp = i;
+        } // end if
+    } // end for
+    return resp;
+} // end pesquisar
+
+// Ordenacao
+
+void swap(Veiculo **vetor, int a, int b)
+{
+    Veiculo *temp = vetor[a];
+    vetor[a] = vetor[b];
+    vetor[b] = temp;
+} // end swap
+
+// ordena os n primeiros veiculos pelo modelo
+void selecao(Veiculo **vetor, int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
+        int menor = i; // supoe que o menor esta em i
+
+        // procura alguem menor que vetor[menor] no resto do vetor
+        for (int j = i + 1; j < n; j++)
+        {
+            if (strcmp(vetor[j]->modelo, vetor[menor]->modelo) < 0)
+            {
+                menor = j;
+            } // end if
+        } // end for
+
+        swap(vetor, menor, i); // coloca o menor na posicao i
+    } // end for
+} // end selecao
+
+int main()
+{
+    int n, id;
+    char buffer[1000];
+    // Veiculo* veiculos = lerCsv("/tmp/veiculos.csv", &n); -> versao do Verde
+    Veiculo *veiculos = lerCsv("veiculos.csv", &n);
+
+    // 1) guarda o ENDERECO de cada veiculo pesquisado
+    Veiculo *selecionados[MAX_VEIC];
+    int qtd = 0;
+
+    while (scanf("%d", &id) == 1 && !ehFim(id))
+    {
+        int pos = pesquisar(veiculos, n, id);
+        if (pos != -1 && qtd < MAX_VEIC)
+        {
+            selecionados[qtd] = &veiculos[pos];
+            qtd++;
+        } // end if
+    } // end while
+
+    //  ordena pelo modelo
+    selecao(selecionados, qtd);
+
+    // 3) imprime ja ordenado
+    for (int i = 0; i < qtd; i++)
+    {
+        formatVeiculo(*selecionados[i], buffer);
+        printf("%s\n", buffer);
+    } // end for
+
+    free(veiculos);
+    return 0;
+} // end main
