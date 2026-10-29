@@ -24,8 +24,9 @@ Celula* novaCelula(int elemento) {
 Celula* topo; // Sem celula cabeca.
 
 
+// [ajuste: o comentario dizia "Cria uma fila" (erro de copiar e colar da fila.c); e uma pilha — com o Claude (IA)]
 /**
- * Cria uma fila sem elementos.
+ * Cria uma pilha sem elementos.
  */
 void start () {
    topo = NULL;

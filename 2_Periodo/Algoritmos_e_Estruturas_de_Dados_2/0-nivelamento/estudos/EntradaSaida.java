@@ -8,7 +8,7 @@ import java.util.*;
     diff  NOMEDOARQUIVO1 NOMEDOARQUIVO2       // Compara 2 arquivos
 */
 
-class Teste01 {
+class EntradaSaida {
     public static void main (String [] args){
         // Entrada
         Scanner sc = new Scanner (System.in);

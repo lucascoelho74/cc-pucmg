@@ -11,7 +11,7 @@ int main() {
     for(i=0; i < 10; i++)
         enqueue_fila(&f, i);
 
-    printf("Apos inserrir os dados: \n");
+    printf("Apos inserir os dados: \n"); // [ajuste: typo "inserrir" corrigido — com o Claude (IA)]
     print_fila(&f);
 
     x1 = dequeue_fila(&f);

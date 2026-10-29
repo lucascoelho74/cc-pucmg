@@ -1,10 +1,20 @@
 # Mac directory
 .DS_Store
 Thumbs.db
+.claude
+.gitignore
 
 # Pastas especificas
+/1_Periodo/Matematica_Discreta/livros
 /2_Periodo/Banco_de_Dados_1/extra
-
+/2_Periodo/Calculo_2/livros
+/2_Periodo/Calculo_2/oficinas
+/2_Periodo/TI2
+/2_Periodo/Engenharia_De_Software/tarefas
+/2_Periodo/Desenvolvimento_de_Interfaces_Web/tps
+/2_Periodo/Desenvolvimento_de_Interfaces_Web/estudos/estudos-front-end
+/2_Periodo/Desenvolvimento_de_Interfaces_Web/atividades/html-semana12/public
+/canvas
 # compilados
 *.class
 meu.out

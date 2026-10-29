@@ -88,10 +88,15 @@ int remove_at_dupla(ListaDupla *l, int pos){
     if(l->primeiro == l->ultimo){
         printf("\nA lista esta vazia!\n");
         return INT_MIN;
-    }else if(pos < 0 || pos > l->size-1)
+    }else if(pos < 0 || pos > l->size-1){
         printf("Erro ao tentar remover item da posicao (%d/ tamanho = %d) invalida!", pos, l->size);
-    else if(pos == l->size-1)
-        remove_end_dupla(l);
+        // [ajuste: faltava este return; sem ele a funcao devolvia lixo (comportamento indefinido, gcc -Wreturn-type).
+        //  INT_MIN e o mesmo "codigo de erro" do ramo de lista vazia — com o Claude (IA)]
+        return INT_MIN;
+    }else if(pos == l->size-1)
+        // [ajuste: faltava o "return": o valor devolvido por remove_end_dupla era descartado e a funcao
+        //  devolvia lixo (ex.: remove_begin_dupla numa lista de 1 elemento) — com o Claude (IA)]
+        return remove_end_dupla(l);
     else{
         
         CelulaDupla *ant = l->primeiro;

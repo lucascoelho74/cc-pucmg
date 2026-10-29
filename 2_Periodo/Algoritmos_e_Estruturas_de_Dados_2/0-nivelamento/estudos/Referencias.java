@@ -16,7 +16,7 @@ class Cliente {
     }
   }
 }
-class Teste02 {
+class Referencias {
   public static void main (String [] args) throws Exception{
     Scanner sc = new Scanner (System.in);
     Cliente c1 = new Cliente (13, "Joao");

@@ -65,9 +65,12 @@ int remove_at(Lista *l, int pos){
     if(l->primeiro == l->ultimo){
         printf("\nA lista esta vazia!\n");
         return INT_MIN;
-    }else if(pos < 0 || pos > l->size-1)
+    }else if(pos < 0 || pos > l->size-1){
         printf("Erro ao tentar remover item da posicao (%d/ tamanho = %d) invalida!", pos, l->size);
-    else{
+        // [ajuste: faltava este return; sem ele a funcao devolvia lixo (comportamento indefinido, gcc -Wreturn-type).
+        //  INT_MIN e o mesmo "codigo de erro" do ramo de lista vazia — com o Claude (IA)]
+        return INT_MIN;
+    }else{
         
         Celula *ant = l->primeiro;
         for(int i=0; i<pos;i++) 

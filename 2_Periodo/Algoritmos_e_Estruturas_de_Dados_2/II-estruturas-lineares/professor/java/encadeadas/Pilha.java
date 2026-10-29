@@ -7,8 +7,9 @@
 public class Pilha {
 	private Celula topo;
 
+	// [ajuste: o javadoc dizia "cria uma fila" (erro de copiar e colar da Fila); e uma pilha — com o Claude (IA)]
 	/**
-	 * Construtor da classe que cria uma fila sem elementos.
+	 * Construtor da classe que cria uma pilha sem elementos.
 	 */
 	public Pilha() {
 		topo = null;
@@ -67,7 +68,21 @@ public class Pilha {
 		return resp;
 	}
 
+	// [ajuste: javadoc e teste de pilha vazia acrescentados. Com a pilha vazia (topo == null),
+	//  "topo.elemento" dava NullPointerException. Agora devolve -1, igual ao
+	//  "int resp = -1; if (topo != null) {...}" do maior() do slide (Topico 3,
+	//  Exercicio Resolvido (3)) — com o Claude (IA)]
+	/**
+	 * Retorna o maior elemento da pilha.
+	 *
+	 * @return maior elemento, ou -1 se a pilha estiver vazia (como o maior() do
+	 *         slide T3, Exercicio Resolvido 3). Cuidado: -1 so funciona como
+	 *         "pilha vazia" se a pilha guardar apenas valores >= 0.
+	 */
 	public int getMax() {
+		if (topo == null) {
+			return -1;
+		}
 		int max = topo.elemento;
 		for (Celula i = topo.prox; i != null; i = i.prox) {
 			if (i.elemento > max)

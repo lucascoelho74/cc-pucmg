@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Teste03 {
+class Recursividade {
   public static int recursividade (int x){
     int soma = 0;
     if (x > 0){

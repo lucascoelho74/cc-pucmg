@@ -11,7 +11,7 @@ int main() {
     for(i=0; i < 10; i++)
         push_pilha(&p, i);
 
-    printf("Apos inserrir os dados: \n");
+    printf("Apos inserir os dados: \n"); // [ajuste: typo "inserrir" corrigido — com o Claude (IA)]
     print_pilha(&p);
 
     x1 = pop_pilha(&p);
