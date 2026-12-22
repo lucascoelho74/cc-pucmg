@@ -1,0 +1,26 @@
+/* página de login; o visual vem do Bootstrap + assets/css/hub.css */
+
+.login {
+  display: flex; flex-direction: column; gap: var(--esp-5);
+  width: min(480px, 100%); margin: 0 auto; padding: var(--esp-7) var(--esp-4) var(--esp-6);
+}
+.login__marca { align-self: center; margin: 0; }
+.login__inicio { align-self: center; margin: 0; }
+
+/* o botão Mostrar não encolhe ao lado da senha */
+.input-group > .btn { min-width: 92px; }
+
+/* regras da senha: cada linha vira "cumprida" quando a senha atende */
+.requisitos { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.requisitos li { display: flex; align-items: center; gap: 6px; }
+.requisitos li::before { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--borda-campo); border-radius: 50%; flex: none; }
+.requisitos .requisitos__ok { color: var(--sucesso-texto); }
+.requisitos .requisitos__ok::before {
+  content: "\2713"; display: grid; place-items: center;
+  border-color: var(--sucesso); background: var(--sucesso); color: var(--superficie);
+  font: 700 10px/1 system-ui, sans-serif;
+}
+
+@media (max-width: 480px) {
+  .login { padding-top: var(--esp-5); }
+}

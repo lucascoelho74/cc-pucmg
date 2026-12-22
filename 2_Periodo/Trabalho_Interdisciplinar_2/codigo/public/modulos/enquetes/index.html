@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Enquetes de aulão · Hub de Estudos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/hub.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- login comum: qualquer pessoa logada abre; visitante vai para o login e volta -->
+  <script src="../../assets/js/sessao.js"></script>
+</head>
+<body>
+  <script src="../../assets/js/menu.js" data-ativo="enquetes"></script>
+
+  <main class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+      <div>
+        <h1 class="h2 mb-1">Enquetes de aulão</h1>
+        <p class="text-body-secondary mb-0">A turma escolhe o tema do próximo aulão: crie uma enquete, vote e acompanhe o resultado.</p>
+      </div>
+      <!-- baixar o arquivo das enquetes é ferramenta da equipe: o script.js mostra o botão só para o professor -->
+      <button class="btn btn-outline-secondary text-nowrap" id="btn-exportar" type="button" hidden>Exportar JSON</button>
+    </div>
+
+    <!-- avisos (servidor fora do ar, enquete encerrada etc.); o script.js troca a cor entre informação e erro -->
+    <div id="aviso" class="alert alert-info mt-3 mb-0" role="alert"></div>
+
+    <!-- lista -->
+    <section id="tela-lista" aria-labelledby="titulo-lista">
+      <h2 class="visually-hidden" id="titulo-lista">Enquetes</h2>
+
+      <section class="border-top border-bottom py-3 mt-3" aria-label="Ações">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-auto d-flex flex-wrap gap-2">
+            <button class="btn btn-primary" id="btn-nova" type="button">Nova enquete</button>
+            <button class="btn btn-outline-primary" id="btn-consolidado" type="button">Resultado consolidado</button>
+          </div>
+          <p class="col-md text-md-end small text-body-secondary mb-0" id="lista-contagem"></p>
+        </div>
+      </section>
+
+      <section class="row row-cols-2 row-cols-lg-4 g-3 py-4" aria-label="Resumo das enquetes">
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Enquetes</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-enquetes">–</p>
+            <p class="small text-body-secondary mb-0">criadas pela turma</p>
+          </div></div>
+        </div>
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Ativas</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-ativas">–</p>
+            <p class="small text-body-secondary mb-0">abertas para votar</p>
+          </div></div>
+        </div>
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Votos</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-votos">–</p>
+            <p class="small text-body-secondary mb-0">somando todas as enquetes</p>
+          </div></div>
+        </div>
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Esperando o seu voto</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-pendentes">–</p>
+            <p class="small text-body-secondary mb-0">enquetes ativas em que você ainda não votou</p>
+          </div></div>
+        </div>
+      </section>
+
+      <div id="lista" class="row row-cols-1 row-cols-md-2 g-3"></div>
+    </section>
+
+    <!-- criar enquete -->
+    <section id="tela-criar" class="card mt-4" aria-labelledby="titulo-criar" hidden>
+      <div class="card-body">
+        <h2 class="h5 mb-1" id="titulo-criar">Nova enquete</h2>
+        <p class="small text-body-secondary mb-3">Campos com * são obrigatórios. A enquete começa ativa e sem votos.</p>
+        <form id="form-enquete" class="d-flex flex-column gap-3" novalidate>
+          <div class="row g-3">
+            <div class="col-md-7">
+              <label class="form-label" for="titulo">Título da enquete *</label>
+              <input class="form-control" type="text" id="titulo" maxlength="120"
+                     placeholder="Ex.: Qual tema você quer revisar no aulão?" aria-describedby="titulo-ajuda">
+              <div class="form-text" id="titulo-ajuda">Pelo menos 5 letras.</div>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="materia">Matéria *</label>
+              <select class="form-select" id="materia">
+                <option value="">Escolha a matéria</option>
+                <!-- as matérias vêm de GET /materias (script.js); a enquete grava a sigla -->
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="opcoes">
+            <legend class="form-label">Opções de tema *</legend>
+            <div id="opcoes-campos" class="d-flex flex-column gap-2"></div>
+            <button class="btn btn-outline-primary btn-sm mt-2" id="btn-add-opcao" type="button">Adicionar opção</button>
+            <div class="form-text">Pelo menos 2 opções, sem repetir.</div>
+          </fieldset>
+
+          <p id="erro" class="erro" role="alert"></p>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2 border-top pt-3">
+            <button class="btn btn-outline-secondary" id="btn-cancelar" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Criar enquete</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- votar -->
+    <section id="tela-votar" class="card mt-4" aria-labelledby="votar-titulo" hidden>
+      <div class="card-body">
+        <p class="small text-body-secondary mb-1" id="votar-materia"></p>
+        <h2 class="h5 mb-3" id="votar-titulo"></h2>
+        <form id="form-voto">
+          <fieldset>
+            <legend class="form-label">Escolha um tema</legend>
+            <div id="votar-opcoes" class="d-flex flex-column gap-2"></div>
+          </fieldset>
+          <p id="erro-voto" class="erro mt-3" role="alert"></p>
+          <div class="d-flex flex-wrap justify-content-end gap-2 border-top pt-3 mt-3">
+            <button class="btn btn-outline-secondary" type="button" id="btn-votar-voltar">Voltar às enquetes</button>
+            <button class="btn btn-primary" type="submit">Confirmar voto</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- resultado de uma enquete -->
+    <section id="tela-resultado" class="card mt-4" aria-labelledby="res-titulo" hidden>
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+          <div>
+            <p class="small text-body-secondary mb-1">Resultado da enquete</p>
+            <h2 class="h5 mb-0" id="res-titulo"></h2>
+          </div>
+          <span class="small text-body-secondary"><span id="res-materia"></span>, <span id="res-total"></span></span>
+        </div>
+        <div id="res-grafico" class="grafico-temas"></div>
+        <div class="border-top pt-3 mt-3">
+          <button class="btn btn-outline-secondary" type="button" id="btn-res-voltar">Voltar às enquetes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- votos somados por matéria -->
+    <section id="tela-consolidado" class="card mt-4" aria-labelledby="titulo-consolidado" hidden>
+      <div class="card-body">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-3">
+          <div>
+            <h2 class="h5 mb-1" id="titulo-consolidado">Resultado consolidado por matéria</h2>
+            <p class="small text-body-secondary mb-0">Soma dos votos de todas as enquetes de cada matéria: <span id="cons-enquetes"></span> e <span id="cons-votos"></span> no total.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <label class="form-label small mb-0 text-nowrap" for="cons-ordem">Ordenar por</label>
+            <select class="form-select form-select-sm w-auto" id="cons-ordem">
+              <option value="votos">Mais votadas</option>
+              <option value="nome">Nome da matéria (A a Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="cons-grafico" class="grafico-temas"></div>
+        <p id="cons-lider" class="fw-semibold mt-3 mb-1"></p>
+        <p id="cons-atualizacao" class="small text-body-secondary mb-0"></p>
+
+        <div class="border-top pt-3 mt-3">
+          <button class="btn btn-outline-secondary" type="button" id="btn-cons-voltar">Voltar às enquetes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- confirmação de exclusão (script.js, confirmarExclusao) -->
+  <div class="modal fade" id="modal-excluir" tabindex="-1" role="alertdialog" aria-labelledby="excluir-titulo" aria-describedby="excluir-texto" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="excluir-titulo">Excluir enquete?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="excluir-texto"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" type="button" id="btn-confirmar-exclusao">Excluir enquete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

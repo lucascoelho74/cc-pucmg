@@ -1,0 +1,30 @@
+desktop.ini
+Icon?
+.DS_Store
+.vscode
+Thumbs.db
+.idea/
+__MACOSX/
+node_modules
+npm-debug.log*
+package-lock.json
+.env
+.env.*
+
+CLAUDE.md
+.docs_disciplina
+.claude
+
+contexto.zip
+contexto/
+
+# ZIP de entrega das sprints: vai para o Canvas, não para o Git
+Entrega_*.zip
+
+# sobras do template da disciplina: nenhuma página usa
+# codigo/public/about.html
+# codigo/public/assets/css/style.css
+# codigo/public/assets/images/
+
+# modelos .docx e .pptx da disciplina (ficam no Canvas)
+# templates/

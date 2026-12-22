@@ -1,0 +1,85 @@
+/* Dúvidas (cadastro-duvidas.html) e relatório das dúvidas (relatorio/pages/relatorio.html).
+   O visual vem do Bootstrap + assets/css/hub.css; aqui ficam só as peças das duas telas.
+   O botão escolhido do .segmentado, os chips de filtro e as barras do "Dúvidas por tema"
+   (.grafico-temas) ficam no hub.css, porque outras telas usam o mesmo desenho.
+   Nenhuma cor solta: tudo sai das variáveis do hub.css. */
+
+/* ---------- comum ---------- */
+
+/* situação da dúvida em texto, com um ponto na cor do estado (cores em .sit-N, mais abaixo).
+   Só "Na fila" pede atenção e continua como selo (.selo--aviso); as outras são texto simples. */
+.situacao {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600; white-space: nowrap;
+  color: var(--texto-2);
+}
+.situacao::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cor-sit, var(--texto-suave));
+}
+.situacao.sit-3 { color: var(--acao-texto); }       /* respondida */
+.situacao.sit-4 { color: var(--sucesso-texto); }    /* resolvida */
+.situacao.sit-5 { color: var(--texto-suave); }      /* fechada */
+
+/* ---------- cadastro de dúvidas ---------- */
+
+/* linha embaixo do assunto: etiqueta da matéria e o texto correndo ao lado dela, sem quebrar em pilha */
+.duvida__detalhes .etiqueta-mat { margin-right: 6px; vertical-align: 1px; }
+
+/* dúvidas parecidas, dentro do formulário */
+.parecidas {
+  padding: var(--esp-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie-2);
+}
+
+/* número dentro do chip de filtro por situação */
+.chip__conta { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+
+/* linha aberta embaixo da dúvida (pergunta, respostas e "resolveu?") */
+.linha-detalhe > td { --bs-table-bg: var(--superficie-2); }
+
+/* resposta do monitor na linha aberta da tabela */
+.resposta {
+  padding: var(--esp-3);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-interno);
+  background: var(--superficie);
+}
+
+/* ---------- relatório: situação das dúvidas (cores de estado) ---------- */
+.sit-1 { --cor-sit: var(--aviso); }          /* na fila: enviada fora do horário */
+.sit-2 { --cor-sit: var(--borda-campo); }    /* aguardando resposta */
+.sit-3 { --cor-sit: var(--acao); }           /* respondida */
+.sit-4 { --cor-sit: var(--sucesso); }        /* resolvida: o aluno confirmou */
+.sit-5 { --cor-sit: var(--texto-2); }        /* fechada */
+
+.grafico-situacao { height: 16px; }
+.grafico-situacao .progress-bar { background-color: var(--cor-sit); }
+/* um fio da cor do cartão separa as partes vizinhas */
+.grafico-situacao .progress + .progress { border-left: 2px solid var(--superficie); }
+
+.legenda-situacao__item { display: flex; align-items: center; gap: var(--esp-2); margin-bottom: var(--esp-2); font: 400 14px/20px var(--font-texto); }
+.ponto-situacao { flex: none; width: 10px; height: 10px; border-radius: var(--raio-ponto); background: var(--cor-sit); }
+.legenda-situacao__numeros { margin-left: auto; font: 400 13px/18px var(--font-texto); color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.legenda-situacao__numeros b { color: var(--texto); }
+
+/* ---------- relatório: dúvidas por semana (ou por dia) ---------- */
+.grafico-semanas { display: flex; gap: var(--esp-2); overflow-x: auto; }
+.coluna-tempo { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; }
+.coluna-tempo__area {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  width: 100%; height: 180px; border-bottom: 1px solid var(--borda-forte);
+}
+.coluna-tempo__valor { font: 600 13px/18px var(--font-texto); font-variant-numeric: tabular-nums; }
+.coluna-tempo__barra { display: block; width: 75%; border-radius: var(--raio-ponto) var(--raio-ponto) 0 0; background: var(--acao); }
+.coluna-tempo__rotulo { font: 400 12px/16px var(--font-texto); color: var(--texto-2); white-space: nowrap; }
+
+
+/* no papel, as cores das barras saem mesmo com "gráficos de fundo" desligado */
+@media print {
+  .grafico-situacao .progress-bar, .ponto-situacao, .coluna-tempo__barra {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

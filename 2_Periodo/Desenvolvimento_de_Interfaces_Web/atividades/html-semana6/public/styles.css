@@ -1,0 +1,226 @@
+:root {
+  --bs-body-bg: #fbf8f4;
+  --bs-body-color: #2b2724;
+  --bs-body-font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  --bs-body-font-size: 15px;
+  --bs-body-line-height: 1.6;
+  --bs-emphasis-color: #2b2724;
+  --bs-border-color: #e4dbcf;
+  --bs-border-radius: 10px;
+  --bs-link-color-rgb: 141, 83, 39;
+  --bs-link-hover-color-rgb: 111, 65, 32;
+}
+
+/* compensa a altura do cabecalho fixo ao pular para uma ancora */
+html {
+  scroll-padding-top: 90px;
+}
+
+/* 2. TIPOGRAFIA */
+/* os tamanhos de h1 e h2 ficam por conta do Bootstrap, que ja cresce
+   junto com a largura da tela; aqui so entra o que e do projeto */
+.etiqueta {
+  margin-bottom: 10px;
+  color: #8d5327;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.abertura h1 em {
+  color: #8d5327;
+  font-style: normal;
+}
+
+.linha-fina {
+  max-width: 62ch;
+  color: #6d635c;
+}
+
+.secao-apoio {
+  max-width: 62ch;
+  color: #6d635c;
+  font-size: 14px;
+}
+
+code {
+  padding: 1px 5px;
+  background-color: #f2ebe1;
+  border-radius: 4px;
+  color: #8d5327;
+}
+
+/* 3. CABECALHO */
+.cabecalho {
+  background-color: #f2ebe1;
+  border-bottom: 1px solid #e4dbcf;
+}
+
+.marca-nome {
+  display: block;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.marca-sub {
+  display: block;
+  color: #6d635c;
+  font-size: 12px;
+}
+
+.navbar .nav-link {
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: #2b2724;
+  font-size: 13px;
+}
+
+.navbar .nav-link:hover {
+  background-color: #e4dbcf;
+  color: #2b2724;
+}
+
+/* o destaque precisa vencer o :hover acima, por isso repete a cor */
+.navbar .menu-destaque,
+.navbar .menu-destaque:hover {
+  background-color: #8d5327;
+  color: #fbf8f4;
+}
+
+.navbar .menu-destaque:hover {
+  background-color: #6f4120;
+}
+
+.navbar-toggler {
+  border-color: #e4dbcf;
+}
+
+/* 4. FORMULARIO */
+/* o bloco bege envolve a row: se o fundo ficasse na propria row, as
+   margens negativas das colunas vazariam para fora do padding */
+.formulario-busca {
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+}
+
+.formulario-busca .form-label {
+  margin-bottom: 6px;
+  color: #6d635c;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-control,
+.form-select {
+  background-color: #fbf8f4;
+  font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #8d5327;
+  box-shadow: 0 0 0 3px rgba(141, 83, 39, 0.2);
+}
+
+.btn-terracota {
+  background-color: #8d5327;
+  color: #fbf8f4;
+  font-size: 14px;
+}
+
+.btn-terracota:hover,
+.btn-terracota:focus {
+  background-color: #6f4120;
+  color: #fbf8f4;
+}
+
+.aviso-form {
+  color: #6d635c;
+  font-size: 12px;
+}
+
+/* 5. CARTOES */
+.card {
+  --bs-card-bg: #f2ebe1;
+  --bs-card-border-color: #e4dbcf;
+}
+
+/* altura fixa junto do object-fit-cover: as nove fotos entram na mesma
+   faixa mesmo vindo com proporcoes diferentes */
+.cartao-imagem {
+  height: 150px;
+}
+
+.cartao-selo {
+  padding: 3px 9px;
+  background-color: #8d5327;
+  color: #fbf8f4;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: normal;
+}
+
+.cartao-unidade {
+  margin-bottom: 6px;
+  color: #6d635c;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cartao-resumo {
+  color: #6d635c;
+  font-size: 13px;
+}
+
+.lista-conteudos {
+  font-size: 13px;
+}
+
+.lista-conteudos li {
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid #8d5327;
+}
+
+/* irmao adjacente: separa so os itens do meio, nunca o primeiro */
+.lista-conteudos li + li {
+  border-top: 1px solid #e4dbcf;
+}
+
+.pratica-nome {
+  margin-bottom: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 6. RODAPE */
+.rodape {
+  background-color: #f2ebe1;
+}
+
+.rodape-titulo {
+  margin-bottom: 8px;
+  color: #8d5327;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rodape-texto {
+  color: #6d635c;
+  font-size: 13px;
+}
+
+.rodape-menu .nav-link {
+  padding: 2px 0;
+  color: #6d635c;
+  font-size: 13px;
+}
+
+.rodape-menu .nav-link:hover {
+  color: #2b2724;
+}

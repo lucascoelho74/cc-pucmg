@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Publicar estudos · Hub de Estudos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/hub.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- login comum: só monitor e professor publicam estudos (adm também passa) -->
+  <script src="../../assets/js/sessao.js" data-cargos="monitor professor"></script>
+</head>
+<body>
+  <script src="../../assets/js/menu.js" data-ativo="publicar"></script>
+
+  <main class="container py-4">
+    <a class="voltar" href="../estudos/estudos.html">
+      <svg class="ic ic--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      Catálogo de estudos
+    </a>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Publicar estudos</h1>
+        <p class="text-body-secondary mb-0">Publique aqui um estudo feito de páginas HTML, com uma ou várias páginas, ou um lote de estudos. O que você publica aqui entra no catálogo de estudos; você edita e exclui na lista do fim da página.</p>
+      </div>
+      <a class="btn btn-outline-secondary text-nowrap" href="../estudos/cadastro-estudos.html" title="Para material de um arquivo só: PDF, slides, documento, imagem ou vídeo">Cadastro de estudos</a>
+    </div>
+
+    <!-- erro de comunicação com o servidor; o app.js preenche e mostra -->
+    <div class="alert alert-danger mb-4" id="aviso" role="alert" tabindex="-1" hidden></div>
+
+    <div class="row g-4 align-items-start">
+      <section class="col-12 col-lg-7" aria-labelledby="form-title">
+        <div class="card"><div class="card-body">
+          <h2 class="h5 mb-1" id="form-title">Novo estudo</h2>
+          <p class="small text-body-secondary mb-3">Campos com * são obrigatórios.</p>
+
+          <form id="form-estudo" class="d-flex flex-column gap-3" novalidate>
+            <div>
+              <label for="titulo" class="form-label">Título *</label>
+              <input type="text" class="form-control" id="titulo" maxlength="100" placeholder="Ex.: Atividade de logaritmos" aria-describedby="titulo-erro">
+              <div class="invalid-feedback" id="titulo-erro"></div>
+            </div>
+
+            <div>
+              <label for="descricao" class="form-label">Descrição *</label>
+              <textarea class="form-control" id="descricao" rows="3" placeholder="O que o estudo explica e para quem ele serve" aria-describedby="descricao-erro"></textarea>
+              <div class="invalid-feedback" id="descricao-erro"></div>
+            </div>
+
+            <div>
+              <label for="materia" class="form-label">Matéria *</label>
+              <select class="form-select" id="materia" aria-describedby="ajuda-materia materia-erro">
+                <option value="">Carregando as matérias...</option>
+              </select>
+              <div id="ajuda-materia" class="form-text">Só aparecem as matérias em que você é monitor ou professor.</div>
+              <div class="invalid-feedback" id="materia-erro"></div>
+            </div>
+
+            <div>
+              <label for="palavras" class="form-label">Palavras-chave *</label>
+              <input type="text" class="form-control" id="palavras" placeholder="Ex.: logaritmo, potência" aria-describedby="ajuda-palavras palavras-erro">
+              <div id="ajuda-palavras" class="form-text">De 1 a 10, separadas por vírgula. Elas ajudam a turma a achar o estudo na busca do catálogo.</div>
+              <div class="invalid-feedback" id="palavras-erro"></div>
+            </div>
+
+            <div>
+              <label for="enderecos" class="form-label">Páginas do estudo *</label>
+              <input type="text" class="form-control" id="enderecos" placeholder="https://arquivos.exemplo.br/estudos/avl.html" aria-describedby="ajuda-enderecos enderecos-erro">
+              <div id="ajuda-enderecos" class="form-text">Link de cada página HTML do estudo, começando com https://. O catálogo abre a primeira; se houver outras, separe os links com vírgula.</div>
+              <div class="invalid-feedback" id="enderecos-erro"></div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-end gap-2 border-top pt-3">
+              <button type="submit" id="btn-salvar" class="btn btn-primary">Publicar estudo</button>
+              <button type="button" id="btn-cancelar" class="btn btn-outline-secondary d-none">Cancelar edição</button>
+            </div>
+          </form>
+        </div></div>
+      </section>
+
+      <section class="col-12 col-lg-5" aria-labelledby="titulo-lote">
+        <div class="card"><div class="card-body">
+          <h2 class="h5 mb-1" id="titulo-lote">Lote de estudos</h2>
+          <p class="small text-body-secondary mb-3">O lote reúne estudos prontos para entrar de uma vez. Confira primeiro: a lista mostra o que está completo e o que falta em cada estudo. Depois publique os completos no catálogo.</p>
+
+          <button type="button" id="btn-importar" class="btn btn-outline-secondary mb-3">Conferir o lote</button>
+
+          <h3 class="h6 mb-2" id="rotulo-relatorio">Resultado da conferência</h3>
+          <div id="log-box" class="lote" role="status" aria-labelledby="rotulo-relatorio">
+            <p class="sem-evento">Nenhum lote conferido ainda.</p>
+          </div>
+
+          <div class="lote__publicar mt-3" id="lote-publicar" hidden>
+            <label for="lote-materia" class="form-label">Matéria dos estudos do lote</label>
+            <select class="form-select mb-1" id="lote-materia" aria-describedby="ajuda-lote-materia"></select>
+            <div id="ajuda-lote-materia" class="form-text mb-3">Vale para os estudos do lote que não dizem a matéria.</div>
+            <button type="button" id="btn-publicar-lote" class="btn btn-primary">Publicar os completos no catálogo</button>
+          </div>
+        </div></div>
+      </section>
+    </div>
+
+    <section class="card mt-4" aria-labelledby="titulo-lista"><div class="card-body">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+        <h2 class="h5 mb-0" id="titulo-lista">Estudos publicados</h2>
+        <button type="button" id="btn-recarregar" class="btn btn-sm btn-outline-secondary">Atualizar lista</button>
+      </div>
+      <p class="small text-body-secondary mb-3">Os estudos que saíram desta página e que você pode alterar: os seus e os das matérias em que você é monitor ou professor.</p>
+
+      <div class="table-responsive" id="tabela-area">
+        <table class="table table-hover table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Estudo</th>
+              <th>Matéria</th>
+              <th>Páginas</th>
+              <th>Publicação</th>
+              <th><span class="visually-hidden">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-estudos">
+            <tr><td colspan="5" class="text-center text-secondary">Carregando os estudos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="vazio" id="vazio" hidden>
+          <p class="vazio__titulo">Nenhum estudo publicado por aqui ainda</p>
+          <p class="vazio__texto">Preencha o formulário acima para publicar o primeiro. Ele aparece nesta lista e no catálogo de estudos.</p>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- confirmação de exclusão (app.js, confirmarExclusao) -->
+  <div class="modal fade" id="modal-excluir" tabindex="-1" role="alertdialog" aria-labelledby="excluir-titulo" aria-describedby="excluir-texto" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="excluir-titulo">Excluir estudo?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body"><p class="mb-0" id="excluir-texto"></p></div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" type="button" id="btn-confirmar-exclusao">Excluir estudo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-area d-print-none"><div class="toast text-bg-dark" id="toast" role="status" aria-live="polite"><div class="toast-body"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 #ifndef EXERCICIOS_HPP
 #define EXERCICIOS_HPP
 
-#include "funcoes.h"
+#include "funcoes.hpp"
 
 // ------------------------------------------------------------------------------------------------
 // Exercicio 01:

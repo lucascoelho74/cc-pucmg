@@ -323,16 +323,18 @@ Por padrão, `width`/`height` medem só o **conteúdo**; padding e border somam 
 
 Derivadas: `margin-top | -right | -bottom | -left`, `padding-top | …`, `border-top | …`.
 
-### Atalho com 1 a 4 valores (vale para margin, padding, border)
+### Atalho com 1 a 4 valores (vale para margin, padding, border-width)
 
 | Valores | Aplicação | Exemplo |
 |---|---|---|
-| 1 | Todos os lados | `border: 10px;` |
-| 2 | 1º → top e bottom · 2º → right e left | `border: 5px 20px;` |
-| 3 | 1º → top · 2º → right e left · 3º → bottom | `border: 5px 20px 10px;` |
-| 4 | Sentido **horário**: top, right, bottom, left | `border: 5px 20px 10px 20px;` |
+| 1 | Todos os lados | `border-width: 10px;` |
+| 2 | 1º → top e bottom · 2º → right e left | `border-width: 5px 20px;` |
+| 3 | 1º → top · 2º → right e left · 3º → bottom | `border-width: 5px 20px 10px;` |
+| 4 | Sentido **horário**: top, right, bottom, left | `border-width: 5px 20px 10px 20px;` |
 
 Mnemônico para 4 valores: **TRBL** ("*trouble*").
+
+⚠️ O slide escreve os exemplos com `border:`, mas o atalho `border` aceita **uma** espessura só (mais estilo e cor, como em `border: solid 20px black`). Com 2 a 4 espessuras o navegador descarta a linha inteira. Os 4 valores funcionam em `border-width`, `margin` e `padding`.
 
 ## 10. Tipografia
 

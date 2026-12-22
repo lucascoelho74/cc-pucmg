@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Correção do exercício · Hub de Estudos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/hub.css">
+  <link rel="stylesheet" href="css/relatorio.css">
+  <!-- Login comum: qualquer pessoa logada abre; sem login vai para a tela de entrada -->
+  <script src="../../assets/js/sessao.js"></script>
+</head>
+<body>
+  <script src="../../assets/js/menu.js" data-ativo="desempenho"></script>
+
+  <main class="container py-4">
+    <a class="voltar" id="btnBackToMateria" href="index.html">
+      <svg class="ic ic--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      <span id="btnBackToMateriaLabel">Voltar ao desempenho</span>
+    </a>
+
+    <!-- aviso de servidor fora do ar ou com erro (js/api.js) -->
+    <div id="offlineAlertContainer" class="mt-3" hidden></div>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-2" id="exerciseSubject" hidden>
+      <span class="etiqueta-mat" id="exerciseSubjectBadge"></span>
+      <span class="text-body-secondary small" id="exerciseSubjectName"></span>
+    </div>
+    <h1 class="h2 mb-1" id="exerciseTitle">Carregando a correção…</h1>
+    <!-- descrição da atividade (js/exercicio.js preenche quando o banco tem) -->
+    <p class="text-body-secondary mb-0" id="exerciseDescription" hidden></p>
+
+    <div class="vazio mt-3" id="exercicioVazio" hidden>
+        <p class="vazio__titulo" id="exercicioVazioTitulo"></p>
+        <p class="vazio__texto" id="exercicioVazioTexto"></p>
+        <div class="vazio__acoes"><a class="btn btn-outline-secondary btn-sm" href="index.html">Voltar ao desempenho</a></div>
+    </div>
+
+    <div id="conteudoExercicio">
+      <div class="row g-4 mb-4 mt-0">
+        <section class="col-12 col-lg-5" aria-labelledby="titulo-resultado">
+          <div class="caixa h-100">
+            <h2 class="titulo-caixa" id="titulo-resultado">Resultado</h2>
+            <dl class="resultado">
+              <div><dt>Nota</dt><dd id="scoreEarned">Carregando…</dd></div>
+              <div><dt>Aproveitamento</dt><dd id="scorePercent"></dd></div>
+              <div><dt>Questões certas</dt><dd id="scoreQuestionsRatio"></dd></div>
+              <div><dt>Enviado em</dt><dd id="exerciseDateSubmit"></dd></div>
+              <div><dt>Corrigido em</dt><dd id="exerciseDateCorrection"></dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="col-12 col-lg-7" aria-labelledby="titulo-comentario">
+          <div class="caixa h-100">
+            <h2 class="titulo-caixa" id="titulo-comentario">Comentário do professor</h2>
+            <p class="comentario" id="professorFeedbackText">Carregando…</p>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="titulo-questoes">
+        <h2 class="h5 mb-1" id="titulo-questoes">Questões</h2>
+        <p class="small text-body-secondary mb-3">Embaixo de cada alternativa errada vem a explicação do erro.</p>
+        <div class="d-flex flex-column gap-4" id="questionsContainer">
+          <p class="sem-evento">Carregando as questões…</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/exercicio.js"></script>
+</body>
+</html>

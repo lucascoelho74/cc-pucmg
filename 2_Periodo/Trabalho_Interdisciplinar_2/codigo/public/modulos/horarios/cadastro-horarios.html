@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Cadastro de horários da monitoria · Hub de Estudos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/hub.css">
+  <link rel="stylesheet" href="cadastro-horarios.css">
+  <!-- login comum da equipe: só monitor e professor (e adm) abrem o cadastro -->
+  <script src="../../assets/js/sessao.js" data-cargos="monitor professor"></script>
+</head>
+<body>
+  <script src="../../assets/js/menu.js" data-ativo="cadastro-horarios"></script>
+
+  <main class="container py-4">
+    <a class="voltar" href="consulta-horarios.html">
+      <svg class="ic ic--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      Voltar aos horários
+    </a>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div>
+        <h1 class="h2 mb-1">Cadastro de horários da monitoria</h1>
+        <p class="text-body-secondary mb-0">Os alunos veem esses horários na consulta de horários da monitoria. Clique em um horário da grade ou da lista para editar ou excluir.</p>
+      </div>
+      <a class="btn btn-outline-secondary text-nowrap" href="consulta-horarios.html">Ver a consulta</a>
+    </div>
+
+    <div id="aviso-servidor" class="mb-4" hidden></div>
+
+    <div class="pagina__grade">
+      <section class="caixa" aria-labelledby="titulo-form">
+        <h2 class="h5 mb-1" id="titulo-form">Novo horário</h2>
+        <p class="painel__ajuda" id="ajuda-form">Campos com * são obrigatórios. O atendimento deve ficar entre 08:00 e 22:00.</p>
+
+        <form id="form-horario" class="formulario" novalidate aria-describedby="ajuda-form">
+          <input type="hidden" id="horario-id">
+
+          <div class="campo-grupo">
+            <label class="form-label" for="monitor">Monitor *</label>
+            <select class="form-select" id="monitor" name="monitor"></select>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="form-label" for="turma">Turma *</label>
+            <select class="form-select" id="turma" name="turma"></select>
+            <div class="form-text">Só aparecem as turmas em que a pessoa escolhida é monitora.</div>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="form-label" for="dia-semana">Dia da semana *</label>
+            <select class="form-select" id="dia-semana" name="dia-semana">
+              <option value="2">Segunda-feira</option>
+              <option value="3">Terça-feira</option>
+              <option value="4">Quarta-feira</option>
+              <option value="5">Quinta-feira</option>
+              <option value="6">Sexta-feira</option>
+              <option value="7">Sábado</option>
+            </select>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6 campo-grupo">
+              <label class="form-label" for="hora-inicio">Hora inicial *</label>
+              <input class="form-control" id="hora-inicio" name="hora-inicio" type="time">
+            </div>
+            <div class="col-6 campo-grupo">
+              <label class="form-label" for="hora-fim">Hora final *</label>
+              <input class="form-control" id="hora-fim" name="hora-fim" type="time">
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="form-label" for="local">Local</label>
+            <input class="form-control" id="local" name="local" type="text" maxlength="60" placeholder="Ex.: Laboratório 3 ou Online (Teams)">
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2 border-top pt-3">
+            <button class="btn btn-outline-danger me-auto" type="button" id="btn-excluir" hidden>Excluir</button>
+            <button class="btn btn-outline-secondary" type="button" id="btn-limpar">Limpar</button>
+            <button class="btn btn-primary" type="submit" id="btn-salvar">Salvar horário</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="coluna">
+        <section class="caixa" aria-labelledby="titulo-grade">
+          <div class="painel__topo">
+            <h2 class="h5 mb-0" id="titulo-grade">Grade semanal</h2>
+            <div class="filtro">
+              <label class="visually-hidden" for="filtro-monitor">Filtrar por monitor</label>
+              <select class="form-select" id="filtro-monitor">
+                <option value="todos">Todos os monitores</option>
+              </select>
+            </div>
+          </div>
+          <p class="painel__ajuda mb-3">Clique em um horário para editar ou excluir.</p>
+          <div class="grade-semana" id="grade"></div>
+        </section>
+
+        <section class="caixa" aria-labelledby="titulo-lista">
+          <div class="painel__topo">
+            <h2 class="h5 mb-0" id="titulo-lista">Horários cadastrados</h2>
+            <span class="painel__contador" id="contador" aria-live="polite"></span>
+          </div>
+          <div class="table-responsive" id="tabela-area">
+            <table class="table table-hover table-sm align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Monitor</th>
+                  <th>Turma</th>
+                  <th>Dia</th>
+                  <th>Horário</th>
+                  <th>Local</th>
+                  <th><span class="visually-hidden">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="tabela-corpo"></tbody>
+            </table>
+          </div>
+          <div class="vazio" id="vazio" hidden>
+              <p class="vazio__titulo" id="vazio-titulo">Nenhum horário cadastrado</p>
+              <p class="vazio__texto">Preencha o formulário ao lado. O horário aparece aqui e na grade semanal.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-area d-print-none"><div class="toast text-bg-dark" id="toast" role="status" aria-live="polite"><div class="toast-body"></div></div></div>
+
+  <div class="modal fade" id="modal-exclusao" tabindex="-1" aria-labelledby="modal-titulo" aria-describedby="modal-texto" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-titulo">Excluir horário?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0" id="modal-texto"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" id="btn-cancelar-exclusao" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" type="button" id="btn-confirmar-exclusao">Excluir horário</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="cadastro-horarios.js"></script>
+</body>
+</html>

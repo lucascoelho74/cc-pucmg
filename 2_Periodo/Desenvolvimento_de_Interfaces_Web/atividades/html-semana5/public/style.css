@@ -1,0 +1,462 @@
+/* 1. RESET E BOX MODEL */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* compensa a altura do cabecalho fixo ao pular para uma ancora;
+   no celular marca e menu ficam empilhados, entao o cabecalho e mais alto */
+html { scroll-padding-top: 130px; }
+
+/* rolagem suave nas ancoras, so para quem nao pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fbf8f4;
+  color: #2b2724;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+
+ul { padding: 0; list-style: none; }
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+
+/* 2. TIPOGRAFIA */
+/* mobile first: estes sao os tamanhos do celular,
+   as media queries do fim do arquivo aumentam para tablet e desktop */
+h1 { font-size: 28px; line-height: 1.15; }
+
+h2 { font-size: 22px; }
+
+h3 { font-size: 17px; }
+
+.etiqueta {
+  margin-bottom: 10px;
+  color: #8d5327;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+strong { color: #2b2724; }
+
+code {
+  padding: 1px 5px;
+  background-color: #f2ebe1;
+  border-radius: 4px;
+}
+
+
+/* 3. CABECALHO */
+.cabecalho {
+  position: sticky;              /* posicionamento 1 de 2 */
+  top: 0;
+  z-index: 10;
+  background-color: #f2ebe1;
+  border-bottom: 1px solid #e4dbcf;
+}
+
+/* flex em coluna: no celular a marca fica em cima e o menu embaixo */
+.cabecalho-interno {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+}
+
+.marca { display: block; text-decoration: none; }
+
+.marca-nome {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.marca-sub {
+  display: block;
+  color: #6d635c;
+  font-size: 12px;
+}
+
+/* combinacao: menu > lista > item > link */
+.menu ul {
+  display: flex;
+  gap: 6px;
+}
+
+/* no celular os tres links dividem a largura da tela por igual */
+.menu ul li { flex: 1; }
+
+.menu ul li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.menu ul li a:hover { background-color: #e4dbcf; }
+
+.menu ul li a.menu-destaque {
+  background-color: #8d5327;
+  color: #fbf8f4;
+}
+
+.menu ul li a.menu-destaque:hover { background-color: #6f4120; }
+
+
+/* 4. FORMULARIO */
+/* grid de uma coluna no celular: campos e botao empilhados,
+   com o botao esticado na largura toda */
+.formulario-busca {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 8px;
+  padding: 18px;
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+}
+
+/* sem isso o select com opcoes longas alarga a coluna do grid */
+.campo { min-width: 0; }
+
+/* combinacao com hierarquia: formulario > campo > rotulo */
+.formulario-busca > .campo > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #6d635c;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.entrada {
+  width: 100%;
+  padding: 9px 12px;
+  background-color: #fbf8f4;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.entrada:focus {
+  outline: 2px solid #8d5327;
+  outline-offset: 1px;
+}
+
+.botao {
+  padding: 10px 20px;
+  background-color: #8d5327;
+  color: #fbf8f4;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.botao:hover { background-color: #6f4120; }
+
+.aviso-form {
+  color: #6d635c;
+  font-size: 12px;
+}
+
+
+/* 5. SECOES */
+.conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.abertura,
+.busca,
+.temas,
+.praticas {
+  padding: 32px 0;
+  border-bottom: 1px solid #e4dbcf;
+}
+
+/* no celular texto e imagem ficam empilhados; no desktop viram duas colunas */
+.abertura {
+  display: grid;
+  gap: 28px;
+}
+
+.abertura h1 { max-width: 16ch; }
+
+.abertura h1 em { color: #8d5327; font-style: normal; }
+
+.linha-fina {
+  max-width: 62ch;
+  margin-top: 18px;
+  color: #6d635c;
+}
+
+.abertura-figura { margin: 0; }
+
+.abertura-figura img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+}
+
+.secao-cabecalho { margin-bottom: 26px; }
+
+.secao-apoio {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: #6d635c;
+  font-size: 14px;
+}
+
+
+/* 6. CARTOES DE TEMA */
+/* uma coluna no celular; as media queries passam para duas e depois tres.
+   o grid estica os cartoes da mesma linha ate a mesma altura */
+.grade-temas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.cartao-tema {
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* o bloco da imagem ancora o selo que flutua sobre ela */
+.cartao-imagem {
+  position: relative;            /* posicionamento 2 de 2 */
+  height: 150px;
+}
+
+/* combinacao: bloco de imagem > imagem */
+.cartao-imagem > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cartao-selo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  background-color: #8d5327;
+  color: #fbf8f4;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.cartao-corpo { padding: 18px; }
+
+.cartao-unidade {
+  margin-bottom: 6px;
+  color: #6d635c;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* combinacao: cartao > corpo > titulo */
+.cartao-tema > .cartao-corpo h3 { margin-bottom: 8px; }
+
+.cartao-resumo {
+  color: #6d635c;
+  font-size: 13px;
+}
+
+.lista-conteudos {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.lista-conteudos li {
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid #8d5327;
+}
+
+/* irmao adjacente: separa so os itens do meio, nunca o primeiro */
+.cartao-tema .lista-conteudos li + li { border-top: 1px solid #e4dbcf; }
+
+
+/* 7. PRATICAS */
+/* uma coluna no celular, duas no tablet e quatro no desktop */
+.grade-praticas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.cartao-pratica {
+  padding: 18px;
+  background-color: #f2ebe1;
+  border: 1px solid #e4dbcf;
+  border-radius: 10px;
+}
+
+/* flex: nome da pratica a esquerda e o selo encostado a direita */
+.pratica-nome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* dentro da pratica o selo acompanha o texto, entao volta ao fluxo normal */
+.cartao-pratica .cartao-selo { position: static; }
+
+
+/* 8. RODAPE */
+.rodape {
+  background-color: #f2ebe1;
+  border-top: 1px solid #e4dbcf;
+}
+
+/* grid de uma coluna no celular; a partir do tablet vira tres colunas */
+.rodape-interno {
+  display: grid;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.rodape-titulo {
+  margin-bottom: 8px;
+  color: #8d5327;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rodape-texto {
+  color: #6d635c;
+  font-size: 13px;
+}
+
+/* no celular os links do rodape ficam lado a lado,
+   quebrando a linha se faltar espaco */
+.rodape-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+/* combinacao: rodape > menu > lista > item > link */
+.rodape-menu ul li a {
+  color: #6d635c;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.rodape-menu ul li a:hover { color: #2b2724; }
+
+
+/* 9. RESPONSIVIDADE — TABLET (a partir de 600px) */
+@media (min-width: 600px) {
+
+  /* com marca e menu na mesma linha o cabecalho fica mais baixo */
+  html { scroll-padding-top: 90px; }
+
+  h1 { font-size: 34px; }
+
+  h2 { font-size: 26px; }
+
+  /* marca a esquerda e menu a direita, na mesma linha */
+  .cabecalho-interno {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+  }
+
+  /* cada link volta a ter so a largura do proprio texto */
+  .menu ul li { flex: none; }
+
+  .conteudo { padding: 0 24px; }
+
+  .abertura,
+  .busca,
+  .temas,
+  .praticas { padding: 48px 0; }
+
+  /* assunto ocupa a linha de cima; unidade e botao dividem a de baixo */
+  .formulario-busca {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .formulario-busca > .campo:first-child { grid-column: 1 / -1; }
+
+  .grade-temas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .grade-praticas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .rodape-interno {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 36px 24px;
+  }
+
+  /* com coluna propria no rodape, os links voltam a ficar um embaixo do outro */
+  .rodape-menu ul {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+
+/* 10. RESPONSIVIDADE — DESKTOP (a partir de 960px) */
+@media (min-width: 960px) {
+
+  h1 { font-size: 40px; }
+
+  /* abertura em duas colunas: texto a esquerda, imagem a direita */
+  .abertura {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 64px 0;
+  }
+
+  /* busca numa linha so: assunto largo, unidade mais estreita e o botao */
+  .formulario-busca { grid-template-columns: 2fr 1fr auto; }
+
+  .formulario-busca > .campo:first-child { grid-column: auto; }
+
+  /* nove temas em tres colunas: uma grade 3 x 3 */
+  .grade-temas { grid-template-columns: repeat(3, 1fr); }
+
+  .grade-praticas { grid-template-columns: repeat(4, 1fr); }
+
+  .rodape-interno { grid-template-columns: 2fr 1fr 1fr; }
+}

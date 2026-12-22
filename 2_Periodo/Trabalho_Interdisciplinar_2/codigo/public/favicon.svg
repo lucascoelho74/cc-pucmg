@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- ícone da aba: um H com o traço de marca-texto amarelo do menu -->
+  <rect width="32" height="32" rx="7" fill="#0e1c1f"/>
+  <rect x="5" y="21" width="22" height="5" rx="1.5" fill="#fddb72"/>
+  <path d="M10 7v15M22 7v15M10 14.5h12" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+</svg>

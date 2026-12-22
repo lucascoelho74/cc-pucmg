@@ -4,34 +4,54 @@
 # by PUC-Minas - CRC - 2026-1
 #
 # Usage:
-#       make
-#       make -f Makefile
-#       make compile
-#       make run
-#       make clean
+#       make            -> limpa tela, compila, mostra warnings, roda
+#       make compile    -> apenas compila
+#       make run        -> apenas roda
+#       make clean      -> apaga o executavel
 #
 NAME   = main
-CC     = g++
 EXT    = .cpp
+CC     = g++
 LIBS   = -lm
 CFLAGS = -g -Wall -I.
-SHELL  = cmd
 
-all: backup compile run clean
+# ---------------------------------------------------------------
+# Deteccao do sistema operacional
+# ---------------------------------------------------------------
+ifeq ($(OS),Windows_NT)
+    # Windows
+    SHELL   = cmd
+    EXEC    = $(NAME).exe
+    RUN     = $(EXEC)
+    RM      = del /Q
+    NULL    = 2>nul
+    CLS     = cls
+else
+    # macOS / Linux
+    EXEC    = $(NAME)
+    RUN     = ./$(EXEC)
+    RM      = rm -f
+    NULL    = 2>/dev/null
+    CLS     = clear
+endif
 
-backup:
-	copy $(NAME).cpp $(NAME).bak
+# ---------------------------------------------------------------
+# Alvos
+# ---------------------------------------------------------------
+# alvo padrao: limpa tela ANTES de compilar, assim warnings ficam visiveis
+all:
+	@$(CLS)
+	@$(MAKE) --no-print-directory clean
+	@$(MAKE) --no-print-directory compile
+	@$(MAKE) --no-print-directory run
 
-compile:
-	$(CC) -o $(NAME) $(NAME)$(EXT) $(LIBS) $(CFLAGS)
-# pause
+compile: $(NAME)$(EXT)
+	@$(CC) -o $(NAME) $(NAME)$(EXT) $(LIBS) $(CFLAGS)
 
 run:
-	@cls
-	@$(NAME).exe
-	@cls
+	@$(RUN)
+	@$(RM) $(EXEC) $(NULL)
 
 .PHONY: clean
 clean:
-	@del /Q $(NAME).exe 2>nul
-	@del /Q $(NAME).bak 2>nul
+	@$(RM) $(EXEC) $(NULL)

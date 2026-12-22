@@ -2,19 +2,35 @@
 .DS_Store
 Thumbs.db
 .claude
-.gitignore
+
+# Livros didaticos (qualquer pasta livros ou N-livros)
+livros/
+*-livros/
+
+# Slide de somatorios
+unidade01b1_somatorios*.pdf
 
 # Pastas especificas
-/1_Periodo/Matematica_Discreta/livros
 /2_Periodo/Banco_de_Dados_1/extra
-/2_Periodo/Calculo_2/livros
 /2_Periodo/Calculo_2/oficinas
-/2_Periodo/TI2
-/2_Periodo/Engenharia_De_Software/tarefas
+/2_Periodo/Engenharia_de_Software/tarefas
 /2_Periodo/Desenvolvimento_de_Interfaces_Web/tps
 /2_Periodo/Desenvolvimento_de_Interfaces_Web/estudos/estudos-front-end
-/2_Periodo/Desenvolvimento_de_Interfaces_Web/atividades/html-semana12/public
-/canvas
+/2_Periodo/Desenvolvimento_de_Interfaces_Web/atividades/html-semana12/public/config.js
+/2_Periodo/Algoritmos_e_Estruturas_de_Dados_2/VII-atividades/beecrowd
+
+# TI2: parte pesada (62 MB de PDFs e imagens; tem tambem as entrevistas)
+/2_Periodo/Trabalho_Interdisciplinar_2/docs
+
+# TI2: senhas (hashes das contas e arquivos com a senha de teste em texto)
+/2_Periodo/Trabalho_Interdisciplinar_2/codigo/db/db.json
+/2_Periodo/Trabalho_Interdisciplinar_2/servidor.js
+/2_Periodo/Trabalho_Interdisciplinar_2/codigo/README.md
+/2_Periodo/Trabalho_Interdisciplinar_2/codigo/public/sobre.html
+/2_Periodo/Trabalho_Interdisciplinar_2/codigo/public/modulos/*/README.md
+/2_Periodo/Trabalho_Interdisciplinar_2/codigo/public/modulos/*/README-CORRECAO.md
+/2_Periodo/Trabalho_Interdisciplinar_2/codigo/public/modulos/publicarEstudo/doc.md
+
 # compilados
 *.class
 meu.out

@@ -124,7 +124,7 @@ class Patricia {
       String palavra = string(no);
 
       for(int i = 0; i < palavra.length(); i++){
-         if(palavra.charat(i) == 'A'){
+         if(palavra.charAt(i) == 'A'){ // [ajuste: era charat, nao compilava]
             resp++;
          }
       }

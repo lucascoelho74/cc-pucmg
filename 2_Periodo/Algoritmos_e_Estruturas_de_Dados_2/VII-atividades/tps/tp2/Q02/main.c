@@ -98,6 +98,12 @@ void formatVeiculo(Veiculo v, char *buffer)
 Veiculo *lerCsv(const char *caminhoArquivo, int *n)
 {
     FILE *arq = fopen(caminhoArquivo, "r");
+    if (arq == NULL)
+    {
+        printf("Erro ao abrir %s\n", caminhoArquivo);
+        exit(1);
+    } // end if
+
     Veiculo *veiculos = (Veiculo *)malloc(1000 * sizeof(Veiculo));
     char linha[300];
     *n = 0;

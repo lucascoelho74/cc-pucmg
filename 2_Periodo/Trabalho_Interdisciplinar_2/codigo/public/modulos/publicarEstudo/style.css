@@ -1,0 +1,25 @@
+/* publicar estudo; o visual vem do Bootstrap + assets/css/hub.css */
+
+#descricao { resize: vertical; min-height: 80px; }
+
+/* resultado da conferência do lote: uma linha por estudo, separadas por um fio, com rolagem se o lote for grande */
+.lote { max-height: 320px; overflow-y: auto; }
+.lote__lista { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.lote__item {
+  display: flex; align-items: baseline; gap: var(--esp-2);
+  padding: var(--esp-2) 0; border-top: 1px solid var(--borda);
+  font: 400 14px/20px var(--font-texto);
+}
+.lote__item:first-child { border-top: 0; padding-top: 0; }
+.lote__item .selo { flex: none; }
+.lote__ok { flex: none; font: 600 13px/18px var(--font-texto); color: var(--sucesso-texto); }
+.lote__feito { flex: none; font: 600 13px/18px var(--font-texto); color: var(--texto-2); }
+.lote__link { font-weight: 600; }
+.lote__nota { display: block; margin-top: 2px; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.lote__resumo { margin: var(--esp-3) 0 0; font: 600 14px/20px var(--font-texto); color: var(--texto); }
+
+/* tabela de estudos publicados */
+.tabela__principal { min-width: 24ch; }   /* a coluna de texto não espreme no celular */
+.tabela__titulo { font-weight: 600; }
+.tabela__sub { display: block; margin-top: 2px; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.arquivos { margin: 0; padding: 0; list-style: none; font: 500 13px/18px var(--font-mono); color: var(--texto-2); overflow-wrap: anywhere; }

@@ -1,0 +1,97 @@
+/* Hub de Estudos · Consulta de horários da monitoria (Sprint 2)
+   O visual vem do Bootstrap + assets/css/hub.css (padrão da equipe).
+   Aqui ficam só o layout da página, a grade por hora, os chips de matéria e os cartões da direita. */
+
+[hidden] { display: none !important; }
+
+:root { --hora: 40px; }   /* altura de uma hora na grade */
+
+/* ---------- página ---------- */
+.pagina__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: var(--esp-5); align-items: start; }
+.coluna { display: flex; flex-direction: column; gap: var(--esp-4); min-width: 0; }
+
+.painel .titulo-caixa { margin: 0; }
+.painel__ajuda { margin: 4px 0 0; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.painel__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-3); margin-bottom: var(--esp-4); }
+.painel__contador { font: 400 14px/20px var(--font-texto); color: var(--texto-suave); white-space: nowrap; }
+
+/* ---------- grade semanal ---------- */
+.grade { display: grid; grid-template-columns: 40px repeat(6, minmax(0, 1fr)); }
+.grade__cab { padding-bottom: 6px; font: 600 13px/18px var(--font-texto); color: var(--texto-2); text-align: center; }
+.grade__cab--hoje span { padding: 1px 8px; border-radius: var(--raio-selo); background: var(--acao); color: var(--sobre-acao); }
+.grade__horas { position: relative; height: calc(14 * var(--hora)); }
+.grade__hora { position: absolute; right: 4px; transform: translateY(-50%); font: 400 12px/16px var(--font-texto); font-variant-numeric: tabular-nums; color: var(--texto-suave); }
+/* dias separados por linhas finas, sem fundo; as horas cheias aparecem como fios horizontais leves */
+.grade__dia {
+  position: relative; height: calc(14 * var(--hora)); border-left: 1px solid var(--borda);
+  background: repeating-linear-gradient(to bottom, var(--borda) 0 1px, transparent 1px calc(2 * var(--hora)));
+}
+.grade__dia--hoje { background-color: color-mix(in oklab, var(--acao-suave) 55%, transparent); }
+.grade__agora { position: absolute; left: -4px; right: 0; height: 2px; background: var(--perigo); pointer-events: none; z-index: 2; }
+.grade__agora::before { content: ""; position: absolute; left: 0; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--perigo); }
+
+.bloco {
+  position: absolute; left: 4px; right: 4px; overflow: hidden;
+  padding: 3px 6px; border: 0; border-radius: var(--raio-selo);
+  /* bloco tingido com a cor da matéria, em vez de caixa branca com faixa na lateral */
+  background: color-mix(in oklab, var(--cor-mat, var(--texto-suave)) 18%, var(--superficie));
+  color: var(--texto); text-align: left; cursor: pointer;
+  font: 400 12px/15px var(--font-texto);
+  transition: opacity 150ms, border-color 150ms;
+}
+.bloco:hover, .bloco--par { box-shadow: inset 0 0 0 1px var(--texto); }
+.bloco--aberto { border-color: var(--acao); box-shadow: inset 0 0 0 1px var(--acao); }
+.bloco[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--texto); }
+.grade--destacando .bloco:not(.bloco--par) { opacity: .35; }
+.bloco__hora { display: block; font: 700 12px/15px var(--font-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bloco__info { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--texto-2); }
+
+/* ---------- lista ---------- */
+#lista-corpo tr { cursor: pointer; }
+#lista-corpo tr.linha--escolhida > td { background: var(--acao-suave); font-weight: 600; }
+.lista__sub { display: block; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.lista__hora { font: 500 14px/20px var(--font-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- chips das matérias (botões de ligar e desligar) ---------- */
+.materias { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-4); }
+.materias__rotulo { font: 600 14px/20px var(--font-texto); color: var(--texto-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px;
+  border: 1px solid var(--borda-campo); border-radius: var(--raio-pilula);
+  background: var(--superficie); color: var(--texto-2);
+  font: 600 14px/20px var(--font-texto); white-space: nowrap; cursor: pointer;
+}
+.chip:hover { border-color: var(--texto-suave); color: var(--texto); }
+.chip[aria-pressed="true"] { border-color: var(--acao); background: var(--acao); color: var(--sobre-acao); }
+.chip__ponto { width: 9px; height: 9px; border-radius: var(--raio-ponto); background: var(--cor-mat, var(--texto-suave)); }
+.chip[aria-pressed="true"] .chip__ponto { background: var(--sobre-acao); }
+
+/* ---------- coluna da direita ---------- */
+.aberto__titulo { margin: var(--esp-2) 0 2px; font: 700 17px/24px var(--font-texto); }
+.aberto__texto { margin: 0; font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+.selo--aberto { background: var(--acao); color: var(--sobre-acao); box-shadow: none; }
+
+.escolhido__titulo { margin: var(--esp-3) 0 2px; font: 700 15px/22px var(--font-texto); }
+.escolhido__texto { margin: 0; font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+
+.proximos { list-style: none; margin: var(--esp-3) 0 0; padding: 0; }
+.proximos li { display: grid; grid-template-columns: 76px 1fr; gap: var(--esp-2); padding: 8px 0; border-top: 1px solid var(--borda); font: 400 13px/18px var(--font-texto); color: var(--texto-2); }
+.proximos li:first-child { border-top: 0; }
+.proximos b { font: 700 13px/18px var(--font-texto); font-variant-numeric: tabular-nums; color: var(--texto); white-space: nowrap; }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1080px) {
+  .pagina__grade { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .grade { grid-template-columns: 32px repeat(6, minmax(64px, 1fr)); overflow-x: auto; }
+  /* no celular cada linha da lista vira um cartão, sem rolagem para o lado */
+  #lista thead { display: none; }
+  #lista table, #lista tbody, #lista tr, #lista td { display: block; width: auto; }
+  #lista tr { padding: 10px 12px; border-top: 1px solid var(--borda); }
+  #lista tr:first-child { border-top: 0; }
+  #lista td { padding: 0; border: 0; text-align: left; font-size: 14px; line-height: 20px; }
+  #lista tr.linha--escolhida { background: var(--acao-suave); }
+  #lista tr.linha--escolhida > td { background: transparent; }
+}
+.aberto__aviso { margin: 0; font: 600 14px/20px var(--font-texto); color: var(--texto-suave); }

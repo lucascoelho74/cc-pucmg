@@ -1,0 +1,94 @@
+/* catálogo (estudos.html) e página do material (estudo.html); o visual vem do Bootstrap + assets/css/hub.css */
+
+/* ---------- catálogo ---------- */
+#busca::-webkit-search-cancel-button { cursor: pointer; }
+
+.catalogo__filtros { display: flex; flex-direction: column; gap: var(--esp-4); }
+.filtro { min-width: 0; margin: 0; padding: 0; border: 0; }
+.filtro > legend { float: none; margin-bottom: var(--esp-2); padding: 0; }
+.filtro__opcoes { display: flex; flex-direction: column; gap: 2px; }
+.filtro__conta { font: 500 13px/18px var(--font-texto); font-variant-numeric: tabular-nums; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+
+.catalogo__contador { margin: 0 0 var(--esp-3); font: 400 15px/22px var(--font-texto); color: var(--texto-2); }
+.catalogo__contador strong { color: var(--texto); }
+.catalogo__contador:focus { outline: none; }
+
+/* lista de materiais: um cartão branco por material, com a faixa da esquerda na cor da matéria
+   (a classe .cor-mat-N já vem no <li>, posta pelo estudos.js) */
+.materiais { display: flex; flex-direction: column; gap: var(--esp-3); margin: 0; padding: 0; list-style: none; }
+.material {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--esp-2) var(--esp-5);
+  padding: var(--esp-5);
+  border: 1px solid var(--borda); border-left: 3px solid var(--cor-mat, var(--borda-forte));
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  box-shadow: var(--sombra-cartao);
+}
+.material__lado { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-2); padding-top: 3px; }
+.material__tipo { font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+/* 100ch: com a página mais larga, 72ch deixava meio cartão vazio; mais que isso a linha cansa de ler */
+.material__corpo { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100ch; }
+.material__titulo { margin: 0; font: 700 20px/26px var(--font-texto); letter-spacing: -0.005em; text-wrap: balance; }
+.material__titulo a { color: var(--texto); text-decoration: none; }
+.material__titulo a:hover { color: var(--acao-texto); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.material__titulo a:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: 2px; }
+.material__contexto { margin: 0; font: 400 14px/20px var(--font-texto); color: var(--texto-suave); }
+.material__resumo {
+  margin: 2px 0 0; font: 400 16px/24px var(--font-texto); color: var(--texto-2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+
+/* palavras-chave: chip cinza discreto, para não disputar atenção com o título; clicar busca pela palavra */
+.material__palavras { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.palavra {
+  padding: 1px 8px; border: 0; border-radius: var(--raio-interno);
+  background: var(--superficie-2); cursor: pointer;
+  font: 500 13px/22px var(--font-texto); color: var(--texto-2);
+  text-decoration: none;
+}
+.palavra:hover { background: var(--preenchimento); color: var(--texto); }
+.palavra:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: 2px; }
+
+.material__rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--esp-4); margin: var(--esp-1) 0 0; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+
+@media (max-width: 575.98px) {
+  .material { grid-template-columns: 1fr; padding: var(--esp-4); }
+  .material__lado { flex-direction: row; align-items: center; padding-top: 0; }
+  .material__titulo { font-size: 18px; line-height: 24px; }
+}
+
+/* ---------- página do material ---------- */
+.container-estreito { max-width: 880px; }
+.estudo .titulo-pagina { text-wrap: balance; }
+.estudo__meta { margin: 0; font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+.estudo__descricao { max-width: 65ch; margin: 0; font: 400 16px/26px var(--font-texto); white-space: pre-line; }
+
+.estudo__arquivo {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-4);
+  padding: var(--esp-4);
+  border: 1px solid var(--borda); border-radius: var(--raio-cartao); background: var(--superficie-2);
+}
+.estudo__arquivo-dados { display: flex; align-items: flex-start; gap: var(--esp-3); min-width: 0; }
+.estudo__arquivo-dados > .ic { margin-top: 2px; color: var(--texto-2); }
+.estudo__arquivo-nome { margin: 0; font: 600 15px/20px var(--font-texto); overflow-wrap: anywhere; }
+.estudo__arquivo-info { margin: 2px 0 0; font: 500 13px/18px var(--font-texto); font-variant-numeric: tabular-nums; color: var(--texto-suave); }
+.estudo__arquivo-ajuda { flex-basis: 100%; margin: 0; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+/* o texto do botão quebra em vez de estourar a tela do celular */
+.estudo__arquivo .btn, .estudo__acoes .btn { white-space: normal; }
+
+@media (max-width: 991.98px) {
+  .catalogo__filtros { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-4); }
+  .filtro__opcoes { flex-direction: row; flex-wrap: wrap; gap: 2px var(--esp-4); }
+  .catalogo__filtros > h2,
+  .catalogo__filtros > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 575.98px) {
+  .catalogo__filtros { grid-template-columns: 1fr; }
+}
+
+/* revisado e tipo: texto com ícone, sem selo (selo fica para o que pede ação, como "Aguardando sua revisão") */
+.revisado { display: inline-flex; align-items: center; gap: 4px; color: var(--sucesso-texto); font-weight: 600; }
+.revisado .ic { width: 16px; height: 16px; }
+.estudo__tipo { font: 400 14px/20px var(--font-texto); color: var(--texto-suave); }
+.estudo .revisado { font-size: 14px; }
+.estudo__extras { margin: 0; padding-left: 20px; font: 400 15px/24px var(--font-texto); }

@@ -1,0 +1,126 @@
+/* acompanhamento do aluno (index, materia e exercicio); o visual vem do Bootstrap + assets/css/hub.css */
+
+.texto-suave { color: var(--texto-suave); }
+.texto-sucesso { color: var(--sucesso-texto); }
+.resumo { margin: 0 0 var(--esp-4); font: 400 15px/22px var(--font-texto); color: var(--texto-2); }
+.alert .ic { margin-top: 2px; }
+
+/* ---------- próximas entregas ---------- */
+.entregas { margin: 0; padding: 0; list-style: none; }
+.entregas__item {
+  display: grid; grid-template-columns: 136px minmax(0, 1fr) auto; align-items: center; gap: var(--esp-3);
+  padding: var(--esp-3) 0; border-top: 1px solid var(--borda);
+}
+.entregas__item:first-child { border-top: 0; padding-top: 0; }
+.entregas__item:last-child { padding-bottom: 0; }
+.entregas__item .selo-prazo { justify-self: start; }
+.entregas__data { font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+.entregas__titulo { font: 600 15px/20px var(--font-texto); color: var(--texto); }
+a.entregas__titulo { text-decoration: none; }
+a.entregas__titulo:hover { color: var(--acao-texto); text-decoration: underline; text-underline-offset: 3px; }
+.entregas__texto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--esp-2); min-width: 0; }
+/* tipo do evento (Tarefa, Quiz) quando o título não diz: texto suave, sem selo */
+.entregas__tipo { font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.entregas__mais,
+.topicos__mais { margin-top: var(--esp-3); font: 400 14px/20px var(--font-texto); }
+
+/* ---------- tabelas de matérias e de atividades ---------- */
+.tabela-materias caption { padding-bottom: 0; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.materia-nome { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-1) var(--esp-2); min-width: 220px; }
+
+.aproveitamento { display: flex; align-items: center; gap: var(--esp-2); min-width: 160px; }
+.aproveitamento .numero { min-width: 4ch; text-align: right; }
+
+/* barra de aproveitamento com o traço da nota de aprovação da turma (--meta, posto pelo JS) */
+.barra-meta { position: relative; flex: 1; }
+.barra-meta .progress { height: 8px; }
+.barra-meta::after {
+  content: ""; position: absolute; left: var(--meta, 60%); top: -4px; bottom: -4px;
+  width: 2px; margin-left: -1px; border-radius: 1px; background: var(--texto);
+}
+
+/* ---------- página da matéria ---------- */
+.materias-nav .nav-link { padding: 4px 12px; font-size: .875rem; }
+
+.barra-pontos,
+.barra-pontos > .progress { height: 12px; }
+.barra-pontos .obtidos { background-color: var(--acao); }
+.barra-pontos .perdidos { background-color: var(--borda-campo); }
+
+.legenda-barra { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-4); margin: var(--esp-2) 0 0; padding: 0; list-style: none; font: 400 13px/18px var(--font-texto); color: var(--texto-2); }
+.legenda-barra li { display: inline-flex; align-items: center; gap: 6px; }
+.legenda-barra li::before { content: ""; width: 10px; height: 10px; border-radius: var(--raio-ponto); background: var(--preenchimento); }
+.legenda-barra .obtidos::before { background: var(--acao); }
+.legenda-barra .perdidos::before { background: var(--borda-campo); }
+
+.topicos { margin: 0; padding: 0; list-style: none; }
+.topicos li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-2) 0; border-top: 1px solid var(--borda); font: 400 15px/20px var(--font-texto); }
+/* tipo do material (Estudo, PDF, Projeto): texto suave, sem selo */
+a.topicos__titulo { color: var(--texto); text-decoration: none; }
+a.topicos__titulo:hover { color: var(--acao-texto); text-decoration: underline; text-underline-offset: 3px; }
+.topicos__tipo { flex: none; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.topicos li:first-child { border-top: 0; padding-top: 0; }
+
+/* ---------- correção do exercício ---------- */
+.resultado { margin: 0; }
+.resultado > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--esp-1) var(--esp-3); padding: var(--esp-2) 0; border-top: 1px solid var(--borda); }
+.resultado > div:first-child { border-top: 0; padding-top: 0; }
+.resultado dt { font: 400 15px/22px var(--font-texto); color: var(--texto-2); }
+.resultado dd { margin: 0; font: 600 15px/22px var(--font-texto); }
+
+.comentario { margin: 0; max-width: 65ch; font: 400 16px/26px var(--font-texto); white-space: pre-line; }
+
+.questao__topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--esp-2) var(--esp-3); margin-bottom: var(--esp-3); }
+.questao__peso { font-weight: 400; color: var(--texto-suave); }
+.questao__situacao { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.questao__certa { display: inline-flex; align-items: center; gap: var(--esp-1); font: 600 14px/20px var(--font-texto); color: var(--sucesso-texto); }
+.questao__enunciado { max-width: 75ch; margin: 0 0 var(--esp-3); font: 400 16px/24px var(--font-texto); }
+.questao__rodape { margin: var(--esp-3) 0 0; font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+
+/* alternativas: uma lista sem caixa; só a marcada e a certa ganham fundo e rótulo */
+.alternativas { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; max-width: 75ch; }
+.alternativa { padding: 6px var(--esp-2); border-radius: var(--raio-interno); }
+.alternativa.certa { background: var(--sucesso-fundo); }
+.alternativa.marcada-errada { background: var(--perigo-fundo); }
+.alternativa__linha { display: flex; align-items: baseline; gap: var(--esp-2); }
+.alternativa__letra {
+  display: inline-grid; place-items: center; flex: none; align-self: flex-start; width: 22px; height: 22px; margin-top: 1px;
+  border-radius: 50%; box-shadow: inset 0 0 0 1px var(--borda-forte); color: var(--texto-2);
+  font: 600 12px/1 var(--font-texto);
+}
+.alternativa.certa .alternativa__letra { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--sucesso); color: var(--sucesso-texto); }
+.alternativa.marcada-errada .alternativa__letra { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--perigo); color: var(--perigo-texto); }
+.alternativa__texto { flex: 1; font: 400 15px/24px var(--font-texto); }
+.alternativa__rotulo { flex: none; font: 600 13px/18px var(--font-texto); white-space: nowrap; }
+.alternativa.certa .alternativa__rotulo { color: var(--sucesso-texto); }
+.alternativa.marcada-errada .alternativa__rotulo { color: var(--perigo-texto); }
+/* explicação do erro: recuada até o texto da alternativa, menor e sem rótulo */
+.alternativa__explicacao { margin: 2px 0 2px 30px; font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+
+/* ---------- tabelas no celular: cada linha vira um bloco, com o nome de cada coluna ao lado do valor ---------- */
+@media (max-width: 575.98px) {
+  .tabela-empilhada thead {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .tabela-empilhada,
+  .tabela-empilhada tbody,
+  .tabela-empilhada tr,
+  .tabela-empilhada td { display: block; width: 100%; }
+  .tabela-empilhada caption { display: block; }
+  .tabela-empilhada tr { padding: var(--esp-3) 0; border-bottom: 1px solid var(--borda); }
+  .tabela-empilhada tbody tr:last-child { border-bottom: 0; }
+  .tabela-empilhada > :not(caption) > * > * { padding: 2px 0; border-bottom-width: 0; text-align: left; white-space: normal; }
+  .tabela-empilhada .celula-materia { padding-bottom: var(--esp-2); }
+  .tabela-empilhada .materia-nome { min-width: 0; }
+  .tabela-empilhada td[data-rotulo] { display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-3); }
+  .tabela-empilhada td[data-rotulo]::before { content: attr(data-rotulo); flex: none; font: 400 14px/20px var(--font-texto); color: var(--texto-2); }
+  .tabela-empilhada td[data-rotulo] > * { text-align: right; }
+  .tabela-empilhada .aproveitamento { min-width: 0; width: 180px; }
+  .tabela-empilhada .celula-abrir { padding-top: var(--esp-2); text-align: left; }
+
+  .entregas__item { grid-template-columns: minmax(0, 1fr) auto; }
+  .entregas__item .selo-prazo,
+  .entregas__data { grid-column: 1 / -1; }
+  .alternativa__linha { flex-wrap: wrap; }
+  .alternativa__rotulo { flex-basis: 100%; padding-left: 30px; }
+}

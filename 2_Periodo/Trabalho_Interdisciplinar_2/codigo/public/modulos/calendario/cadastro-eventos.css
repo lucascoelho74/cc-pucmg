@@ -1,0 +1,167 @@
+/* Cadastro de eventos: o visual vem do Bootstrap + assets/css/hub.css.
+   Aqui ficam só a grade do mês e a lista de eventos do dia, iguais às do calendário acadêmico.
+   A cor da matéria chega pela classe .cor-mat-N (hub.css), que define --cor-mat. */
+
+/* ===== Navegação do mês ===== */
+
+.topo-calendario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-4);
+}
+
+.btn-mes {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* ===== Grade do mês ===== */
+
+.semana,
+.grade {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* a grade é uma tabela de linhas finas, como um calendário de papel: cada dia desenha a linha da direita e a de baixo */
+.grade {
+    border-top: 1px solid var(--borda-forte);
+    border-left: 1px solid var(--borda);
+}
+
+.semana div {
+    padding-bottom: 6px;
+    font: 600 13px/18px var(--font-texto);
+    color: var(--texto-2);
+    text-align: center;
+}
+
+.dia,
+.dia-vazio {
+    border-right: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.dia {
+    min-height: 90px;
+    padding: 6px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.dia:hover {
+    background-color: var(--superficie-2);
+}
+
+.dia.selecionado {
+    background-color: var(--acao-suave);
+    box-shadow: inset 0 0 0 2px var(--acao);
+}
+
+.dia-numero {
+    display: inline-block;
+    min-width: 24px;
+    padding: 0 4px;
+    border-radius: var(--raio-pilula);
+    font: 600 13px/22px var(--font-texto);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.dia.hoje .dia-numero {
+    background-color: var(--acao);
+    color: var(--sobre-acao);
+}
+
+/* evento dentro do dia: quadradinho na cor da matéria + título */
+.evento-mini {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    font: 400 12px/16px var(--font-texto);
+}
+
+.evento-mini::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--raio-ponto);
+    background: var(--cor-mat, var(--texto-suave));
+}
+
+.evento-mini-titulo {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin-top: var(--esp-3);
+}
+
+/* ===== Eventos do dia ===== */
+
+.evento {
+    padding: var(--esp-3) 0;
+    border-top: 1px solid var(--borda);
+}
+
+.evento:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.evento-titulo {
+    margin: 0;
+    font: 600 15px/20px var(--font-texto);
+}
+
+.evento-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px var(--esp-2);
+    margin: 4px 0 var(--esp-2);
+    font: 400 13px/18px var(--font-texto);
+    color: var(--texto-2);
+}
+
+.evento-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.mensagem.erro {
+    color: var(--perigo-texto);
+}
+
+/* ===== Celular ===== */
+
+@media screen and (max-width: 600px) {
+
+    .dia {
+        min-height: 48px;
+    }
+
+    /* no celular não cabe o título: ficam só os quadradinhos das matérias, lado a lado */
+    .evento-mini {
+        display: inline-flex;
+        margin-right: 2px;
+    }
+
+    .evento-mini-titulo {
+        display: none;
+    }
+}

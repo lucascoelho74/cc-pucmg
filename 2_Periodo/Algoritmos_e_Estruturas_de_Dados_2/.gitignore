@@ -1,0 +1,8 @@
+# Executaveis gerados ao compilar C/C++ (gcc -o main main.c / a.out / objetos)
+main
+a.out
+*.o
+
+# Saidas geradas ao testar (os pub.out oficiais continuam versionados)
+saida.out
+/VIII-livros

@@ -1,1 +1,3 @@
-No lugar da atividade da semana era pra fazer o trabalho pratico.
+# Semana 10
+
+Sem atividade: nesta semana, era para fazer o trabalho prático no lugar dela.

@@ -1,0 +1,27 @@
+/* enquetes de aulão; o visual vem do Bootstrap + assets/css/hub.css (padrão do relatório das dúvidas).
+   As barras do resultado são as mesmas do "Dúvidas por tema" (.grafico-temas, no hub.css). */
+
+/* aviso vazio não ocupa espaço */
+#aviso:empty { display: none; }
+
+/* mensagem de validação do formulário e do voto */
+.erro { margin: 0; font-size: .875em; font-weight: 600; color: var(--bs-danger-text-emphasis); }
+.erro:empty { display: none; }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset > legend { float: none; }
+
+/* opção de voto: a linha inteira é clicável */
+.opcao-voto {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .75rem 1rem;
+  border: var(--bs-border-width) solid var(--bs-border-color); border-radius: var(--bs-border-radius);
+  cursor: pointer;
+}
+.opcao-voto:hover { background: var(--bs-tertiary-bg); }
+.opcao-voto:has(input:checked) { border-color: var(--bs-primary); background: var(--bs-primary-bg-subtle); }
+.opcao-voto .form-check-input { flex: none; margin: 0; }
+
+/* no resultado, o nome do tema ganha mais espaço que no relatório */
+#res-grafico .grafico-temas__nome,
+#cons-grafico .grafico-temas__nome { flex-basis: 40%; }

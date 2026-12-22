@@ -6,17 +6,17 @@
 
 | # | Tópico | Slide | Código do professor | Estudos | Pratique |
 |---|---|---|---|---|---|
-| 1 | Hash Direto e Indireto | texto: `unidade07a_tabelaHash` | [reserva](professor/hash/hashDiretoReserva/Hash.java) · [rehash](professor/hash/hashDiretoRehash/Hash.java) · [indireta com lista](professor/hash/hashIndiretoLista/) · [doidona](professor/hash/doidona/) | — | [labHash](../atividades/labs/labHash/Laboratorio_Hash_v2.pdf) · [TP4](../atividades/tps/tp4/enunciado.pdf) Q3–Q5 · beecrowd [1256](<../atividades/beecrowd/1256 Tabelas Hash/enunciado.txt>), [1257](<../atividades/beecrowd/1257 Array Hash/enunciado.txt>) e [1281](<../atividades/beecrowd/1281 Ida à Feira/enunciado.txt>) · [aulão Doidona](../atividades/oficinas/Rodada3/aulao/Doidona.java) |
+| 1 | Hash Direto e Indireto | texto: `unidade07a_tabelaHash` | [reserva](professor/hash/hashDiretoReserva/Hash.java) · [rehash](professor/hash/hashDiretoRehash/Hash.java) · [indireta com lista](professor/hash/hashIndiretoLista/) · [doidona](professor/hash/doidona/) | — | [labHash](../VII-atividades/labs/labHash/Laboratorio_Hash_v2.pdf) · [TP4](../VII-atividades/tps/tp4/enunciado.pdf) Q9–Q11 · beecrowd [1256](<../VII-atividades/beecrowd/1256 Tabelas Hash/enunciado.txt>), [1257](<../VII-atividades/beecrowd/1257 Array Hash/enunciado.txt>) e [1281](<../VII-atividades/beecrowd/1281 Ida à Feira/enunciado.txt>) · [aulão Doidona](../VII-atividades/oficinas/Rodada3/aulao/Doidona.java) |
 | 2 | Estruturas Nativas em Java | ⏳ | ⏳ | — | — |
-| 3 | Árvore TRIE: Conceitos e Inserção | ⏳ texto: `unidade08a_trie` | ⏳ [trie/](professor/trie/trie/) | — | ⏳ [labArvoreTrie](../atividades/labs/labArvoreTrie/Laboratorio_Arvore_Trie.pdf) · TP4 Q8 |
+| 3 | Árvore TRIE: Conceitos e Inserção | ⏳ texto: `unidade08a_trie` | ⏳ [trie/](professor/trie/trie/) | — | ⏳ [labArvoreTrie](../VII-atividades/labs/labArvoreTrie/Laboratorio_Arvore_Trie.pdf) |
 | 4 | Árvore TRIE: Pesquisa e Remoção | ⏳ texto: `unidade08a_trie` | ⏳ [trie/](professor/trie/trie/) | — | ⏳ labArvoreTrie |
-| 5 | Variações da Árvore TRIE | ⏳ texto: `unidade08a_trie` | ⏳ [trieVariacoes/](professor/trie/trieVariacoes/) | — | ⏳ labArvoreTrie (partes 1–3) · TP4 Q8–Q10 |
+| 5 | Variações da Árvore TRIE | ⏳ texto: `unidade08a_trie` | ⏳ [trieVariacoes/](professor/trie/trieVariacoes/) | — | ⏳ labArvoreTrie (partes 1–3) |
 | 6 | Árvore TRIE Patricia | ⏳ texto: `unidade08b_patricia` | ⏳ [patricia/](professor/trie/patricia/) | — | — |
 | 7 | Implementação da TRIE Patricia | ⏳ texto: `unidade08b_patricia` | ⏳ [patricia/](professor/trie/patricia/) | — | — |
 
 > ⚠️ Labs, TPs, oficinas e provas são avaliativos: aqui só há link, sem solução nem dica. Regra de IA e declaração de uso: [README raiz](../README.md#-uso-de-ia-regra-da-disciplina).
 
-Descrição e status: [painel](../atividades/README.md). O TP4 manda refazer a questão "Árvore Binária em Java" do TP03, e o PDF ainda fala em "restaurantes": veja o aviso em [atividades](../atividades/README.md#tps).
+Descrição e status: [painel](../VII-atividades/README.md). No TP4, as três questões de hash refazem a Q5 (árvore binária em Java), com chave `modelo`: Q9 com reserva (Java), Q10 com rehash (C) e Q11 indireta com lista (Java). Não há questão de TRIE nos TPs.
 
 ## O que tem em cada pasta
 
@@ -37,7 +37,7 @@ Conferido com IA em 28/09/2026, com `javac` (saída fora do repo):
 | `hashDiretoReserva/Hash.java` e `hashDiretoRehash/Hash.java` | ✅ compilam. Sem `main`; `remover` vazio (sempre `false`). Só aceitam chave ≥ 0: com chave negativa (diferente de −1) `h(x)` fica negativo e dá `ArrayIndexOutOfBoundsException`. |
 | `hashIndiretoLista/Hash.java` | ❌ 3 problemas: a classe pública se chama `HashIndiretoLista`, mas o arquivo é `Hash.java`; chama `Lista.remover(int)`, que não existe em `Lista.java`; faz `throw new Exception` sem `throws` na assinatura. |
 | `doidona/*.java` | ❌ esqueletos de exercício (Ex. 4 e 5 do slide): não compilam. |
-| [`aulao/Doidona.java`](../atividades/oficinas/Rodada3/aulao/Doidona.java) | ❌ código de oficina, sem enunciado: não compila sozinho. Status no [painel](../atividades/README.md). |
+| [`aulao/Doidona.java`](../VII-atividades/oficinas/Rodada3/aulao/Doidona.java) | ❌ código de oficina, sem enunciado: não compila sozinho. Status no [painel](../VII-atividades/README.md). |
 
 ## Texto dos slides
 
@@ -52,12 +52,12 @@ Não há PDF desta unidade no repo. Seções do `AEDS2-MATERIAL.md`:
 
 ## ⏳ Pendente: TRIE, Patricia e Estruturas Nativas
 
-O conteúdo de [professor/trie/](professor/trie/) foi **apenas movido** de `fonte/u08 Árvores TRIE/`, **sem nenhuma alteração**, porque uma versão nova do material (TRIE, Patricia e Estruturas Nativas em Java) ainda vai chegar. Por enquanto, só a lista do que está lá:
+O conteúdo de [professor/trie/](professor/trie/) foi **apenas movido** de `fonte/u08 Árvores TRIE/`, com **uma única alteração**: `charat` virou `charAt` em `patricia/Patricia.java` (sem isso a pasta não compilava; está marcado com `// [ajuste: ...]`). O resto ficou como veio, porque uma versão nova do material (TRIE, Patricia e Estruturas Nativas em Java) ainda vai chegar. Por enquanto, só a lista do que está lá:
 
 - [trie/](professor/trie/trie/) — `ArvoreTrie`, `No`, `Principal`
 - [trieVariacoes/trieAB/](professor/trie/trieVariacoes/trieAB/) — `ArvoreTrie`, `No`, `NoAB`, `Principal`
 - [trieVariacoes/trieHashAceitandoPrefixo/](professor/trie/trieVariacoes/trieHashAceitandoPrefixo/) — `ArvoreTrie`, `No`, `Principal`
-- [trieVariacoes/trieListaFlexivel/](professor/trie/trieVariacoes/trieListaFlexivel/) — `ArvoreTrie`, `Celula`, `No`, `Principal` e um arquivo `oi` (sem extensão)
+- [trieVariacoes/trieListaFlexivel/](professor/trie/trieVariacoes/trieListaFlexivel/) — `ArvoreTrie`, `Celula`, `No` e `Principal`
 - [patricia/](professor/trie/patricia/) — `No`, `Patricia`, `Principal`
 - [README.md](professor/trie/README.md) — template antigo da pasta
 
@@ -66,7 +66,7 @@ O conteúdo de [professor/trie/](professor/trie/) foi **apenas movido** de `font
 ## O que ainda falta
 
 - **Slides em PDF** da unidade: só existe o texto antigo. Quando chegarem, criar `slides/` aqui.
-- **(Etapa 4)** Hash com reserva e hash indireta dos Ex. Resolvidos (1) e (2) do slide, **só com chave `int`** e sem o `remover` da reserva, compilando e com um `Principal` de teste. Nada com chave `String` (soma dos ASCII): é o que o labHash e o TP4 Q3–Q5 pedem.
+- **(Etapa 4)** Hash com reserva e hash indireta dos Ex. Resolvidos (1) e (2) do slide, **só com chave `int`** e sem o `remover` da reserva, compilando e com um `Principal` de teste. Nada com chave `String` (soma dos ASCII): é o que o labHash e o TP4 Q9–Q11 pedem.
 - **(Etapa 4)** Arquivo didático da parte teórica: função de transformação (conceito, em texto, como no slide; sem código com chave `String`), colisões, clustering, paradoxo do aniversário e custo de cada estratégia.
 - Fora da Etapa 4: o `remover` da reserva ("Bom trabalho!!!" no slide), a classe Rehash completa (Ex. 3) e as doidonas (Ex. 4 e 5) são **exercícios do slide sem resposta no PDF**, ficam para você.
 - **Hash em C:** não há nenhum código C de hash no repo (os slides só têm Java).

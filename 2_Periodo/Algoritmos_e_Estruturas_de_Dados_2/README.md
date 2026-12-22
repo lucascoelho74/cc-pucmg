@@ -6,9 +6,7 @@
 ![Instituição](https://img.shields.io/badge/Instituição-PUC%20Minas-purple)
 ![Licença](https://img.shields.io/badge/Licença-MIT-yellow)
 
-Estudos da disciplina **Algoritmos e Estruturas de Dados II** (Ciência da Computação, PUC Minas), por **Lucas Coelho Diniz**. As pastas seguem as **Unidades do [Plano de Ensino](<Plano de Ensino.pdf>)**. Cada unidade tem um `README.md` com a ordem de estudo e links para os slides, o código e as atividades.
-
-> 📌 **Estudando agora: matriz encadeada (matriz com ponteiros).** Comece por [II · estudos/MatrizEncadeada.java](II-estruturas-lineares/estudos/MatrizEncadeada.java). O arquivo foi feito com IA sobre o código do slide e **não** é base para a TP3 Q9.
+Estudos da disciplina **Algoritmos e Estruturas de Dados II** (Ciência da Computação, PUC Minas), por **Lucas Coelho Diniz**. As pastas seguem as **Unidades do [Plano de Ensino](<IX-extras/Plano de Ensino.pdf>)**. Cada unidade tem um `README.md` com a ordem de estudo e links para os slides, o código e as atividades.
 
 ---
 
@@ -30,21 +28,21 @@ Estudos da disciplina **Algoritmos e Estruturas de Dados II** (Ciência da Compu
 | ler o texto de um slide que não tem PDF aqui                   | [AEDS2-MATERIAL.md](#-aeds2-materialmd-material-em-texto)                                                                                                                                                             |
 | código do professor apagado no commit `75ea3d0` (u01–u03)      | "O que ainda falta" das Unidades [I](I-analise-algoritmos/README.md), [II](II-estruturas-lineares/README.md) e [III](III-ordenacao/README.md)                                                                         |
 | saber **como compilar, rodar e testar** com `pub.in`/`pub.out` | [como rodar](#-como-rodar)                                                                                                                                                                                            |
-| ver o status dos meus **labs, TPs, oficinas e beecrowd**       | [atividades/README.md](atividades/README.md)                                                                                                                                                                          |
+| ver o status dos meus **labs, TPs, oficinas e beecrowd**       | [VII-atividades/README.md](VII-atividades/README.md)                                                                                                                                                                          |
 
 ---
 
 ## 📚 Unidades e estado do material
 
-Esta tabela mostra **até onde o repositório está atualizado**. Os slides **novos** (2026) só chegaram, até agora, para as Unidades I, II e III. O resto vem do material **antigo**, que só existe em texto no `AEDS2-MATERIAL.md` (veja abaixo).
+Esta tabela mostra **até onde o repositório está atualizado**. Os slides **novos** (2026) só chegaram para as Unidades I, II, III e IV. O resto vem do material **antigo**, que só existe em texto no `AEDS2-MATERIAL.md` (veja abaixo).
 
 | Unidade                                                             | Slides no repo        | Código do professor                                                                     | Estudos                                                                                                            | O que falta                                                                                      |
 | ------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | [0 · Nivelamento](0-nivelamento/README.md)                          | ❌ só texto antigo    | ✅ C e Java (ponteiros, arquivos, OO, recursão, exceções)                               | 3 arquivos meus (E/S, referências, recursão)                                                                       | sem material: Encoding, Arquivos em C++ · Etapa 4: exemplos de ponteiros que faltam              |
 | [I · Análise de Algoritmos](I-analise-algoritmos/README.md)         | ✅ novos (T1–T6, T99) | ✅ `Pesquisa`, `Log`, `AND_OR` (restaurados) · framework `Geracao` só com sua aprovação | ✅ 9 arquivos simples, um por assunto, versão do slide (feitos com IA)                                              | Etapa 4 ✅ feita · contadores/T99 e o que coincide com lista01/labs ficam com você               |
 | [II · Estruturas Lineares](II-estruturas-lineares/README.md)        | ✅ novos (T1–T6, T99) | ✅ sequenciais (restaurados), pilha, fila, lista, lista dupla (Java e C)                | ✅ 9 arquivos simples, um por estrutura, versão do professor (feitos com IA)                                       | Etapa 4 ✅ feita · o que coincide com lista02/Oficina 2/TPs fica com você                        |
-| [III · Ordenação](III-ordenacao/README.md)                          | ✅ novos (T1–T6, T99) | ❌ apagado no commit `75ea3d0` (recuperável)                                            | ✅ Quick, Merge e Heap do slide + 2 de OpenMP (feitos com IA)                                                      | Etapa 4: exercícios do Heap, Odd-Even · ordenação parcial só depois do TP3                       |
-| [IV · Árvores Binárias](IV-arvores-binarias/README.md)              | ❌ só texto antigo    | ✅ ABP em Java e C · ⚠️ C++ não compila · híbridas (esqueletos)                         | ✅ a mesma ABP em Java, C e C++ (feitos com IA)                                                                    | sem material: Matriz de Árvores em C · Etapa 4: exemplos C/C++ dos slides                        |
+| [III · Ordenação](III-ordenacao/README.md)                          | ✅ novos (T1–T6, T99) | ❌ apagado no commit `75ea3d0` (recuperável)                                            | ✅ Quick, Merge e Heap do slide + 2 de OpenMP (feitos com IA)                                                      | Etapa 4: exercícios do Heap, Odd-Even · ordenação parcial só depois do TP4                       |
+| [IV · Árvores Binárias](IV-arvores-binarias/README.md)              | ✅ novos (T1–T6)      | ✅ ABP em Java e C · ⚠️ C++ não compila · híbridas (esqueletos)                         | ✅ a mesma ABP em Java, C e C++ (feitos com IA)                                                                    | sem material: Matriz de Árvores em C (T7) · Etapa 4: exemplos C/C++ dos slides                        |
 | [V · Árvores Balanceadas](V-arvores-balanceadas/README.md)          | ❌ só texto antigo    | ✅ AVL (2 versões), Alvinegra                                                           | —                                                                                                                  | sem material: 2-3-4, remoção Bicolor, indução · rotações isoladas só depois dos Labs AVL/Bicolor |
 | [VI · Hash](VI-hash-e-trie/README.md)                               | ❌ só texto antigo    | 🟡 hash direta e indireta incompletas · doidona (esqueleto)                             | —                                                                                                                  | sem material: hash em C · Etapa 4: hash do slide com chave `int`                                 |
 | [VI · TRIE, Patricia, Estruturas Nativas](VI-hash-e-trie/README.md) | —                     | ⏳ **pendente**                                                                         | —                                                                                                                  | versão nova do material ainda vai chegar                                                         |
@@ -58,7 +56,6 @@ Quando chegarem os slides novos de uma unidade, é só colocá-los na pasta `sli
 ## 🗂️ Estrutura
 
 ```
-├── Plano de Ensino.pdf
 ├── 0-nivelamento/          ┐
 ├── I-analise-algoritmos/   │  cada unidade:
 ├── II-estruturas-lineares/ │    README.md   → ordem de estudo e links
@@ -66,15 +63,17 @@ Quando chegarem os slides novos de uma unidade, é só colocá-los na pasta `sli
 ├── IV-arvores-binarias/    │    professor/  → código do professor
 ├── V-arvores-balanceadas/  │    estudos/    → um arquivo simples por assunto
 ├── VI-hash-e-trie/         ┘
-├── atividades/             ← labs, tps, listas, oficinas, beecrowd
-└── AEDS2-MATERIAL.md       ← texto de todos os slides (local, não vai pro git)
+├── VII-atividades/         ← labs, tps, listas, oficinas e beecrowd (este só local)
+├── VIII-livros/            ← livros didáticos (local, não vai pro git)
+├── IX-extras/              ← Plano de Ensino, lista de monitoria e resumo para prova
+└── AEDS2-MATERIAL.md       ← texto dos slides antigos (local, não vai pro git)
 ```
 
 - **`professor/`** traz o código do professor, organizado por unidade.
   - Algumas pastas são **esqueletos de exercício** e não compilam de propósito: `IV-arvores-binarias/professor/hibridas/` e `VI-hash-e-trie/professor/hash/doidona/`.
   - O README de cada unidade avisa quais são.
-- **`estudos/`** traz arquivos didáticos executáveis, com comentários curtos no código; a explicação fica no README de cada pasta. A autoria está na declaração abaixo.
-- **`atividades/`** traz os enunciados, alguns códigos-base do professor (esqueletos de oficina) e as minhas entregas.
+- **`estudos/`** traz arquivos didáticos executáveis, com comentários curtos no código; a explicação fica no README de cada pasta. A autoria está em [Uso de IA](#-uso-de-ia-regra-da-disciplina).
+- **`VII-atividades/`** traz os enunciados, alguns códigos-base do professor (esqueletos de oficina) e as minhas entregas.
 
 ---
 
@@ -83,7 +82,7 @@ Quando chegarem os slides novos de uma unidade, é só colocá-los na pasta `sli
 É um arquivo **local**: está no `.gitignore` e não vai para o GitHub. Ele guarda o **texto extraído de 82 PDFs**, e é o único lugar com o conteúdo dos slides antigos das Unidades 0 e IV–VI. Em caso de dúvida, **vale o PDF**. Duas armadilhas:
 
 - os slides de "build progressivo" aparecem várias vezes seguidas: leia um e pule o resto;
-- a seção `tp2` é de uma **versão antiga** do enunciado.
+- as seções `tp2`, `tp3` e `tp4` foram trocadas pelo texto dos enunciados atuais em 22/12/2026. O resto continua como na extração original.
 
 | Capítulo no AEDS2-MATERIAL.md                                    | Unidade deste repo                                                  |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
@@ -94,7 +93,7 @@ Quando chegarem os slides novos de uma unidade, é só colocá-los na pasta `sli
 | `u06 Balanceamento de árvores` (`unidade06a` … `d`)              | V                                                                   |
 | `u07 Tabelas e dicionários` (`unidade07a`)                       | VI (hash)                                                           |
 | `u08 Árvores TRIE` (`unidade08a`, `b`)                           | VI ⏳                                                               |
-| `plano`, `labs`, `listas`, `oficinas`, `tps`                     | Plano de Ensino e `atividades/`                                     |
+| `plano`, `labs`, `listas`, `oficinas`, `tps`                     | Plano de Ensino e `VII-atividades/`                                 |
 
 Nos capítulos antigos (`u00` a `u08`), a numeração é a **antiga** do professor. Para ir direto a uma seção: `grep -n "^## unidade06" AEDS2-MATERIAL.md`.
 
@@ -110,11 +109,24 @@ Nos capítulos antigos (`u00` a `u08`), a numeração é a **antiga** do profess
 | ADA (o Plano só dá a nota; confirme o formato com o professor)                                 | **5**                                           |
 | Reavaliação                                                                                    | 45, fazendo a média com as três provas teóricas |
 
-**Feitos com IA (Claude):** os arquivos de `estudos/` das Unidades I a IV, reescritos simples em 23/10/2026 a partir do código dos slides e do professor.
+---
 
-**Meus (sem IA):** os arquivos de `0-nivelamento/estudos/` e as entregas em `atividades/`.
+## 🤖 Uso de IA (regra da disciplina)
 
-**O que o Claude fez com as entregas:** compilou e rodou, **sem alterar**, os arquivos de `atividades/`, só para montar o painel de status.
+O [Plano de Ensino](<IX-extras/Plano de Ensino.pdf>) permite usar IA como apoio ao estudo e proíbe usá-la para resolver atividade avaliativa, mesmo que só em parte, sem autorização expressa do professor. Todo uso precisa ser declarado.
+
+**Feitos com IA (Claude):** os arquivos de `estudos/` das Unidades I a IV, reescritos simples em 23/10/2026 a partir do código dos slides e do professor, os README desta disciplina e o resumo de `IX-extras/`.
+
+**Meus (sem IA):** os arquivos de `0-nivelamento/estudos/` e as entregas em `VII-atividades/`, menos o que está listado abaixo.
+
+**O que o Claude fez em `VII-atividades/`:**
+
+- em 28/09/2026, compilou e rodou as entregas, **sem alterar**, para montar o painel de status;
+- em 22/12/2026, a meu pedido, alterou estes arquivos:
+  - `tps/tp1/Q10/main.c`: aceita número terminado em `.` ou `,`;
+  - `tps/tp2/Q02/main.c`: confere se o CSV abriu;
+  - `labs/lab01/`: escreveu a versão iterativa (Q01), passou meu código recursivo para a Q02 e trocou `MyIO` por `Scanner`;
+  - `Main.java`: completou os métodos que faltavam da árvore binária.
 
 ---
 
@@ -139,6 +151,19 @@ gcc -Wall -o main main.c && ./main
 java Main < pub.in > saida.out && diff -wB saida.out pub.out
 ```
 
+**Terminal:** `pwd` mostra a pasta atual, `ls -la` lista os arquivos, `cd pasta` entra, `cd ..` volta, `cp` copia, `mv` move ou renomeia, `rm` apaga e `man comando` abre a ajuda.
+
+**Encoding:** os `pub.in` do professor costumam estar em ISO-8859-1, e o Mac usa UTF-8.
+
+```bash
+file --mime-encoding pub.in                          # descobre o encoding
+iconv -f ISO-8859-1 -t UTF-8 pub.in > pub-utf8.in    # converte para ler no editor
+```
+
+Em Java, leia com `new Scanner(System.in, "ISO-8859-1")`.
+
+**Depurar C (gdb):** compile com `-g`. No Linux, use `gdb ./main`; no Mac, `lldb ./main`. Nos dois, `b main` para no início, `run` roda, `n` anda uma linha, `p variavel` mostra o valor e `bt` mostra as chamadas.
+
 **Casos especiais:**
 
 - **Mac em português:** o Java imprime `5,10` no lugar de `5.10`, e o `diff` acusa erro. Para testar localmente, rode com `java -Duser.language=en -Duser.country=US Main < pub.in`. O Verde roda em Linux e não tem esse problema.
@@ -148,4 +173,4 @@ java Main < pub.in > saida.out && diff -wB saida.out pub.out
 
 ## 📄 Licença
 
-MIT. Veja o [LICENSE](../../LICENSE) na raiz do repositório.
+[MIT](../../LICENSE) para o meu código e os meus textos. Os slides, os enunciados, as pastas `professor/` e o resto do material do professor continuam sendo dele.

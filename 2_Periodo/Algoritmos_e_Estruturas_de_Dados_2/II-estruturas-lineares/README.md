@@ -7,17 +7,17 @@
 
 | # | Tópico | Slide | Código do professor | Estudos | Pratique |
 |---|---|---|---|---|---|
-| T1 | Listas, Pilhas e Filas Sequenciais | [PDF](<slides/Tópico 1 - Listas, Pilhas e Filas Lineares Sequenciais.pdf>) | [professor/sequenciais/](professor/sequenciais/) (Lista, ListaOrdenada, Fila circular, Fila2Pilha; Java e C) | [ListaSequencial.java](estudos/ListaSequencial.java) · [FilaCircular.java](estudos/FilaCircular.java) | [lista02](../atividades/listas/lista02.pdf) · [Oficina 2 (Rodada 1)](../atividades/oficinas/Rodada1/Oficina2/) · TP2 [Q09](../atividades/tps/tp2/Q09/) (lista, Java) e [Q10](../atividades/tps/tp2/Q10/) (fila circular, C) |
+| T1 | Listas, Pilhas e Filas Sequenciais | [PDF](<slides/Tópico 1 - Listas, Pilhas e Filas Lineares Sequenciais.pdf>) | [professor/sequenciais/](professor/sequenciais/) (Lista, ListaOrdenada, Fila circular, Fila2Pilha; Java e C) | [ListaSequencial.java](estudos/ListaSequencial.java) · [FilaCircular.java](estudos/FilaCircular.java) | [lista02](../VII-atividades/listas/lista02.pdf) · [Oficina 2 (Rodada 1)](../VII-atividades/oficinas/Rodada1/Oficina2/) · TP2 [Q09](../VII-atividades/tps/tp2/Q09/) (lista, Java) e [Q10](../VII-atividades/tps/tp2/Q10/) (fila circular, C) |
 | T2 | Referências, Ponteiros e Células Autorreferenciáveis | [PDF](<slides/Tópico 2 - Referências, Ponteiros e Células Autorreferenciáveis.pdf>) | no Nivelamento: [C](../0-nivelamento/professor/c/ponteiro/) e [Java](../0-nivelamento/professor/java/ponteiro/) | [ponteiros.c](estudos/ponteiros.c) · [Celula.java](estudos/Celula.java) | — |
-| T3 | Pilhas Encadeadas | [PDF](<slides/Tópico 3 - Pilhas Encadeadas.pdf>) | [Pilha.java](professor/java/encadeadas/Pilha.java) · [pilha.c](professor/c/pilha/pilha.c) | [PilhaEncadeada.java](estudos/PilhaEncadeada.java) | TP2 [Q12](../atividades/tps/tp2/Q12/) · [TP3](../atividades/tps/tp3/enunciado.pdf) Q6 |
-| T4 | Filas Encadeadas | [PDF](<slides/Tópico 4 - Filas Encadeadas.pdf>) | [Fila.java](professor/java/encadeadas/Fila.java) · [fila.c](professor/c/fila/fila.c) | [FilaEncadeada.java](estudos/FilaEncadeada.java) | [TP3](../atividades/tps/tp3/enunciado.pdf) Q7 |
-| T5 | Listas Encadeadas (simples e dupla) | [PDF](<slides/Tópico 5 - Listas Encadeadas.pdf>) | [Lista.java](professor/java/encadeadas/Lista.java) · [listadupla/](professor/java/listadupla/) · [lista.c](professor/c/listasimples/lista.c) · [listadupla.c](professor/c/listadupla/listadupla.c) | [ListaEncadeada.java](estudos/ListaEncadeada.java) · [ListaDupla.java](estudos/ListaDupla.java) | TP2 [Q11](../atividades/tps/tp2/Q11/) (C) e [Q13](../atividades/tps/tp2/Q13/) (dupla, Java) · [TP3](../atividades/tps/tp3/enunciado.pdf) Q5, Q8, Q10, Q11 · [Oficina 1 da Rodada 2](../atividades/oficinas/Rodada2/Oficina1/) (sem enunciado) |
+| T3 | Pilhas Encadeadas | [PDF](<slides/Tópico 3 - Pilhas Encadeadas.pdf>) | [Pilha.java](professor/java/encadeadas/Pilha.java) · [pilha.c](professor/c/pilha/pilha.c) | [PilhaEncadeada.java](estudos/PilhaEncadeada.java) | TP2 [Q12](../VII-atividades/tps/tp2/Q12/) |
+| T4 | Filas Encadeadas | [PDF](<slides/Tópico 4 - Filas Encadeadas.pdf>) | [Fila.java](professor/java/encadeadas/Fila.java) · [fila.c](professor/c/fila/fila.c) | [FilaEncadeada.java](estudos/FilaEncadeada.java) | TP2 [Q10](../VII-atividades/tps/tp2/Q10/) (fila circular, sequencial) |
+| T5 | Listas Encadeadas (simples e dupla) | [PDF](<slides/Tópico 5 - Listas Encadeadas.pdf>) | [Lista.java](professor/java/encadeadas/Lista.java) · [listadupla/](professor/java/listadupla/) · [lista.c](professor/c/listasimples/lista.c) · [listadupla.c](professor/c/listadupla/listadupla.c) | [ListaEncadeada.java](estudos/ListaEncadeada.java) · [ListaDupla.java](estudos/ListaDupla.java) | TP2 [Q11](../VII-atividades/tps/tp2/Q11/) (C) e [Q13](../VII-atividades/tps/tp2/Q13/) (dupla, Java) · [TP3](../VII-atividades/tps/tp3/enunciado.pdf) Q4 (seleção em lista simples, C) e Q5 (quicksort em lista dupla, Java) · [Oficina 1 da Rodada 2](../VII-atividades/oficinas/Rodada2/Oficina1/) (sem enunciado) |
 | T6 | Provas por Indução em Estruturas Lineares | [PDF](<slides/Tópico 6 - Provas por Indução em Estruturas de Dados Lineares.pdf>) | — | só teoria: [Indução](estudos/README.md#indução-t6) no README de estudos | — |
-| T99 | Matrizes Encadeadas (o slide se chama "Aplicação Prática") | [PDF](<slides/Tópico 99 - Aplicação Prática.pdf>) | só no slide | [MatrizEncadeada.java](estudos/MatrizEncadeada.java) (construtor e diagonal do slide; não é base para a TP3 Q9) | [TP3](../atividades/tps/tp3/enunciado.pdf) Q9 · [matrizFlexivel.c](../atividades/oficinas/Rodada2/Oficina2/matrizFlexivel.c) (Rodada 2) |
+| T99 | Matrizes Encadeadas (o slide se chama "Aplicação Prática") | [PDF](<slides/Tópico 99 - Aplicação Prática.pdf>) | só no slide | [MatrizEncadeada.java](estudos/MatrizEncadeada.java) (construtor e diagonal do slide) | [matrizFlexivel.c](../VII-atividades/oficinas/Rodada2/Oficina2/matrizFlexivel.c) (Rodada 2) |
 
 > ⚠️ Labs, TPs, oficinas e provas são avaliativos: aqui só há link, sem solução nem dica. Regra de IA e declaração de uso: [README raiz](../README.md#-uso-de-ia-regra-da-disciplina).
 
-**Pilha e fila no beecrowd:** [1068](<../atividades/beecrowd/1068 Balanço de Parênteses I/>), [1069](<../atividades/beecrowd/1069 Diamantes e Areia/>) e [1077](<../atividades/beecrowd/1077 Infixa para Posfixa/>) (pilha) · [1110](<../atividades/beecrowd/1110 Jogando Cartas Fora/>) (fila) · [1340](<../atividades/beecrowd/1340 Eu Posso Adivinhar a Estrutura de Dados!/>) (pilha × fila × heap; a pasta tem um `Sacola.java`) · [2929](<../atividades/beecrowd/2929 Menor da Pilha/>) (pilha com mínimo).
+**Pilha e fila no beecrowd:** [1068](<../VII-atividades/beecrowd/1068 Balanço de Parênteses I/>), [1069](<../VII-atividades/beecrowd/1069 Diamantes e Areia/>) e [1077](<../VII-atividades/beecrowd/1077 Infixa para Posfixa/>) (pilha) · [1110](<../VII-atividades/beecrowd/1110 Jogando Cartas Fora/>) (fila) · [1340](<../VII-atividades/beecrowd/1340 Eu Posso Adivinhar a Estrutura de Dados!/>) (pilha × fila × heap; a pasta tem um `Sacola.java`) · [2929](<../VII-atividades/beecrowd/2929 Menor da Pilha/>) (pilha com mínimo).
 
 ### Antes de ler o código: célula-cabeça
 
@@ -67,11 +67,10 @@ O `.gitignore` já ignora `*.class`, `*.o`, `main` e `a.out`; por isso os comand
   - `Rodada1/Oficina2/codigo_base/exerc1.c` é esqueleto de exercício (tem `TO DO`), por isso o gcc avisa.
   - `Rodada2/Oficina1/lista.c`: sem enunciado no repositório e sem célula-cabeça (não segue o slide). Para estudar, use a `Lista` de `professor/`.
   - `Rodada2/Oficina2/matrizFlexivel.c`: compila sem avisos; sem enunciado no repositório.
-  - **TP3 × TP2**: o TP3 cita questões que o TP2 atual não tem. Veja o aviso em [atividades](../atividades/README.md#tps).
 
 ## Texto dos slides
 
-Seções do [AEDS2-MATERIAL.md](../AEDS2-MATERIAL.md):
+Seções do `AEDS2-MATERIAL.md`:
 
 - **Unidade II - Estruturas de Dados Lineares**: de "Tópico 1 - Listas, Pilhas e Filas Lineares Sequenciais" até "Tópico 99 - Aplicação Prática".
 - **u04 Estruturas de dados básicas flexíveis** (slides antigos dos T3 a T5, sem PDF no repositório): `unidade04a_tadFlexivel_introducao` até `unidade04i_TADsNativosEmJavac`. Só lá:
@@ -85,7 +84,7 @@ Seções do [AEDS2-MATERIAL.md](../AEDS2-MATERIAL.md):
 
 A Etapa 4 desta unidade está feita. O que continua sem arquivo, **de propósito**:
 
-- **Coincide com atividade** (lista02, Oficina 2, TP2, TP3): pilha sequencial, ER 3 e 4 do T1 (pilha/fila a partir da lista), as estruturas completas de `Veiculo`, e a soma, multiplicação e diagonal secundária da matriz (TP3 Q9).
+- **Coincide com atividade** (lista02, Oficina 2, TP2, TP3): pilha sequencial, ER 3 e 4 do T1 (pilha/fila a partir da lista), as estruturas completas de `Veiculo`, e ordenar as listas encadeadas (TP3 Q4 e Q5).
 - **Sem resposta no slide:** os "Exercício (k)" do T2 e os Exercícios Complementares do T1 e do T5. Faça no papel.
 
 <a id="codigo-apagado"></a>

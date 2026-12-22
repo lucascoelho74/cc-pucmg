@@ -1,7 +1,7 @@
 # Unidade IV — Árvores Binárias
 
 > Árvore binária de pesquisa (ABP): definição, inserção, pesquisa, caminhamentos, remoção e estruturas híbridas. A mesma árvore aparece em Java, C e C++.
-> **Não há PDF de slides no repositório.** O texto está no capítulo `u05` do `AEDS2-MATERIAL.md` (seções em [Texto dos slides](#texto-dos-slides)).
+> Os 6 slides de 2026 estão em PDF em [slides/](slides/). O texto dos slides **antigos** está no capítulo `u05` do `AEDS2-MATERIAL.md` (seções em [Texto dos slides](#texto-dos-slides)).
 
 Pré-requisito: ponteiros ([trilha do Nivelamento](../0-nivelamento/README.md#trilha-de-ponteiros)) e a [matriz encadeada da Unidade II](../II-estruturas-lineares/estudos/MatrizEncadeada.java), sobretudo para o tópico 3 (C/C++). Comece pelos [estudos/](estudos/README.md) desta unidade.
 
@@ -9,19 +9,21 @@ Pré-requisito: ponteiros ([trilha do Nivelamento](../0-nivelamento/README.md#tr
 
 | # | Tópico (Plano) | Slide | Código do professor | Estudos | Pratique |
 |---|---|---|---|---|---|
-| 1 | Definição, Propriedades e Representação | — (texto: `unidade05a`) | [No.java](professor/arvoreBinaria/java/No.java) e o início de [ArvoreBinaria.java](professor/arvoreBinaria/java/ArvoreBinaria.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`No`) | — |
-| 2 | Inserção em Java | — (`unidade05b`) | `inserir` (devolve o nó) e `inserirPai` em [ArvoreBinaria.java](professor/arvoreBinaria/java/ArvoreBinaria.java); [Principal.java](professor/arvoreBinaria/java/Principal.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`inserir`) | [TP3](../atividades/tps/tp3/enunciado.pdf) Q12 |
-| 3 | Inserção em C/C++ | — (`unidade05e`, `unidade05f`) | [c/](professor/arvoreBinaria/c/) (`No**`) e [cc/](professor/arvoreBinaria/cc/) (`No* &`) ⚠️ | [arvore.c](estudos/arvore.c) · [arvore.cc](estudos/arvore.cc) | [TP3](../atividades/tps/tp3/enunciado.pdf) Q13 |
-| 4 | Pesquisa e Caminhamento | — (`unidade05c`) | `pesquisar`, `caminharCentral/Pre/Pos`, `getAltura`, `soma`, `quantidadePares`, `hasDiv11`, `igual`; [Principal2.java](professor/arvoreBinaria/java/Principal2.java), [TreeSort.java](professor/arvoreBinaria/java/TreeSort.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`pesquisar`, caminhamentos, `getAltura`) | [TP3](../atividades/tps/tp3/enunciado.pdf) Q12 e Q13 |
-| 5 | Remoção | — (`unidade05d`) | `remover` + `maiorEsq`, `getMaior`, `getMenor`, `remover2` ⚠️; [Principal3.java](professor/arvoreBinaria/java/Principal3.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`remover`, `maiorEsq`) | — |
-| 6 | Estruturas Híbridas | — (`unidade05g`) | [hibridas/](professor/hibridas/): esqueletos de exercício ⚠️ | — | [TP4](../atividades/tps/tp4/enunciado.pdf) Q6 (ABP de AVL, precisa da [Unid. V](../V-arvores-balanceadas/)) e Q7 (árvore de listas em C) |
+| 1 | Definição, Propriedades e Representação | [PDF](<slides/Tópico 1 - Definição, Propriedades e Representação.pdf>) | [No.java](professor/arvoreBinaria/java/No.java) e o início de [ArvoreBinaria.java](professor/arvoreBinaria/java/ArvoreBinaria.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`No`) | — |
+| 2 | Inserção em Java | [PDF](<slides/Tópico 2 - Inserção em Java.pdf>) | `inserir` (devolve o nó) e `inserirPai` em [ArvoreBinaria.java](professor/arvoreBinaria/java/ArvoreBinaria.java); [Principal.java](professor/arvoreBinaria/java/Principal.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`inserir`) | [TP4](../VII-atividades/tps/tp4/enunciado.pdf) Q5 |
+| 3 | Inserção em C/C++ | [PDF](<slides/Tópico 3 - Inserção em C e C++.pdf>) | [c/](professor/arvoreBinaria/c/) (`No**`) e [cc/](professor/arvoreBinaria/cc/) (`No* &`) ⚠️ | [arvore.c](estudos/arvore.c) · [arvore.cc](estudos/arvore.cc) | [TP4](../VII-atividades/tps/tp4/enunciado.pdf) Q6 |
+| 4 | Pesquisa e Caminhamento | [PDF](<slides/Tópico 4 - Pesquisa e Caminhamento.pdf>) | `pesquisar`, `caminharCentral/Pre/Pos`, `getAltura`, `soma`, `quantidadePares`, `hasDiv11`, `igual`; [Principal2.java](professor/arvoreBinaria/java/Principal2.java), [TreeSort.java](professor/arvoreBinaria/java/TreeSort.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`pesquisar`, caminhamentos, `getAltura`) | [TP4](../VII-atividades/tps/tp4/enunciado.pdf) Q5 e Q6 |
+| 5 | Remoção | [PDF](<slides/Tópico 5 - Remoção.pdf>) | `remover` + `maiorEsq`, `getMaior`, `getMenor`, `remover2` ⚠️; [Principal3.java](professor/arvoreBinaria/java/Principal3.java) | [ArvoreBinaria.java](estudos/ArvoreBinaria.java) (`remover`, `maiorEsq`) | — |
+| 6 | Estruturas Híbridas | [PDF](<slides/Tópico 6 - Estruturas Híbridas.pdf>) | [hibridas/](professor/hibridas/): esqueletos de exercício ⚠️ | — | — |
 | 7 | Matriz de Árvores em C | — | — | — | — |
 
 > ⚠️ Labs, TPs, oficinas e provas são avaliativos: aqui só há link, sem solução nem dica. Regra de IA e declaração de uso: [README raiz](../README.md#-uso-de-ia-regra-da-disciplina).
 
-Não existe lab de árvore binária em `../atividades/labs/`. Os labs de árvore (AVL, Bicolor, Trie) são das Unidades V e VI.
+Não existe lab de árvore binária em `../VII-atividades/labs/`. Os labs de árvore (AVL, Bicolor, Trie) são das Unidades V e VI.
 
 ## O que tem em cada pasta
+
+- **[slides/](slides/)**: os 6 PDFs (Tópicos 1 a 6). O tópico 7 do Plano não tem slide.
 
 Receitas de compilação: [Java](../README.md#-como-rodar), [C e C++](../README.md#-como-rodar), [gdb](../README.md#-como-rodar). Nada aqui usa `MyIO`.
 
@@ -71,7 +73,7 @@ Conferido com IA em 28/09/2026, compilando numa pasta temporária (`javac -d`, `
 
 ## Texto dos slides
 
-Capítulo **`u05 Árvores binárias`** do `AEDS2-MATERIAL.md`. Os tópicos do Plano estão no [Plano de Ensino.pdf](<../Plano de Ensino.pdf>).
+Capítulo **`u05 Árvores binárias`** do `AEDS2-MATERIAL.md`, com os slides **antigos** (os de 2026 estão em [slides/](slides/)). Os tópicos do Plano estão no [Plano de Ensino.pdf](<../IX-extras/Plano de Ensino.pdf>).
 
 | Seção | O que tem | Tópico |
 |---|---|---|
@@ -85,7 +87,6 @@ Capítulo **`u05 Árvores binárias`** do `AEDS2-MATERIAL.md`. Os tópicos do Pl
 
 ## O que ainda falta
 
-- **PDFs dos slides `u05`:** não estão no repositório; só há o texto (ver [Texto dos slides](#texto-dos-slides)).
 - **Matriz de Árvores em C** (tópico 7 do Plano): não tem slide nem código.
 - **Código de slide sem arquivo (Etapa 4):**
   - `unidade05e`: Ex. Resolvido (2) ponteiro de ponteiro, (5) vetor de ponteiros em C++, (6) passagem por valor com ponteiro, e as "Primeira/Segunda Opção para o Inserir em C/Java" (inserir em C devolvendo `No*` e inserir com pai em C).

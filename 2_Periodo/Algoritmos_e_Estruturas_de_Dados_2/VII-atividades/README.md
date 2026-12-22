@@ -1,6 +1,6 @@
 # Atividades: painel de status
 
-Aqui ficam os **labs** (roteiros de laboratório), os **TPs** (trabalhos práticos corrigidos no **Verde**, o corretor automático da disciplina: veja [como rodar › Testar como o Verde](../README.md#-como-rodar)), as **listas** de exercícios, as **oficinas** e os problemas do **beecrowd**. O status de cada um foi conferido com IA em 28/09/2026.
+Aqui ficam os **labs** (roteiros de laboratório), os **TPs** (trabalhos práticos corrigidos no **Verde**, o corretor automático da disciplina: veja [como rodar › Testar como o Verde](../README.md#-como-rodar)), as **listas** de exercícios, as **oficinas** e os problemas do **beecrowd**. O status foi conferido com IA em 28/09/2026 (lab01, TP1 Q10, TP2 Q02 e TP3 em 22/12/2026).
 
 Como compilar e testar: [como rodar › Java](../README.md#-como-rodar), [como rodar › C](../README.md#-como-rodar) e [como rodar › Testar](../README.md#-como-rodar) (`< pub.in` e `diff`).
 
@@ -14,7 +14,7 @@ Como compilar e testar: [como rodar › Java](../README.md#-como-rodar), [como r
 
 | Lab | Assunto | Unidade | Linguagem | Status | Arquivos |
 |---|---|---|---|---|---|
-| lab01 | Aquecimento: contar maiúsculas lendo até `FIM`. Q1 iterativo, Q2 recursivo, Q3 e Q4 as mesmas em C | 0 | Java + C | 🟡 1 de 4 | [PDF](labs/lab01/lab01.pdf) · [LAB01Q01Aquecimento.java](<labs/lab01/LAB01Q01 - Aquecimento Interativo/LAB01Q01Aquecimento.java>) · [pub.in](labs/lab01/pub.in) · [pub.out](labs/lab01/pub.out) |
+| lab01 | Aquecimento: contar maiúsculas lendo até `FIM`. Q1 iterativo, Q2 recursivo, Q3 e Q4 as mesmas em C | 0 | Java + C | 🟡 2 de 4 | [PDF](labs/lab01/lab01.pdf) · [LAB01Q01Aquecimento.java](<labs/lab01/LAB01Q01 - Aquecimento Iterativo/LAB01Q01Aquecimento.java>) · [LAB01Q02Aquecimento.java](<labs/lab01/LAB01Q02 - Aquecimento Recursivo/LAB01Q02Aquecimento.java>) · [pub.in](labs/lab01/pub.in) · [pub.out](labs/lab01/pub.out) |
 | lab02 | Leitura até EOF. Q1 Combinador, Q2 Sequência Espelho | 0 | Q1 C, Q2 Java | ⬜ | [PDF](labs/lab02/lab02.pdf) · [Q01](<labs/lab02/LAB02Q01 - Combinador em C/>) · [Q02](<labs/lab02/LAB02Q02 - Sequencia Espelho em Java/>) (pub.in/out) |
 | lab03 | *Sort! Sort!! e Sort!!!*: ordenar pelo módulo M, com desempates. A análise de complexidade vai em comentário | I · III | não especificada | ⬜ | [PDF](labs/lab03/lab03.pdf) · [pub.in/out](<labs/lab03/LAB03Q01 - Sort sort sort/>) |
 | lab04 | Grid de Largada: número mínimo de ultrapassagens. A análise de complexidade vai em comentário | I · III | não especificada | ⬜ | [PDF](labs/lab04/lab04.pdf) · [pub.in/out](<labs/lab04/LAB04 - Grid de Largada/>) |
@@ -24,16 +24,14 @@ Como compilar e testar: [como rodar › Java](../README.md#-como-rodar), [como r
 | labHash | Hash com chave `String` (países): área de reserva, rehash e encadeamento | VI | Java¹ | ⬜ | [PDF](labs/labHash/Laboratorio_Hash_v2.pdf) |
 | labArvoreTrie | Trie com os filhos em hash, em lista encadeada e em árvore binária | VI ⏳ | Java¹ | ⬜ | [PDF](labs/labArvoreTrie/Laboratorio_Arvore_Trie.pdf) |
 
-- **lab01:** as 4 questões usam o mesmo `pub.in`/`pub.out`, que estão na raiz do lab (acentos e charset: [como rodar › Encoding](../README.md#-como-rodar)). O arquivo da pasta Q01 é **recursivo**, ou seja, responde a Q02, e usa `MyIO`. Ele só compila junto com o `MyIO.java` do professor, que não está no repositório. O nome da pasta diz "Interativo", mas o PDF diz "Iterativo".
-- **lab05:** `QuickSort.java` (veio da antiga pasta `ordenacao/`) é a sua tentativa em andamento (🟡). Entrega via Canvas até 29/09: confira você mesmo o arquivo contra os itens do PDF.
+- **lab01:** as 4 questões usam o mesmo `pub.in`/`pub.out`, que estão na raiz do lab (acentos e charset: [como rodar › Encoding](../README.md#-como-rodar)). Q01 (iterativo) e Q02 (recursivo) usam `Scanner`, então compilam sem o `MyIO.java` do professor.
+- **lab05:** `QuickSort.java` (veio da antiga pasta `ordenacao/`) é uma tentativa em andamento (🟡).
 - ¹ O PDF não nomeia a linguagem, mas as assinaturas pedidas (`public`, `String[]`, `int[] array`) são de Java.
 - Material do professor relacionado: [V/professor/](../V-arvores-balanceadas/professor/), [VI/professor/hash](../VI-hash-e-trie/professor/hash/) (com chaves `int`) e [VI/professor/trie](../VI-hash-e-trie/professor/trie/) ⏳.
 
 ## TPs
 
 Status = compila, roda com `< pub.in` e bate com o `pub.out` no `diff` local, no Mac (conferido com IA em 28/09/2026; como testar: [como rodar › Testar](../README.md#-como-rodar)). Isso **não** é a nota do Verde.
-
-> ⚠️ **TP3 × TP2.** Os PDFs parecem não ter acompanhado o TP2 novo. O TP3 cita as questões "Quicksort" e "Heapsort" do TP02, que não existem no PDF atual do TP2. Ele também usa o atributo `nome`, que `Veiculo` não tem, e as Q5, Q6 e Q8 repetem as Q11, Q12 e Q13 do TP2. O TP4 ainda fala em "restaurantes". Vale confirmar com o professor.
 
 ### TP1: strings, iterativo e recursivo ([enunciado](tps/tp1/enunciado.pdf))
 
@@ -48,7 +46,7 @@ Status = compila, roda com `< pub.in` e bate com o `pub.out` no `diff` local, no
 | [Q07](tps/tp1/Q07/main.c) | Substring mais longa sem repetição | C | ✅ |
 | [Q08](tps/tp1/Q08/Main.java) | Validação de Senha | Java | ✅ |
 | [Q09](tps/tp1/Q09/main.c) | César (recursivo) | C | ✅ |
-| [Q10](tps/tp1/Q10/main.c) | Is (recursivo) | C | 🟡 não passa em todo o `pub.out` local (rode o `diff`) |
+| [Q10](tps/tp1/Q10/main.c) | Is (recursivo) | C | ✅ |
 | [Q11](tps/tp1/Q11/Main.java) | Inversão de String (recursivo) | Java | ✅ |
 | [Q12](tps/tp1/Q12/Main.java) | Soma de Dígitos (recursivo) | Java | ✅ |
 
@@ -74,25 +72,37 @@ Status = compila, roda com `< pub.in` e bate com o `pub.out` no `diff` local, no
 
 - **✅\* = testado com locale US:** no Mac em pt_BR, rode as questões Java com `java -Duser.language=en -Duser.country=US …` para comparar com o `pub.out` ([como rodar › Java](../README.md#-como-rodar)). É ajuste do ambiente de teste local, não do código.
 - **Dataset:** todas leem `/tmp/veiculos.csv`, que é onde o Verde coloca o arquivo. Para testar, rode `cp tps/tp2/veiculos.csv /tmp/`.
-- **Log `matrícula_<alg>.txt`:** o PDF atual do TP2 **não** pede esse arquivo. Quem pede são o TP3 e o TP4.
-- `tps/tp2/meu.out` é uma saída antiga de teste, ignorada pelo `.gitignore`.
 
-### TP3 e TP4: só enunciado (ainda sem pastas `QNN`)
+### TP3: ordenação ([enunciado](tps/tp3/enunciado.pdf))
 
-| TP | Q | Assunto | Linguagem |
+Usa o mesmo dataset do TP2. Conferido com IA em 22/12/2026.
+
+| Q | Assunto | Linguagem | Status |
 |---|---|---|---|
-| [TP3](tps/tp3/enunciado.pdf) | 1–4 | Ordenação PARCIAL (k = 10): seleção, inserção, quicksort, heapsort | Java, C, Java, C |
-| TP3 | 5–8 | Lista, pilha, fila e lista dupla flexíveis | C, Java, C, Java |
-| TP3 | 9 | Matriz dinâmica (encadeada): somar, multiplicar, diagonais | Java |
-| TP3 | 10–11 | Seleção com lista flexível · Quicksort com lista dupla | C, Java |
-| TP3 | 12–13 | Árvore binária com caminho de pesquisa | Java, C |
-| [TP4](tps/tp4/enunciado.pdf) | 1–2 | Árvore AVL · Árvore Bicolor | Java, C |
-| TP4 | 3–5 | Hash direta com reserva (31+19) · com rehash (83) · indireta com lista (31) | C, Java, C |
-| TP4 | 6–7 | Híbridas: árvore de árvores · árvore de listas | Java, C |
-| TP4 | 8–10 | Trie com hash · com lista flexível · com árvore binária ⏳ | Java, C, Java |
+| [Q01](tps/tp3/Q01/Main.java) | Mergesort, chave `consumoCidade` (empate: `categoria`) | Java | ✅* |
+| [Q02](tps/tp3/Q02/main.c) | Quicksort, chave `consumoEstrada` (empate: `marca`) | C | ✅ |
+| [Q03](tps/tp3/Q03/Main.java) | Heapsort, chave `co2` (empate: `transmissao`) | Java | ✅* |
+| [Q04](tps/tp3/Q04/main.c) | Seleção com lista simplesmente encadeada | C | ✅ |
+| [Q05](tps/tp3/Q05/Main.java) | Quicksort com lista duplamente encadeada | Java | ✅* |
+| [Q06](tps/tp3/Q06/main.c) | Quicksort com mediana de três | C | ✅ |
 
-- Os dois exigem o log `matrícula_<algoritmo>.txt`, com os campos separados por `\t`.
-- Divergências entre estes PDFs e o TP2 atual: veja o aviso **TP3 × TP2** no início desta seção.
+### TP4: ordenação parcial, árvores e hash ([enunciado](tps/tp4/enunciado.pdf))
+
+Cada pasta tem só o `pub.in` e o `pub.out`. Ainda não há código.
+
+| Q | Assunto | Linguagem | Status |
+|---|---|---|---|
+| [Q01](tps/tp4/Q01/) | Ordenação parcial (k = 10) por seleção | C | ⬜ |
+| [Q02](tps/tp4/Q02/) | Ordenação parcial (k = 10) por inserção | Java | ⬜ |
+| [Q03](tps/tp4/Q03/) | Ordenação parcial (k = 10) por quicksort | C | ⬜ |
+| [Q04](tps/tp4/Q04/) | Ordenação parcial (k = 10) por heapsort | Java | ⬜ |
+| [Q05](tps/tp4/Q05/) | Árvore binária, chave `modelo`, com caminho de pesquisa | Java | ⬜ |
+| [Q06](tps/tp4/Q06/) | Árvore binária | C | ⬜ |
+| [Q07](tps/tp4/Q07/) | Árvore AVL | Java | ⬜ |
+| [Q08](tps/tp4/Q08/) | Árvore Bicolor | C | ⬜ |
+| [Q09](tps/tp4/Q09/) | Hash direta com reserva (31 + 19) | Java | ⬜ |
+| [Q10](tps/tp4/Q10/) | Hash direta com rehash (83) | C | ⬜ |
+| [Q11](tps/tp4/Q11/) | Hash indireta com lista simples (31) | Java | ⬜ |
 
 ## Listas
 
@@ -100,6 +110,7 @@ Status = compila, roda com `< pub.in` e bate com o `pub.out` no `diff` local, no
 |---|---|---|---|
 | [lista01](listas/lista01.pdf) | Fundamentos de análise de complexidade: somatórios (forma fechada, P2, indução), Θ/O/Ω e função de complexidade de trechos de código. São 13 questões, com as respostas no fim do PDF | I | ⬜ |
 | [lista02](listas/lista02.pdf) | TADs lineares sequenciais em Java e C: `ListaLinear`, `ListaLinearOrdenada`, `PilhaLinear`, `FilaLinear` e `FilaCircular`. São 18 questões | II | ⬜ |
+| lista-pratica-0-a-III-v2 ([PDF](listas/lista-pratica-0-a-III-v2.pdf) · [md](listas/lista-pratica-0-a-III-v2.md)) | Lista de treino com 46 questões em C e Java, do nivelamento à ordenação, com o gabarito das teóricas no fim | 0 a III | ⬜ |
 
 ## Oficinas
 
@@ -117,12 +128,14 @@ Status = compila, roda com `< pub.in` e bate com o `pub.out` no `diff` local, no
 
 ## Beecrowd
 
+> 💻 A pasta `beecrowd/` fica **só no meu computador** (está no `.gitignore`). No GitHub, os links desta seção não abrem.
+
 São 61 problemas, e cada pasta tem um `enunciado.txt` reescrito para estudo, com o link oficial. Só 7 pastas têm código.
 
 **Como começar um problema:**
 
 ```sh
-cd atividades/beecrowd
+cd VII-atividades/beecrowd
 cp _modelo/Main.java "1068 Balanço de Parênteses I/"   # aspas: os nomes têm espaço/acento
 ```
 
@@ -160,8 +173,8 @@ No Mac em pt_BR, o `Scanner.nextDouble()` falha ao ler `2.00`: veja [como rodar 
 
 **Organização:**
 - O beecrowd 1211 (Oficina3, exercício 2) não tem pasta em `beecrowd/`.
-- As pastas `tps/tp3` e `tps/tp4` só têm o `enunciado.pdf`.
+- As pastas do `tps/tp4` só têm `pub.in` e `pub.out`.
 
 **📦 Etapa 4:** é a próxima fase da organização deste repositório, não uma etapa da disciplina (definição no [README raiz](../README.md)). O material de estudo vai para as pastas das unidades, nunca para esta, e atividade avaliativa nunca entra nela. Veja a seção "O que ainda falta" do README de cada unidade (links no topo).
 
-**⏳ Pendente (versão nova do material vai chegar):** TRIE, Patricia e Estruturas Nativas. Afeta o labArvoreTrie e as Q8–Q10 do TP4.
+**⏳ Pendente (versão nova do material vai chegar):** TRIE, Patricia e Estruturas Nativas. Afeta o labArvoreTrie.

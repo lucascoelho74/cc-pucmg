@@ -1,24 +1,24 @@
 # Unidade 0 — Nivelamento (EAD)
 
 > Revisão de C e Java para AEDs II: E/S, arquivos, OO, recursividade, exceções, ponteiros/referências, argumentos do `main` e o processo `pub.in`/`pub.out`.
-> **Não tem PDF no repositório.** O texto dos slides antigos (unidade00a…00o) só está no `AEDS2-MATERIAL.md` da raiz (ver [Texto dos slides](#texto-dos-slides)). O código do professor está em `professor/` e o seu em `estudos/`.
+> **Não tem PDF no repositório.** O texto dos slides antigos (unidade00a…00o) só está no `AEDS2-MATERIAL.md` da pasta da disciplina (ver [Texto dos slides](#texto-dos-slides)). O código do professor está em `professor/` e o seu em `estudos/`.
 
 ## Ordem de estudo
 
 | # | Tópico (Plano de Ensino) | Slide (seção do texto) | Código do professor | Estudos | Pratique |
 |---|---|---|---|---|---|
-| 1 | Revisão de AEDs I | 00b, 00g | — | [EntradaSaida.java](estudos/EntradaSaida.java) | [beecrowd da Unidade 0](../atividades/README.md#beecrowd) (linhas "0 · …") |
+| 1 | Revisão de AEDs I | 00b, 00g | — | [EntradaSaida.java](estudos/EntradaSaida.java) | [beecrowd da Unidade 0](../VII-atividades/README.md#beecrowd) (linhas "0 · …") |
 | 2 | Introdução ao Linux (vídeo) | 00o | — (cola em [como rodar › Terminal](../README.md#-como-rodar)) | — | — |
-| 3 | Introdução às linguagens C, C++ e Java | 00g (Java), 00m (C) | [c/](professor/c/) raiz, [registro/](professor/c/registro/), [makefile/](professor/c/makefile/) · [java/entradaSaida/](professor/java/entradaSaida/) | [EntradaSaida.java](estudos/EntradaSaida.java) | [lab02](../atividades/labs/lab02/lab02.pdf) |
+| 3 | Introdução às linguagens C, C++ e Java | 00g (Java), 00m (C) | [c/](professor/c/) raiz, [registro/](professor/c/registro/), [makefile/](professor/c/makefile/) · [java/entradaSaida/](professor/java/entradaSaida/) | [EntradaSaida.java](estudos/EntradaSaida.java) | [lab02](../VII-atividades/labs/lab02/lab02.pdf) |
 | 4 | Arquivos em C, C++ e Java | 00f (Java), 00m (C) | [c/arquivo/](professor/c/arquivo/) · [java/arquivo/](professor/java/arquivo/) | — | — |
 | 5 | Introdução à Orientação por Objetos | 00l | [java/classeObjeto/](professor/java/classeObjeto/) | [Referencias.java](estudos/Referencias.java) | — |
-| 6 | Recursividade | 00h | [c/recursividade/](professor/c/recursividade/) · [java/recursividade/](professor/java/recursividade/) | [Recursividade.java](estudos/Recursividade.java) | [lab01](../atividades/labs/lab01/lab01.pdf) · [TP1](../atividades/tps/tp1/enunciado.pdf) (questões recursivas) · [beecrowd 1029](<../atividades/beecrowd/1029 Fibonacci, Quantas Chamadas/>) |
+| 6 | Recursividade | 00h | [c/recursividade/](professor/c/recursividade/) · [java/recursividade/](professor/java/recursividade/) | [Recursividade.java](estudos/Recursividade.java) | [lab01](../VII-atividades/labs/lab01/lab01.pdf) · [TP1](../VII-atividades/tps/tp1/enunciado.pdf) (questões recursivas) · [beecrowd 1029](<../VII-atividades/beecrowd/1029 Fibonacci, Quantas Chamadas/>) |
 | 7 | Tratamento de exceção | 00k | [java/tratamentoExcecao/](professor/java/tratamentoExcecao/) | [Referencias.java](estudos/Referencias.java) (`throw`) | — |
 | 8 | Ponteiros e referência | 00i (Java), 00m (C) | [c/ponteiro/](professor/c/ponteiro/) · [java/ponteiro/](professor/java/ponteiro/) → [trilha](#trilha-de-ponteiros) | [Referencias.java](estudos/Referencias.java) (`c2 = c1`) | — |
 | 9 | Argumento do método main | sem seção própria | [c/argumentos_main.c](professor/c/argumentos_main.c) · [java/argumentoMain/](professor/java/argumentoMain/) | — | — |
-| 10 | Encoding | 00j | — (cola em [como rodar › Encoding](../README.md#-como-rodar)) | — | [TP1](../atividades/tps/tp1/enunciado.pdf) (regra 15: charset) |
-| 11 | Redirecionamento de entrada e saída | 00d (MyIO), 00e, 00n | [java/entradaSaida/](professor/java/entradaSaida/) + `entrada.txt` | [EntradaSaida.java](estudos/EntradaSaida.java) (comandos no topo) | [lab01](../atividades/labs/lab01/lab01.pdf) · [lab02](../atividades/labs/lab02/lab02.pdf) |
-| 12 | Processo AEDs II de Exercícios (vídeo) | 00o, 00c | — (cola em [como rodar › Testar](../README.md#-como-rodar)) | — | [lab01](../atividades/labs/lab01/lab01.pdf) (`pub.in`/`pub.out` + `diff`) |
+| 10 | Encoding | 00j | — (cola em [como rodar › Encoding](../README.md#-como-rodar)) | — | [TP1](../VII-atividades/tps/tp1/enunciado.pdf) (regra 15: charset) |
+| 11 | Redirecionamento de entrada e saída | 00d (MyIO), 00e, 00n | [java/entradaSaida/](professor/java/entradaSaida/) + `entrada.txt` | [EntradaSaida.java](estudos/EntradaSaida.java) (comandos no topo) | [lab01](../VII-atividades/labs/lab01/lab01.pdf) · [lab02](../VII-atividades/labs/lab02/lab02.pdf) |
+| 12 | Processo AEDs II de Exercícios (vídeo) | 00o, 00c | — (cola em [como rodar › Testar](../README.md#-como-rodar)) | — | [lab01](../VII-atividades/labs/lab01/lab01.pdf) (`pub.in`/`pub.out` + `diff`) |
 
 > ⚠️ Labs, TPs, oficinas e provas são avaliativos: aqui só há link, sem solução nem dica. Regra de IA e declaração de uso: [README raiz](../README.md#-uso-de-ia-regra-da-disciplina).
 
@@ -87,7 +87,7 @@ Siga do "`c2 = c1` em Java" até a matriz encadeada. **Antes** de rodar cada arq
 
 > ⚠️ **Erros de propósito ou copiados do slide, sem comentário avisando:** `ponteiro03` e `ponteiro09` usam `*x3` com `x3` não inicializado (no Mac, *bus error* sem imprimir nada; conferido com IA em 28/09/2026). `ponteiro07` lê `*q` depois de `free(p)`, e o valor que sai é lixo. `ponteiro12` faz `malloc(sizeof(Elemento*))` onde deveria ser `sizeof(Elemento)` e imprime `e4[2]->valor` sem ter inicializado. Estude o erro, mas não copie o padrão.
 
-**Próximo passo:** o [ponteiros.c](../II-estruturas-lineares/estudos/ponteiros.c) da Unidade II (`&`, `*`, `malloc`/`free`, `->` e células ligadas) e depois a [MatrizEncadeada.java](../II-estruturas-lineares/estudos/MatrizEncadeada.java) (não é base para a TP3 Q9): a mesma `Celula`, só que com 4 ponteiros (`sup`, `inf`, `esq`, `dir`).
+**Próximo passo:** o [ponteiros.c](../II-estruturas-lineares/estudos/ponteiros.c) da Unidade II (`&`, `*`, `malloc`/`free`, `->` e células ligadas) e depois a [MatrizEncadeada.java](../II-estruturas-lineares/estudos/MatrizEncadeada.java): a mesma `Celula`, só que com 4 ponteiros (`sup`, `inf`, `esq`, `dir`).
 
 ## ⚠️ Não compila / cuidado
 
@@ -101,7 +101,7 @@ Siga do "`c2 = c1` em Java" até a matriz encadeada. **Antes** de rodar cada arq
 
 ## Texto dos slides
 
-Está no [AEDS2-MATERIAL.md](../AEDS2-MATERIAL.md), na parte **u00 Nivelamento**. Procure pelo nome da seção:
+Está no `AEDS2-MATERIAL.md`, na parte **u00 Nivelamento**. Procure pelo nome da seção:
 
 - `unidade00a_nivelamento_gitHub` (Git/GitHub) · `unidade00b_exercicios` (revisão) · `unidade00c_roteiroLab` (primeiras semanas de lab)
 - `unidade00d_nivelamento_MyIO` · `unidade00e_nivelamento_redirecionamento` · `unidade00n_conceitosCLASSPATH`

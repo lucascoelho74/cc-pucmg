@@ -16,7 +16,7 @@ java Quicksort.java     # roda direto, sem compilar
 | 4 | [paralelo.c](paralelo.c) | T5 | OpenMP: `parallel`, `parallel for` e `reduction` |
 | 5 | [mergesort_paralelo.c](mergesort_paralelo.c) | T6 | o Mergesort com cada metade numa `task` |
 
-T4 (ordenação parcial) e T99 (avaliação experimental) não têm arquivo aqui: são atividade avaliativa (TP3 Q1–Q4 e o experimento do T99).
+T4 (ordenação parcial) e T99 (avaliação experimental) não têm arquivo aqui: são atividade avaliativa (TP4 Q1–Q4 e o experimento do T99).
 
 ## Os três lado a lado
 

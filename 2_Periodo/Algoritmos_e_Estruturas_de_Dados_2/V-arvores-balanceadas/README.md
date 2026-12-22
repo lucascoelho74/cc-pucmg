@@ -9,17 +9,17 @@ Pré-requisito: a ABP da [Unidade IV](../IV-arvores-binarias/), com inserção e
 
 | # | Tópico (Plano) | Slide (seção do `AEDS2-MATERIAL.md`) | Código do professor | Estudos | Pratique |
 |---|---|---|---|---|---|
-| 1 | Rotações: operação fundamental de rebalanceamento | `unidade06a_balanceamento` | `rotacionarEsq/Dir` em [AVL.java](professor/avl/AVL.java) · `rotacaoEsq/Dir/DirEsq/EsqDir` em [Alvinegra.java](professor/alvinegra/Alvinegra.java) | — | [Lab AVL](../atividades/labs/labAVL/Laboratorio_AVL_v2.pdf) · [Lab Bicolor](../atividades/labs/labBicolor/Laboratorio_Bicolor_v2.pdf) |
-| 2 | Inserção na AVL | `unidade06b_avl` | [professor/avl/](professor/avl/) · [professor/avl-por-heranca/](professor/avl-por-heranca/) | — | [Lab AVL](../atividades/labs/labAVL/Laboratorio_AVL_v2.pdf) · [TP4](../atividades/tps/tp4/enunciado.pdf) Q1 e Q6 |
+| 1 | Rotações: operação fundamental de rebalanceamento | `unidade06a_balanceamento` | `rotacionarEsq/Dir` em [AVL.java](professor/avl/AVL.java) · `rotacaoEsq/Dir/DirEsq/EsqDir` em [Alvinegra.java](professor/alvinegra/Alvinegra.java) | — | [Lab AVL](../VII-atividades/labs/labAVL/Laboratorio_AVL_v2.pdf) · [Lab Bicolor](../VII-atividades/labs/labBicolor/Laboratorio_Bicolor_v2.pdf) |
+| 2 | Inserção na AVL | `unidade06b_avl` | [professor/avl/](professor/avl/) · [professor/avl-por-heranca/](professor/avl-por-heranca/) | — | [Lab AVL](../VII-atividades/labs/labAVL/Laboratorio_AVL_v2.pdf) · [TP4](../VII-atividades/tps/tp4/enunciado.pdf) Q7 |
 | 3 | Remoção na AVL | — (a `unidade06b_avl` não traz o algoritmo) | `remover()` + `balancear()` em [AVL.java](professor/avl/AVL.java) | — | — |
 | 4 | Árvore 2-3-4 | `unidade06c_2_3_4` | — | — | — |
-| 5 | Inserção na Bicolor | `unidade06d_alvinegra` | [professor/alvinegra/](professor/alvinegra/) | — | [Lab Bicolor](../atividades/labs/labBicolor/Laboratorio_Bicolor_v2.pdf) · [TP4](../atividades/tps/tp4/enunciado.pdf) Q2 · [aulão da Rodada 3](../atividades/oficinas/Rodada3/aulao/Alvinegra.java) |
+| 5 | Inserção na Bicolor | `unidade06d_alvinegra` | [professor/alvinegra/](professor/alvinegra/) | — | [Lab Bicolor](../VII-atividades/labs/labBicolor/Laboratorio_Bicolor_v2.pdf) · [TP4](../VII-atividades/tps/tp4/enunciado.pdf) Q8 (em C) · [aulão da Rodada 3](../VII-atividades/oficinas/Rodada3/aulao/Alvinegra.java) |
 | 6 | Remoção na Bicolor | — | — | — | — |
 | 7 | Indução Matemática em Árvores Binárias | — (o mais próximo é o [Tópico 6 da Unid. II](<../II-estruturas-lineares/slides/Tópico 6 - Provas por Indução em Estruturas de Dados Lineares.pdf>)) | — | — | — |
 
 > ⚠️ Labs, TPs, oficinas e provas são avaliativos: aqui só há link, sem solução nem dica. Regra de IA e declaração de uso: [README raiz](../README.md#-uso-de-ia-regra-da-disciplina).
 
-Descrição e status de cada atividade: [painel](../atividades/README.md).
+Descrição e status de cada atividade: [painel](../VII-atividades/README.md).
 
 ## Alvinegra = Bicolor (e a cor que confunde)
 
@@ -63,7 +63,7 @@ Conferido com IA em 28/09/2026: tudo compilado com `javac` (JDK 25, `-Xlint:all`
 
 ## Texto dos slides
 
-No `AEDS2-MATERIAL.md` (ver o [README raiz](../README.md)), capítulo **`u06 Balanceamento de árvores`**:
+No `AEDS2-MATERIAL.md` (ver o [README da disciplina](../README.md)), capítulo **`u06 Balanceamento de árvores`**:
 
 | Seção | Conteúdo |
 |---|---|
@@ -84,4 +84,4 @@ Os slides usam a numeração antiga ("Unidade VI") e citam as pastas `fonte/08/a
 - **Fora da Etapa 4 enquanto os Labs AVL e Bicolor não forem entregues:** as 4 rotações isoladas (`unidade06a`), o `balancear()` de árvore com 3 elementos (Exercício Resolvido 1, que chama essas rotações) e `isNoTipoQuatro`/`fragmentarNoTipoQuatro` como métodos separados (`unidade06d`, Exercícios Resolvidos 7 e 8), porque fazem parte dos roteiros desses labs. O código está nos slides.
 - **Árvore 2-3-4:** não tem nenhum código. O slide traz só o algoritmo em texto e figuras; uma simulação comentada fica para a Etapa 4.
 - **Remoção na Bicolor** e **Indução Matemática em Árvores Binárias:** estão no Plano, mas não têm slide nem código no repositório. Dependem de material novo do professor.
-- **Bicolor em C:** não existe no repositório e **não será feita aqui**, porque é exatamente o que a TP4 Q2 pede. AVL em C também não existe, e os slides não trazem código C para nenhuma das duas.
+- **Bicolor em C:** não existe no repositório e **não será feita aqui**, porque é exatamente o que a TP4 Q8 pede. AVL em C também não existe, e os slides não trazem código C para nenhuma das duas.

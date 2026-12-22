@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Desempenho · Hub de Estudos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/css/hub.css">
+  <link rel="stylesheet" href="css/relatorio.css">
+  <!-- Login comum: qualquer pessoa logada abre; sem login vai para a tela de entrada -->
+  <script src="../../assets/js/sessao.js"></script>
+</head>
+<body>
+  <script src="../../assets/js/menu.js" data-ativo="desempenho"></script>
+
+  <main class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+      <div>
+        <h1 class="h2 mb-1">Desempenho</h1>
+        <!-- de quem e de que semestre são os dados (js/index.js troca o texto) -->
+        <p class="text-body-secondary mb-0" id="intro">Notas, faltas e próximas entregas das matérias que você cursa.</p>
+      </div>
+      <a class="btn btn-outline-secondary text-nowrap d-print-none" href="../calendario/calendario-academico.html">Abrir o calendário</a>
+    </div>
+
+    <!-- aviso de servidor fora do ar ou com erro (js/api.js) -->
+    <div id="offlineAlertContainer" class="mt-3" hidden></div>
+
+    <!-- quem não cursa nenhuma matéria (professor, adm, conta sem turma): js/index.js mostra este bloco -->
+    <div class="vazio mt-4" id="semMatricula" hidden>
+      <p class="vazio__titulo" id="semMatriculaTitulo"></p>
+      <p class="vazio__texto" id="semMatriculaTexto"></p>
+      <div class="vazio__acoes"><a class="btn btn-primary btn-sm" href="../estudos/estudos.html">Ir para os estudos</a></div>
+    </div>
+
+    <div id="conteudoDesempenho">
+      <!-- números do semestre (js/index.js, mostrarIndicadores) -->
+      <section class="row row-cols-2 row-cols-lg-4 g-3 py-4" aria-label="Resumo do semestre">
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Matérias</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-materias">–</p>
+            <p class="small text-body-secondary mb-0" id="ind-materias-nota">cursadas neste semestre</p>
+          </div></div>
+        </div>
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Aproveitamento</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-aproveitamento">–</p>
+            <p class="small text-body-secondary mb-0" id="ind-aproveitamento-nota"></p>
+          </div></div>
+        </div>
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Próximas entregas</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-entregas">–</p>
+            <p class="small text-body-secondary mb-0" id="ind-entregas-nota"></p>
+          </div></div>
+        </div>
+        <div class="col">
+          <div class="card h-100"><div class="card-body">
+            <p class="small text-body-secondary mb-1">Faltas perto do limite</p>
+            <p class="fs-3 fw-semibold mb-1" id="ind-faltas">–</p>
+            <p class="small text-body-secondary mb-0" id="ind-faltas-nota"></p>
+          </div></div>
+        </div>
+      </section>
+
+      <div class="row g-4">
+        <section class="col-12" aria-labelledby="titulo-materias">
+          <div class="card"><div class="card-body">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h2 class="h5 mb-0" id="titulo-materias">Matérias</h2>
+              <span class="small text-body-secondary" id="resumoSemestre" hidden></span>
+            </div>
+            <div id="avisosFaltas"></div>
+            <div class="table-responsive">
+              <table class="table table-hover table-sm align-middle mb-0 tabela-materias tabela-empilhada">
+                <caption id="legendaMaterias">Aproveitamento é a parte dos pontos já avaliados que você obteve; o traço na barra marca a nota de aprovação. Faltas: as suas e quantas a turma permite. Entregas: as marcadas no calendário de hoje em diante.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Matéria</th>
+                    <th scope="col">Pontos</th>
+                    <th scope="col">Aproveitamento</th>
+                    <th scope="col">Faltas</th>
+                    <th scope="col">Entregas</th>
+                    <th scope="col"><span class="visually-hidden">Abrir a matéria</span></th>
+                  </tr>
+                </thead>
+                <tbody id="subjectsContainer">
+                  <tr><td colspan="6" class="sem-evento py-4">Carregando as matérias…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="col-12" aria-labelledby="titulo-entregas">
+          <div class="card"><div class="card-body">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h2 class="h5 mb-0" id="titulo-entregas">Próximas entregas</h2>
+              <span class="small text-body-secondary">Do calendário das suas matérias, de hoje em diante</span>
+            </div>
+            <ul class="entregas" id="deliveriesList">
+              <li class="sem-evento">Carregando as entregas…</li>
+            </ul>
+            <p class="entregas__mais mb-0" id="entregasMais" hidden><a href="../calendario/calendario-academico.html">Ver tudo no calendário</a></p>
+          </div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* cadastro de estudos; o visual vem do Bootstrap + assets/css/hub.css */
+
+/* lado a lado só a partir de xxl (como antes, 440px de formulário); empilhado, o formulário não passa de 720px */
+@media (max-width: 1399.98px) { .painel-form { max-width: 720px; } }
+
+.campo-grupo textarea.form-control { resize: vertical; min-height: 96px; }
+
+/* campo de palavras-chave: chips + entrada no mesmo contorno, como um form-control */
+.tags {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  min-height: 44px; padding: 6px 10px;
+  border: 1px solid var(--borda-campo); border-radius: var(--raio-controle);
+  background: var(--superficie); cursor: text;
+}
+.tags:hover { border-color: var(--texto-suave); }
+.tags:focus-within { border-color: var(--foco); outline: 2px solid var(--foco); outline-offset: 1px; }
+.tags--erro, .tags--erro:hover { border-color: var(--perigo); }
+.tags--erro:focus-within { border-color: var(--perigo); outline-color: var(--perigo); }
+.tags__lista { display: contents; margin: 0; padding: 0; list-style: none; }
+.tags__item {
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 28px; padding: 0 4px 0 10px;
+  border-radius: var(--raio-pilula); background: var(--acao-suave);
+  font: 600 14px/20px var(--font-texto); color: var(--acao-texto);
+}
+.tags__remover {
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+}
+.tags__remover:hover { background: var(--superficie); }
+.tags__remover:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+.tags__entrada {
+  flex: 1 1 140px; min-width: 120px; min-height: 30px; padding: 0 4px;
+  border: 0; background: transparent; color: var(--texto); font: 400 16px/24px var(--font-texto);
+}
+.tags__entrada:focus { outline: none; }
+.tags__entrada::placeholder { color: var(--texto-suave); opacity: 1; }
+
+/* bloco do arquivo */
+.arquivo {
+  display: flex; flex-direction: column; gap: var(--esp-3);
+  margin: 0; padding: var(--esp-4);
+  border: 1px solid var(--borda); border-radius: var(--raio-cartao); background: var(--superficie-2);
+}
+.arquivo > legend { float: none; width: auto; margin: 0 0 0 -6px; padding: 0 6px; }
+/* input de arquivo escondido; o botão é o label, sempre em português */
+.arquivo__escolha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); }
+.arquivo__local:focus-visible + .btn { outline: 2px solid var(--foco); outline-offset: 2px; }
+.arquivo__nome { min-width: 0; font: 400 14px/20px var(--font-texto); color: var(--texto-2); overflow-wrap: anywhere; }
+
+/* tabela de materiais */
+.tabela__principal { min-width: 24ch; }   /* a coluna de texto não espreme no celular */
+.tabela__sub { display: block; margin-top: 2px; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.tipo { white-space: nowrap; color: var(--texto-2); }
+.num { text-align: right; white-space: nowrap; font: 500 14px/20px var(--font-texto); font-variant-numeric: tabular-nums; }

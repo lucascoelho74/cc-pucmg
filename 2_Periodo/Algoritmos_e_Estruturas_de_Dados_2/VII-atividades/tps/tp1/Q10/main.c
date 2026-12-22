@@ -70,8 +70,8 @@ int ehReal(char texto[], int i) {
         resp = ehReal(texto, i + 1); // sinal so vale na primeira posicao
     } else if (texto[i] >= '0' && texto[i] <= '9') {
         resp = ehReal(texto, i + 1);
-    } else if ((texto[i] == '.' || texto[i] == ',') && texto[i + 1] != '\0') {
-        resp = ehInteiro(texto, i + 1); // depois do separador, so digitos
+    } else if ((texto[i] == '.' || texto[i] == ',') && (i > 0 || texto[i + 1] != '\0')) {
+        resp = ehInteiro(texto, i + 1); // depois do separador, so digitos (ou nada: "12.")
     } else {
         resp = 0;
     } // end if

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <title>Calendário acadêmico · Hub de Estudos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/hub.css">
+    <link rel="stylesheet" href="calendario-academico.css">
+    <!-- calendário é público: visitante consulta; monitor e professor também chegam ao cadastro de eventos -->
+    <script src="../../assets/js/sessao.js" data-publica></script>
+</head>
+
+<body onload="carregarDados()">
+
+    <script src="../../assets/js/menu.js" data-ativo="calendario"></script>
+
+    <main class="container py-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+            <div>
+                <h1 class="h2 mb-1">Calendário acadêmico</h1>
+                <p class="text-body-secondary mb-0">Provas, trabalhos, tarefas, quizzes e aulões do semestre. Clique em um dia para ver o que está marcado nele.</p>
+            </div>
+            <!-- só monitor e professor cadastram eventos (o JS mostra o botão para eles) -->
+            <a class="btn btn-outline-secondary text-nowrap" id="link-cadastro" href="cadastro-eventos.html" hidden>Cadastrar eventos</a>
+        </div>
+
+        <!-- 2) filtro por matéria e 3) filtro por tipo -->
+        <section class="border-top border-bottom py-3 mt-3 mb-4" aria-label="Filtros do calendário">
+            <div class="row g-3 align-items-end">
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <label class="form-label" for="filtroMateria">Matéria</label>
+                    <select id="filtroMateria" class="form-select" onchange="aplicarFiltros()">
+                        <option value="todas">Todas as matérias</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <label class="form-label" for="filtroTipo">Tipo de evento</label>
+                    <select id="filtroTipo" class="form-select" onchange="aplicarFiltros()">
+                        <option value="todos">Todos os tipos</option>
+                        <option value="prova">Prova</option>
+                        <option value="trabalho">Trabalho</option>
+                        <option value="tarefa">Tarefa</option>
+                        <option value="quiz">Quiz</option>
+                        <option value="aulao">Aulão</option>
+                    </select>
+                </div>
+                <p class="col-md text-md-end small text-body-secondary mb-2">Os filtros valem para a grade e para as listas ao lado.</p>
+            </div>
+        </section>
+
+        <div class="row g-4">
+
+            <!-- Calendário do mês -->
+            <section class="col-12 col-lg-8" aria-labelledby="tituloMes">
+                <div class="card"><div class="card-body">
+
+                    <!-- 1) navegação do mês -->
+                    <div class="topo-calendario">
+                        <h2 id="tituloMes" class="h5 mb-0 me-auto" aria-live="polite"></h2>
+                        <button class="btn btn-outline-secondary btn-sm btn-mes" type="button" title="Mês anterior" aria-label="Mês anterior" onclick="mudarMes(-1)">
+                            <svg class="ic ic--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" type="button" onclick="irParaHoje()">Hoje</button>
+                        <button class="btn btn-outline-secondary btn-sm btn-mes" type="button" title="Próximo mês" aria-label="Próximo mês" onclick="mudarMes(1)">
+                            <svg class="ic ic--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="semana" aria-hidden="true">
+                        <div>dom</div>
+                        <div>seg</div>
+                        <div>ter</div>
+                        <div>qua</div>
+                        <div>qui</div>
+                        <div>sex</div>
+                        <div>sáb</div>
+                    </div>
+
+                    <!-- 4) grade do mês: os dias são cópias do modelo-dia -->
+                    <div id="grade" class="grade"></div>
+
+                    <!-- 6) legenda de cores das matérias -->
+                    <div id="legenda" class="legenda" aria-label="Cores das matérias"></div>
+                </div></div>
+            </section>
+
+            <aside class="col-12 col-lg-4">
+
+                <!-- 8) Eventos do dia selecionado -->
+                <div class="card mb-4"><div class="card-body">
+                    <h2 id="tituloDia" class="h5 mb-3"></h2>
+                    <ul id="eventosDia" class="lista-eventos"></ul>
+                    <p id="semEventosDia" class="sem-evento" hidden>Nada marcado neste dia.</p>
+                </div></div>
+
+                <!-- 7) Próximas entregas -->
+                <div class="card"><div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h5 mb-0">Próximas entregas</h2>
+                        <span class="small text-body-secondary">Clique para ir ao dia</span>
+                    </div>
+                    <ul id="proximas" class="lista-eventos"></ul>
+                    <p id="semProximas" class="sem-evento" hidden>Nenhuma entrega pela frente.</p>
+                </div></div>
+
+                <p id="mensagem" class="mensagem erro" role="status"></p>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Modelos copiados pelo JavaScript -->
+
+    <template id="modelo-vazio">
+        <div class="dia-vazio"></div>
+    </template>
+
+    <template id="modelo-dia">
+        <div class="dia">
+            <span class="dia-numero"></span>
+        </div>
+    </template>
+
+    <template id="modelo-evento-mini">
+        <div class="evento-mini"><span class="evento-mini-titulo"></span></div>
+    </template>
+
+    <template id="modelo-legenda">
+        <span class="etiqueta-mat"></span>
+    </template>
+
+    <template id="modelo-opcao">
+        <option></option>
+    </template>
+
+    <template id="modelo-evento-dia">
+        <li class="evento">
+            <h4 class="evento-titulo"></h4>
+            <p class="evento-detalhes"><span class="etiqueta-mat"></span><span class="evento-info"></span></p>
+        </li>
+    </template>
+
+    <!-- a entrega é um botão: clicar (ou Enter) leva o calendário até o dia dela.
+         O prazo é texto simples; só vira selo (.selo-prazo perto/urgente) quando falta pouco -->
+    <template id="modelo-proxima">
+        <li>
+            <button type="button" class="proxima">
+                <span class="proxima-texto">
+                    <span class="proxima-titulo"></span>
+                    <span class="evento-detalhes"><span class="etiqueta-mat"></span><span class="proxima-info"></span></span>
+                </span>
+                <span class="prazo"></span>
+            </button>
+        </li>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="calendario-academico.js"></script>
+</body>
+
+</html>

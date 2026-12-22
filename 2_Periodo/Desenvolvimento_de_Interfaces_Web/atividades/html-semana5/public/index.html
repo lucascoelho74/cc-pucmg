@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Material AEDs II — temas e conteúdos da disciplina</title>
+  <meta name="description" content="Índice do material de Algoritmos e Estruturas de Dados II: 71 conteúdos em 9 unidades, mais 22 atividades práticas.">
+  <meta name="author" content="Lucas Coelho Diniz">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Material AEDs II — temas e conteúdos da disciplina">
+  <meta property="og:description" content="71 conteúdos em 9 unidades e 22 atividades práticas, organizados por tema.">
+  <meta property="og:image" content="https://picsum.photos/id/48/1200/630">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 1. CABECALHO  -->
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+
+      <a class="marca" href="#inicio">
+        <strong class="marca-nome">material aeds ii</strong>
+        <span class="marca-sub">temas e conteúdos da disciplina</span>
+      </a>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#temas">Temas</a></li>
+          <li><a href="#praticas">Práticas</a></li>
+          <li><a class="menu-destaque" href="#busca">Buscar</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 2. CONTEUDO -->
+  <main class="conteudo" id="inicio">
+
+    <!-- 3. ABERTURA -->
+    <section class="abertura" aria-labelledby="titulo-abertura">
+      <div class="abertura-texto">
+        <p class="etiqueta">tema · conteúdos associados</p>
+        <h1 id="titulo-abertura">A disciplina inteira em <em>71 conteúdos</em> e <em>9 unidades</em>.</h1>
+        <p class="linha-fina">
+          Cada unidade de AEDs II — do nivelamento em Java às árvores TRIE — reúne slides, roteiros
+          e enunciados. Este site organiza esse material por <strong>tema</strong>, e dentro de cada
+          tema lista os <strong>conteúdos</strong> que o compõem. Além deles, 22 atividades
+          práticas: <code>labs</code>, <code>listas</code>, <code>oficinas</code> e <code>tps</code>.
+        </p>
+      </div>
+
+      <figure class="abertura-figura">
+        <img src="https://picsum.photos/id/48/1200/675"
+             alt="Notebook aberto sobre uma mesa de madeira, diante de uma parede de tijolos."
+             width="1200" height="675" loading="eager">
+      </figure>
+    </section>
+
+    <!-- 4. BUSCA (formulario) -->
+    <section class="busca" id="busca" aria-labelledby="titulo-busca">
+      <div class="secao-cabecalho">
+        <p class="etiqueta">buscar</p>
+        <h2 id="titulo-busca">Encontre um conteúdo</h2>
+      </div>
+
+      <form class="formulario-busca" action="#busca" method="get">
+        <div class="campo">
+          <label for="termo">Assunto</label>
+          <input class="entrada" type="search" id="termo" name="termo"
+                 placeholder="ex.: quicksort, ponteiros, AVL" required>
+        </div>
+
+        <div class="campo">
+          <label for="unidade">Unidade</label>
+          <select class="entrada" id="unidade" name="unidade">
+            <option value="">Todas</option>
+            <option value="u00">u00 — Nivelamento</option>
+            <option value="u01">u01 — Análise de algoritmos</option>
+            <option value="u02">u02 — Lineares</option>
+            <option value="u03">u03 — Ordenação</option>
+            <option value="u04">u04 — Flexíveis</option>
+            <option value="u05">u05 — Árvores binárias</option>
+            <option value="u06">u06 — Balanceamento</option>
+            <option value="u07">u07 — Hash</option>
+            <option value="u08">u08 — TRIE</option>
+          </select>
+        </div>
+
+        <button class="botao" type="submit">Filtrar</button>
+      </form>
+
+      <p class="aviso-form">A filtragem entra na atividade de JavaScript.</p>
+    </section>
+
+    <!-- 5. TEMAS (entidade principal — 9 article) -->
+    <section class="temas" id="temas" aria-labelledby="titulo-temas">
+      <div class="secao-cabecalho">
+        <p class="etiqueta">01 — entidade principal</p>
+        <h2 id="titulo-temas">Temas</h2>
+        <p class="secao-apoio">As nove unidades, na ordem do curso. O selo mostra quantos conteúdos cada uma reúne.</p>
+      </div>
+
+      <div class="grade-temas">
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/0/600/400" alt="Notebook e uma xícara de café sobre uma mesa de madeira."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">15 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u00</p>
+            <h3>Nivelamento</h3>
+            <p class="cartao-resumo">Revisão de Java e C antes de a disciplina começar. Tudo que vem depois assume isso resolvido.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Entrada e saída com <code>MyIO</code></li>
+              <li>Recursividade e ponteiros</li>
+              <li>Introdução ao Java e OO</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/366/600/400" alt="Teclado, mouse e uma caneca, em preto e branco."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">19 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u01</p>
+            <h3>Fundamentos de análise</h3>
+            <p class="cartao-resumo">A maior unidade do material: da notação assintótica aos somatórios.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Complexidade de algoritmos</li>
+              <li>Pesquisa sequencial e binária</li>
+              <li>Somatórios e limite inferior</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/60/600/400" alt="Objetos de trabalho alinhados lado a lado sobre uma mesa escura."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">3 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u02</p>
+            <h3>Estruturas lineares</h3>
+            <p class="cartao-resumo">A unidade mais enxuta: três TADs em vetor.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>TAD linear — lista</li>
+              <li>TAD linear — pilha</li>
+              <li>TAD linear — fila</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/1073/600/400" alt="Livros empilhados formando uma parede de páginas."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">11 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u03</p>
+            <h3>Ordenação em memória</h3>
+            <p class="cartao-resumo">Um conteúdo por algoritmo, do bolha ao radix sort.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Bolha, inserção e shellsort</li>
+              <li>Quicksort, mergesort e heapsort</li>
+              <li>Counting sort e radix sort</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/370/600/400" alt="Notebook, caderno e celular espalhados sobre uma mesa clara."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">9 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u04</p>
+            <h3>Estruturas flexíveis</h3>
+            <p class="cartao-resumo">As mesmas estruturas da u02, agora encadeadas — em Java e em C.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Lista simples e lista dupla</li>
+              <li>Pilha, fila e matriz encadeada</li>
+              <li>Coleta de lixo</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/24/600/400" alt="Livro aberto no meio, sobre uma superfície clara."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">7 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u05</p>
+            <h3>Árvores binárias</h3>
+            <p class="cartao-resumo">A operação completa da árvore de pesquisa, com versões em C e C++.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Inserção e pesquisa</li>
+              <li>Caminhamento e remoção</li>
+              <li>Estruturas híbridas</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/201/600/400" alt="Mesa de madeira com mouse, óculos e folhas de papel."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">4 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u06</p>
+            <h3>Balanceamento</h3>
+            <p class="cartao-resumo">Depende inteiramente da u05: sem árvore de pesquisa, rotação não faz sentido.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Conceito de balanceamento</li>
+              <li>Árvore AVL</li>
+              <li>Árvore 2-3-4 e alvinegra</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/20/600/400" alt="Mesa de estudo com teclado, cadernos coloridos e um celular."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">1 conteúdo</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u07</p>
+            <h3>Tabelas e dicionários</h3>
+            <p class="cartao-resumo">Um conteúdo só, mas com três laboratórios: o assunto é mais praticado que exposto.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Tabela hash: espalhamento, colisões e rehash</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="cartao-tema">
+          <div class="cartao-imagem">
+            <img src="https://picsum.photos/id/119/600/400" alt="Notebook prateado ao lado de um livro e de objetos escuros."
+                 width="600" height="400" loading="lazy">
+            <span class="cartao-selo">2 conteúdos</span>
+          </div>
+          <div class="cartao-corpo">
+            <p class="cartao-unidade">u08</p>
+            <h3>Árvores TRIE</h3>
+            <p class="cartao-resumo">Fecha a disciplina com a busca por prefixo.</p>
+            <ul class="lista-conteudos" role="list">
+              <li>Árvore TRIE</li>
+              <li>Árvore Patricia</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!--  6. PRATICAS (conteudos associados — 4 article) -->
+    <section class="praticas" id="praticas" aria-labelledby="titulo-praticas">
+      <div class="secao-cabecalho">
+        <p class="etiqueta">02 — conteúdos associados</p>
+        <h2 id="titulo-praticas">Atividades práticas</h2>
+        <p class="secao-apoio">As 22 atividades que atravessam as unidades, misturando assuntos no mesmo enunciado.</p>
+      </div>
+
+      <div class="grade-praticas">
+
+        <article class="cartao-pratica">
+          <h3 class="pratica-nome">labs <span class="cartao-selo">9</span></h3>
+          <p class="cartao-resumo">Roteiros guiados feitos em aula: lab01 a lab05, mais TRIE, AVL, Bicolor e Hash.</p>
+        </article>
+
+        <article class="cartao-pratica">
+          <h3 class="pratica-nome">listas <span class="cartao-selo">2</span></h3>
+          <p class="cartao-resumo">Exercícios teóricos de fixação, com foco em análise de complexidade.</p>
+        </article>
+
+        <article class="cartao-pratica">
+          <h3 class="pratica-nome">oficinas <span class="cartao-selo">7</span></h3>
+          <p class="cartao-resumo">A maior seção prática. Duas trazem gabarito e a Lista 2 vem em C e em Java.</p>
+        </article>
+
+        <article class="cartao-pratica">
+          <h3 class="pratica-nome">tps <span class="cartao-selo">4</span></h3>
+          <p class="cartao-resumo">Os quatro trabalhos avaliativos, submetidos no Verde.</p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. RODAPE -->
+  <footer class="rodape">
+    <div class="rodape-interno">
+
+      <div>
+        <p class="rodape-titulo">Material AEDs II</p>
+        <p class="rodape-texto">Projeto de Desenvolvimento de Interfaces Web — PUC Minas.</p>
+      </div>
+
+      <nav class="rodape-menu" aria-label="Navegação do rodapé">
+        <p class="rodape-titulo">Seções</p>
+        <ul>
+          <li><a href="#temas">Temas</a></li>
+          <li><a href="#praticas">Práticas</a></li>
+          <li><a href="#busca">Buscar</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="rodape-titulo">Autor</p>
+        <p class="rodape-texto">Lucas Coelho Diniz · matrícula 914111</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

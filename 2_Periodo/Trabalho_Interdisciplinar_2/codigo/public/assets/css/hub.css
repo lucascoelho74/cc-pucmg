@@ -1,0 +1,451 @@
+/* =====================================================================
+   Hub de Estudos · visual comum de todas as telas (reunião de 24/11/2026)
+   ---------------------------------------------------------------------
+   Base: Bootstrap 5.3 "limpo", como o relatório das dúvidas (Arthur):
+   fonte do sistema, cantos e cartões padrão. O azul primário é um pouco
+   mais escuro que o do Bootstrap (#1f4e8c) e a página tem fundo cinza
+   claro, com os cartões brancos por cima (ajuste visual de 25/11/2026).
+   Tem tema escuro: o botão no topo troca as variáveis de cor (ver
+   "tema escuro", mais abaixo) e o menu.js guarda a escolha no navegador.
+   Topo: o menu dos horários da monitoria (Gustavo Henrique), montado em
+   todas as páginas pelo assets/js/menu.js.
+
+   No <head> de cada página, nesta ordem:
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+     <link rel="stylesheet" href="/assets/css/hub.css">
+     <link rel="stylesheet" href="sua-pagina.css">
+
+   As variáveis abaixo (--acao, --borda, --texto...) têm os mesmos nomes do
+   antigo tokens.css, mas apontam para as cores do Bootstrap: o CSS de cada
+   módulo continua funcionando e fica com a mesma cara do relatório.
+   Não escreva cor solta: use as classes do Bootstrap ou estas variáveis.
+   ===================================================================== */
+
+:root {
+  /* fundos */
+  --fundo: var(--bs-body-bg);
+  --superficie: var(--bs-body-bg);
+  --superficie-2: var(--bs-tertiary-bg);
+  --preenchimento: var(--bs-secondary-bg);
+
+  /* texto */
+  --texto: var(--bs-body-color);
+  --texto-2: var(--bs-secondary-color);
+  --texto-suave: var(--bs-secondary-color);
+
+  /* bordas */
+  --borda: var(--bs-border-color);
+  --borda-forte: var(--bs-border-color);
+  --borda-campo: #adb5bd;
+
+  /* ação: o azul primário (trocado logo abaixo, nas variáveis do Bootstrap) */
+  --acao: var(--bs-primary);
+  --acao-hover: var(--azul-hover);
+  --sobre-acao: #fff;
+  --acao-texto: var(--bs-primary-text-emphasis);
+  --acao-suave: var(--bs-primary-bg-subtle);
+  --foco: rgba(var(--bs-primary-rgb), .5);
+  --bolha-minha: var(--bs-primary);
+  --sobre-bolha-minha: #fff;
+
+  /* destaque */
+  --marca-texto: var(--bs-highlight-bg);
+  --sobre-marca-texto: var(--bs-body-color);
+  --destaque: var(--bs-warning);
+  --sobre-destaque: var(--bs-dark);
+
+  /* estados */
+  --sucesso: var(--bs-success);
+  --sucesso-fundo: var(--bs-success-bg-subtle);
+  --sucesso-texto: var(--bs-success-text-emphasis);
+  --aviso: var(--bs-warning);
+  --aviso-fundo: var(--bs-warning-bg-subtle);
+  --aviso-texto: var(--bs-warning-text-emphasis);
+  --perigo: var(--bs-danger);
+  --perigo-hover: #b02a37;
+  --sobre-perigo: #fff;
+  --perigo-fundo: var(--bs-danger-bg-subtle);
+  --perigo-texto: var(--bs-danger-text-emphasis);
+
+  /* cor por matéria (ordem fixa, sempre junto da sigla) */
+  --mat-1: #1f5dc2;
+  --mat-2: #959609;
+  --mat-3: #852381;
+  --mat-4: #1c6701;
+  --mat-5: #a072e6;
+  --mat-6: #ce4a72;
+
+  --veu: rgba(0, 0, 0, .5);
+  --sombra-1: none;
+  --sombra-2: var(--bs-box-shadow);
+  --sombra-3: var(--bs-box-shadow-lg);
+
+  /* espaços: escala de 4 */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+
+  /* cantos do Bootstrap */
+  --raio-ponto: 2px;
+  --raio-selo: var(--bs-border-radius-sm);
+  --raio-interno: var(--bs-border-radius-sm);
+  --raio-controle: var(--bs-border-radius);
+  --raio-cartao: var(--bs-border-radius);
+  --raio-janela: var(--bs-border-radius-lg);
+  --raio-pilula: var(--bs-border-radius-pill);
+
+  /* fonte do Bootstrap (a do sistema) */
+  --font-texto: var(--bs-body-font-family);
+  --font-mono: var(--bs-font-monospace);
+
+  /* ---------- cores do Hub (tema claro) ----------
+     Toda cor solta do site mora aqui. O tema escuro, logo abaixo, troca só estes valores;
+     as regras do resto do arquivo e dos módulos não mudam. */
+  --fundo-pagina: #f5f6f8;
+  --sombra-cartao: 0 1px 2px rgba(16, 24, 40, .04);
+  --azul: #1f4e8c;
+  --azul-rgb: 31, 78, 140;
+  --azul-hover: #183f72;
+  --azul-ativo: #143562;
+  --azul-texto: #1f4e8c;           /* azul usado como texto (links, botão de contorno) */
+  --azul-borda-foco: #8fa7c6;
+  /* etiqueta da matéria: a cor da matéria misturada com estas bases (fundo claro, texto escuro) */
+  --mistura-fundo: #fff;
+  --mistura-texto: #000;
+  --tinta-fundo: 14%;
+  --tinta-texto: 72%;
+
+  /* azul do Hub no lugar do #0d6efd: o que lê estas variáveis (links, bg-primary, text-bg-primary,
+     selos "subtle") muda sozinho; os componentes com o azul escrito no Bootstrap vêm mais abaixo */
+  --bs-primary: var(--azul);
+  --bs-primary-rgb: var(--azul-rgb);
+  --bs-primary-text-emphasis: #163a69;
+  --bs-primary-bg-subtle: #e4ebf4;
+  --bs-primary-border-subtle: #b4c5dc;
+  --bs-link-color: var(--azul-texto);
+  --bs-link-color-rgb: var(--azul-rgb);
+  --bs-link-hover-color: var(--azul-hover);
+  --bs-link-hover-color-rgb: 24, 63, 114;
+  --bs-focus-ring-color: rgba(var(--azul-rgb), .25);
+}
+
+/* ---------- tema escuro ----------
+   O menu.js põe data-bs-theme="dark" no <html> quando a pessoa escolhe o modo escuro: o Bootstrap
+   já troca as cores dele, e aqui trocamos as nossas por cinzas neutros e um azul mais apagado.
+   :root[data-bs-theme] pesa mais que o [data-bs-theme=dark] do Bootstrap, então estes valores ganham.
+   Sem preto puro (#000) nem branco puro no texto: o contraste fica confortável e não cansa a vista. */
+:root[data-bs-theme="dark"] {
+  --fundo-pagina: #15171a;
+  --sombra-cartao: none;           /* no escuro a borda já separa o cartão; sombra não aparece */
+  --azul: #4a72a6;
+  --azul-rgb: 74, 114, 166;
+  --azul-hover: #5a80b2;
+  --azul-ativo: #41678f;
+  --azul-texto: #93b1d6;           /* mais claro que o --azul: texto azul escuro some no fundo escuro */
+  --azul-borda-foco: #6a8bb4;
+  --mistura-fundo: #1e2125;
+  --mistura-texto: #fff;
+  --tinta-fundo: 24%;
+  --tinta-texto: 55%;
+
+  --borda-campo: #5a616b;
+  --perigo-hover: #a94f57;
+
+  /* matérias: os mesmos tons, mais claros e menos saturados para aparecer no escuro */
+  --mat-1: #6f95d2;
+  --mat-2: #b0b05a;
+  --mat-3: #b278ae;
+  --mat-4: #6f9e5e;
+  --mat-5: #ad95dd;
+  --mat-6: #d0839b;
+
+  /* cores base do Bootstrap no escuro */
+  --bs-body-bg: #1e2125;
+  --bs-body-bg-rgb: 30, 33, 37;
+  --bs-body-color: #dce0e5;
+  --bs-body-color-rgb: 220, 224, 229;
+  --bs-emphasis-color: #f0f2f4;
+  --bs-emphasis-color-rgb: 240, 242, 244;
+  --bs-secondary-color: #9aa2ad;
+  --bs-secondary-color-rgb: 154, 162, 173;
+  --bs-secondary-bg: #2b2f35;
+  --bs-secondary-bg-rgb: 43, 47, 53;
+  --bs-tertiary-bg: #25282d;
+  --bs-tertiary-bg-rgb: 37, 40, 45;
+  --bs-border-color: #353a41;
+  --bs-border-color-translucent: rgba(255, 255, 255, .1);
+
+  --bs-primary-text-emphasis: #a9c0de;
+  --bs-primary-bg-subtle: #1f2a38;
+  --bs-primary-border-subtle: #34496a;
+  --bs-link-hover-color-rgb: 169, 192, 222;
+
+  /* verde, amarelo e vermelho mais apagados que os do Bootstrap (o amarelo dele no escuro chama atenção demais) */
+  --bs-success: #4f9a6e;
+  --bs-success-rgb: 79, 154, 110;
+  --bs-success-text-emphasis: #8cc3a2;
+  --bs-success-bg-subtle: #1c2b23;
+  --bs-warning: #c4a052;
+  --bs-warning-rgb: 196, 160, 82;
+  --bs-warning-text-emphasis: #d8c08a;
+  --bs-warning-bg-subtle: #2e2818;
+  --bs-warning-border-subtle: #574a2a;
+  --bs-danger: #c0606a;
+  --bs-danger-rgb: 192, 96, 106;
+  --bs-danger-text-emphasis: #dc9aa1;
+  --bs-danger-bg-subtle: #301d20;
+}
+
+/* ---------- fundo da página e rodapé ---------- */
+/* fundo cinza só no body: --bs-body-bg continua branco, então cartões, campos e tabelas ficam brancos por cima */
+body {
+  display: flex; flex-direction: column; min-height: 100vh;
+  background-color: var(--fundo-pagina);
+}
+/* o main estica e empurra o rodapé para o fim da tela nas páginas curtas */
+body > main { flex: 1 0 auto; }
+
+/* telas grandes: o .container do Bootstrap para em 1320px e sobra muita tela vazia num monitor 1920 ou 2560.
+   Aqui ele acompanha a janela (92% da largura) até 1920px; o max() garante que nunca fica menor que o do Bootstrap.
+   O .container-estreito (página do material) continua estreito porque o estudos.css vem depois deste arquivo */
+@media (min-width: 1400px) {
+  .container { max-width: max(1320px, min(92vw, 1920px)); }
+}
+.hub-topo { background: var(--bs-body-bg); }
+.hub-rodape { background: var(--bs-body-bg); }
+
+/* um fio de sombra separa o cartão branco do fundo cinza sem chamar atenção */
+.card, .caixa { box-shadow: var(--sombra-cartao); }
+
+/* botão do tema, no topo (assets/js/menu.js): só o ícone, do tamanho do avatar */
+.botao-tema {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2rem; height: 2rem; padding: 0;
+  border-radius: 50%;
+  color: var(--bs-secondary-color);
+}
+.botao-tema:hover { color: var(--bs-emphasis-color); background: var(--bs-tertiary-bg); }
+/* o [data-sessao] tem margin-left: auto; com o botão antes dele, quem empurra para a direita é o botão */
+.botao-tema { margin-left: auto; }
+.botao-tema + [data-sessao] { margin-left: var(--esp-2); }
+
+/* ---------- componentes do Bootstrap com o azul escrito direto (não leem --bs-primary) ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--azul); --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul-hover); --bs-btn-hover-border-color: var(--azul-hover);
+  --bs-btn-active-bg: var(--azul-ativo); --bs-btn-active-border-color: var(--azul-ativo);
+  --bs-btn-disabled-bg: var(--azul); --bs-btn-disabled-border-color: var(--azul);
+  --bs-btn-focus-shadow-rgb: var(--azul-rgb);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--azul-texto); --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul); --bs-btn-hover-border-color: var(--azul);
+  --bs-btn-active-bg: var(--azul); --bs-btn-active-border-color: var(--azul);
+  --bs-btn-disabled-color: var(--azul-texto); --bs-btn-disabled-border-color: var(--azul);
+  --bs-btn-focus-shadow-rgb: var(--azul-rgb);
+}
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus { border-color: var(--azul-borda-foco); box-shadow: 0 0 0 .25rem rgba(var(--azul-rgb), .25); }
+.form-check-input:checked,
+.form-check-input[type=checkbox]:indeterminate { background-color: var(--azul); border-color: var(--azul); }
+.dropdown-menu { --bs-dropdown-link-active-bg: var(--azul); }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--azul); }
+.pagination {
+  --bs-pagination-active-bg: var(--azul); --bs-pagination-active-border-color: var(--azul);
+  --bs-pagination-focus-box-shadow: 0 0 0 .25rem rgba(var(--azul-rgb), .25);
+}
+.list-group { --bs-list-group-active-bg: var(--azul); --bs-list-group-active-border-color: var(--azul); }
+.progress, .progress-stacked { --bs-progress-bar-bg: var(--azul); }
+
+/* hidden sempre esconde: sem isto, d-flex, d-block e cia. (com !important) mostram o elemento escondido */
+[hidden] { display: none !important; }
+
+/* sem isto, um .visually-hidden dentro da tabela (position: absolute) escapa da rolagem e alarga a página no celular */
+.table-responsive { position: relative; }
+
+/* legenda de grupo de campos com cara de rótulo (o Bootstrap deixa a <legend> grande) */
+legend.form-label { float: none; font-size: 1rem; }
+
+/* ---------- estilos de texto (nomes antigos, tamanhos do Bootstrap) ---------- */
+.titulo-1 { font-size: calc(1.325rem + .9vw); font-weight: 500; line-height: 1.2; }
+.titulo-2 { font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+.titulo-3 { font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+.titulo-4 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.corpo { font-size: 1rem; }
+.corpo-menor, .rotulo, .numero { font-size: .875em; }
+.rotulo { font-weight: 600; }
+.legenda { font-size: .875em; color: var(--bs-secondary-color); }
+.sigla { font-size: .75rem; font-weight: 600; text-transform: uppercase; }
+.numero, .numero-grande { font-variant-numeric: tabular-nums; }
+.numero-grande { font-size: calc(1.3rem + .6vw); font-weight: 600; line-height: 1.2; }
+@media (min-width: 1200px) {
+  .titulo-1 { font-size: 2rem; }
+  .numero-grande { font-size: 1.75rem; }
+}
+
+/* ---------- topo comum (assets/js/menu.js) ---------- */
+/* navbar sem fundo cinza, marca à esquerda, links espaçados e o item atual sublinhado */
+.hub-topo .navbar-brand { font-weight: 600; }
+.hub-topo .nav-link { white-space: nowrap; }
+.hub-topo .nav-link.active,
+.hub-topo .nav-link[aria-current="page"] {
+  color: var(--bs-emphasis-color);
+  text-decoration: underline;
+  text-decoration-color: var(--bs-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .5rem;
+}
+.hub-topo .dropdown-item.active,
+.hub-topo .dropdown-item[aria-current="page"] { font-weight: 600; }
+
+/* área do login comum (assets/js/sessao.js): cargo, avatar com iniciais e Sair (ou Entrar) */
+[data-sessao] { display: flex; align-items: center; gap: var(--esp-2); margin-left: auto; }
+.selo {
+  display: inline-flex; align-items: center; gap: var(--esp-1);
+  padding: .35em .65em;
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-secondary-bg-subtle); color: var(--bs-secondary-text-emphasis);
+  font-size: .75em; font-weight: 600; line-height: 1; white-space: nowrap;
+}
+.avatar {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis);
+  font-size: .8125rem; font-weight: 600; line-height: 1;
+}
+[data-sessao] .btn-link { text-decoration: none; }
+[data-sessao] .btn-link:hover { text-decoration: underline; }
+@media (max-width: 480px) { [data-sessao] .selo { display: none; } }
+
+/* selo de situação (como os badges "subtle" do Bootstrap) */
+.selo .ic { width: 14px; height: 14px; }
+.selo--info    { background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); }
+.selo--sucesso { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+.selo--aviso   { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+.selo--perigo  { background: var(--bs-danger); color: var(--sobre-perigo); }
+
+/* ---------- peças de página (mesmos nomes de antes, desenho do relatório) ---------- */
+/* título da página: o mesmo h1.h2 do relatório, com a explicação embaixo */
+.titulo-pagina { margin: 0 0 .25rem; font-size: calc(1.325rem + .9vw); font-weight: 500; line-height: 1.2; }
+@media (min-width: 1200px) { .titulo-pagina { font-size: 2rem; } }
+.titulo-pagina + .text-secondary,
+.titulo-pagina + .text-body-secondary { margin: 0; }
+
+/* caixa: um bloco de conteúdo, igual ao .card > .card-body do relatório */
+.caixa {
+  padding: var(--bs-card-spacer-y, 1rem) var(--bs-card-spacer-x, 1rem);
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+}
+.titulo-caixa { margin: 0 0 var(--esp-3); font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+
+/* lista vazia e mensagem de retorno depois de uma ação */
+.sem-evento { margin: 0; font-size: .875em; color: var(--bs-secondary-color); }
+.mensagem { margin: var(--esp-3) 0 0; font-size: .875em; font-weight: 600; color: var(--bs-primary-text-emphasis); }
+.mensagem:empty { display: none; }
+.rodape { padding: var(--esp-5) 0; font-size: .875em; color: var(--bs-secondary-color); text-align: center; }
+
+/* cor por matéria: .cor-mat-N no elemento (ou num pai), na ordem da lista de matérias */
+.cor-mat-1 { --cor-mat: var(--mat-1); }
+.cor-mat-2 { --cor-mat: var(--mat-2); }
+.cor-mat-3 { --cor-mat: var(--mat-3); }
+.cor-mat-4 { --cor-mat: var(--mat-4); }
+.cor-mat-5 { --cor-mat: var(--mat-5); }
+.cor-mat-6 { --cor-mat: var(--mat-6); }
+
+/* etiqueta da matéria: sigla com o fundo tingido da cor da matéria (sem .cor-mat-N, fica cinza).
+   color-mix mistura a cor da matéria com as bases --mistura-fundo e --mistura-texto: no claro o fundo clareia
+   e o texto escurece; no escuro é o contrário, e a sigla continua legível nos dois temas */
+.etiqueta-mat {
+  display: inline-flex; align-items: center;
+  padding: .35em .6em;
+  border-radius: var(--bs-border-radius);
+  background: color-mix(in srgb, var(--cor-mat, var(--texto-suave)) var(--tinta-fundo), var(--mistura-fundo));
+  color: color-mix(in srgb, var(--cor-mat, var(--texto-suave)) var(--tinta-texto), var(--mistura-texto));
+  font-size: .75em; font-weight: 600; line-height: 1; text-transform: uppercase; white-space: nowrap;
+}
+
+/* ícones: SVG de 24 × 24 com traço na cor do texto em volta */
+.ic { width: 20px; height: 20px; flex: none; }
+.ic--16 { width: 16px; height: 16px; }
+.ic--24 { width: 24px; height: 24px; }
+
+/* link de voltar, acima do título (como um breadcrumb curto) */
+.voltar { display: inline-flex; align-items: center; gap: 4px; margin-bottom: var(--esp-2); font-size: .875em; text-decoration: none; }
+.voltar:hover { text-decoration: underline; }
+
+/* estado vazio: borda, centralizado, título + texto + ação (div.border.rounded.p-4.text-center) */
+.vazio {
+  padding: 1.5rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  text-align: center;
+}
+.vazio__icone { display: none; }
+.vazio__titulo { margin: 0 0 .25rem; font-weight: 600; }
+.vazio__texto { margin: 0 auto; max-width: 52ch; color: var(--bs-secondary-color); }
+.vazio__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2); margin-top: 1rem; }
+
+/* toast: escuro, centralizado embaixo (o JS põe e tira a classe .show) */
+.toast-area {
+  position: fixed; left: 50%; bottom: 0; z-index: 1090;
+  transform: translateX(-50%);
+  width: max-content; max-width: 100%; padding: 1rem;
+}
+.toast-area .toast,
+.toast.text-bg-dark {
+  --bs-toast-bg: rgba(var(--bs-dark-rgb), 1);
+  --bs-toast-color: #fff;
+  --bs-toast-border-color: transparent;
+  width: auto;
+}
+
+/* selo de prazo: perto = atenção, urgente = perigo */
+.selo-prazo { display: inline-flex; align-items: center; padding: .35em .65em; border-radius: var(--bs-border-radius); background: var(--bs-secondary-bg-subtle); color: var(--bs-secondary-text-emphasis); font-size: .75em; font-weight: 600; line-height: 1; white-space: nowrap; }
+.selo-prazo.perto { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+.selo-prazo.urgente { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
+
+/* botões de escolher uma opção (período, forma de exibir): o escolhido fica cheio */
+.segmentado .btn[aria-pressed="true"] { border-color: var(--bs-primary); background-color: var(--bs-primary); color: var(--sobre-acao); }
+
+/* chips de filtro (matérias, situação) */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 31px; padding: 0 .75rem;
+  border: var(--bs-border-width) solid var(--bs-border-color); border-radius: var(--bs-border-radius-pill);
+  background: var(--bs-body-bg); color: var(--bs-body-color);
+  font-size: .875rem; white-space: nowrap; cursor: pointer;
+}
+.chip:hover { border-color: var(--bs-primary); }
+.chip:focus-visible { outline: 0; box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25); }
+.chip[aria-pressed="true"] { border-color: var(--bs-primary); background: var(--bs-primary); color: var(--sobre-acao); }
+
+/* ---------- barras horizontais (as mesmas do "Dúvidas por tema") ---------- */
+/* nome | trilha com a barra | número. Em <button> fica clicável; em <div>, só mostra. */
+.grafico-temas { display: flex; flex-direction: column; gap: 2px; }
+.grafico-temas__item {
+  display: flex; align-items: center; gap: var(--esp-2);
+  width: 100%; padding: 6px var(--esp-2);
+  border: 0; border-radius: var(--bs-border-radius-sm);
+  background: transparent; color: var(--bs-body-color); text-align: left;
+  font-size: .875rem;
+}
+button.grafico-temas__item { cursor: pointer; }
+button.grafico-temas__item:hover,
+.grafico-temas__item--destaque { background: var(--bs-tertiary-bg); }
+.grafico-temas__item--escolhido { background: var(--bs-primary-bg-subtle); font-weight: 600; }
+.grafico-temas__item:focus-visible { outline: 0; box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25); }
+.grafico-temas__nome { flex: 0 0 33%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grafico-temas__trilha { flex: 1 1 auto; height: 10px; border-radius: var(--bs-border-radius-pill); background: var(--bs-secondary-bg); overflow: hidden; }
+.grafico-temas__barra { display: block; height: 100%; border-radius: var(--bs-border-radius-pill); background: var(--bs-primary); }
+.grafico-temas__valor { min-width: 2rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* no papel, as cores das barras saem mesmo com "gráficos de fundo" desligado */
+@media print {
+  .grafico-temas__barra { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

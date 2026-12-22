@@ -1,0 +1,53 @@
+/* Hub de Estudos · Cadastro de horários da monitoria
+   O visual vem do Bootstrap + assets/css/hub.css (padrão da equipe).
+   Aqui ficam só o layout da página e a grade semanal. */
+
+[hidden] { display: none !important; }
+
+/* ---------- página ---------- */
+.pagina__grade { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--esp-5); align-items: start; }
+.coluna { display: flex; flex-direction: column; gap: var(--esp-5); min-width: 0; }
+
+.painel__ajuda { margin: 0 0 var(--esp-4); font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.painel__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-3); margin-bottom: var(--esp-2); }
+.painel__contador { font: 400 14px/20px var(--font-texto); color: var(--texto-suave); white-space: nowrap; }
+.filtro { width: 220px; }
+
+/* ---------- formulário ---------- */
+.formulario { display: flex; flex-direction: column; gap: var(--esp-4); }
+
+/* ---------- grade semanal ---------- */
+.grade-semana { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--borda); }
+/* dias separados por linhas finas, sem fundo */
+.grade-semana__dia { display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: var(--esp-2); border-left: 1px solid var(--borda); }
+.grade-semana__dia:first-child { border-left: 0; padding-left: 0; }
+.grade-semana__nome { margin: 0 0 2px; font: 600 13px/18px var(--font-texto); color: var(--texto-2); text-align: center; }
+.grade-semana__vazio { margin: 0; font: 400 12px/16px var(--font-texto); color: var(--texto-suave); text-align: center; }
+
+.bloco-horario {
+  display: block; width: 100%; padding: 6px 8px;
+  border: 0; border-radius: var(--raio-selo);
+  background: var(--superficie-2); color: var(--texto); text-align: left; cursor: pointer;
+  font: 400 12px/16px var(--font-texto);
+}
+.bloco-horario:hover { box-shadow: inset 0 0 0 1px var(--borda-campo); }
+.bloco-horario[aria-pressed="true"] { background: var(--acao-suave); box-shadow: inset 0 0 0 2px var(--acao); }
+.bloco-horario__hora { display: block; font: 700 13px/18px var(--font-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bloco-horario__quem { display: block; font-weight: 600; }
+.bloco-horario__turma { display: block; color: var(--texto-2); }
+
+/* ---------- tabela ---------- */
+#tabela-corpo tr.linha--editando > td { background: var(--acao-suave); }
+.lista__sub { display: block; font: 400 13px/18px var(--font-texto); color: var(--texto-suave); }
+.lista__hora { font: 500 14px/20px var(--font-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1080px) {
+  .pagina__grade { grid-template-columns: minmax(0, 1fr); }
+  .pagina__grade > .caixa:first-child { max-width: 720px; }
+}
+@media (max-width: 640px) {
+  .grade-semana { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade-semana__dia { min-height: 0; }
+  .filtro { width: 100%; }
+}
